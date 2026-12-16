@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pilates na Parede · Plano de 28 dias personalizado</title>
-<meta name="description" content="Responda em 1 minuto e receba seu plano de Pilates na Parede de 28 dias, 15 minutos por dia, sem academia e sem equipamento.">
+<title>Leve28 · Pilates na Parede</title>
+<meta name="description" content="Responda um teste rápido e monte seu plano de Pilates na Parede de 28 dias: 15 minutos por dia, em casa, sem equipamento.">
 <meta name="theme-color" content="#F7F1EC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Fraunces:ital,wght@0,600;0,700;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Fraunces:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet"></noscript>
 <script>
 /* ===================== CONFIGURAÇÃO — edite só aqui ===================== */
 window.LEVE28 = {
@@ -27,7 +28,7 @@ window.LEVE28 = {
 </script>
 <style>
 :root{
-  --bg:#F7F1EC; --card:#FFFFFF; --ink:#2B2320; --muted:#7A6E68; --line:#EADFD7;
+  --bg:#F7F1EC; --card:#FFFFFF; --ink:#2B2320; --muted:#5F544E; --line:#EADFD7;
   --brand:#C8664A; --brand-d:#A9503A; --brand-l:#F6E3DB; --ok:#4E8B6B; --ok-l:#E3F1E9; --gold:#E9B44C;
   --r:18px; --shadow:0 6px 24px rgba(60,35,25,.08);
 }
@@ -38,8 +39,9 @@ h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.2;letter-spacing:-.0
 header{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px}
 .top{display:flex;align-items:center;gap:12px}
 .back{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;color:var(--ink);cursor:pointer;visibility:hidden}
-.logo{font-family:Poppins;font-weight:700;font-size:18px;flex:1;text-align:center}
-.logo b{color:var(--brand)}
+.logo{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font:italic 400 22px/1 Fraunces,Georgia,'Times New Roman',serif;letter-spacing:-.02em}
+.logo b{color:var(--brand);font-style:normal;font-weight:700}
+.logo svg{width:26px;height:26px;flex:none}
 .stepn{width:36px;font-size:12px;color:var(--muted);text-align:right}
 .bar{height:6px;background:var(--line);border-radius:9px;margin-top:12px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--brand);border-radius:9px;transition:width .35s}
@@ -116,7 +118,26 @@ h2{font-size:22px;margin-bottom:8px}
 .faq summary{font-weight:600;cursor:pointer}
 .faq p{margin-top:8px;color:var(--muted)}
 .small{font-size:12px;color:var(--muted)}
-.disc{font-size:11px;color:var(--muted);margin-top:22px;line-height:1.5}
+.disc{font-size:12px;color:var(--muted);margin-top:22px;line-height:1.5}
+.first .back,.first .stepn{display:none}
+.first header{padding:10px 0 8px}
+.first .logo{justify-content:flex-start}
+.first .bar{margin-top:10px}
+.first .kicker{margin-bottom:6px;color:var(--brand-d)}
+.first h1{font:600 27px/1.1 Fraunces,Georgia,'Times New Roman',serif;letter-spacing:-.02em;margin-bottom:8px}
+.first h1 i{font-weight:400;color:var(--brand)}
+.first .sub{font-size:15px;margin-bottom:12px}
+.first .grid2 .opt{padding:13px 8px;gap:6px;font:600 17px Inter,sans-serif}
+.first .grid2 .opt .ic{font-size:34px;line-height:1}
+.tap{margin-top:12px;text-align:center;font:600 15px/1.45 Inter,sans-serif}
+.foot{margin-top:6px;text-align:center;font-size:13px;color:var(--muted)}
+.first .disc{margin-top:14px;text-align:center}
+.opts.many .opt{padding:11px 12px}
+.opts.many .opt .ic{font-size:20px;width:26px}
+.opts.many .opt .tx{font-size:15px}
+.ibtn{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;font:500 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
 .badge-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .badge-row span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:13px}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
@@ -133,7 +154,7 @@ h2{font-size:22px;margin-bottom:8px}
   <header>
     <div class="top">
       <button class="back" id="back" aria-label="Voltar">‹</button>
-      <div class="logo">Pilates na Parede <b>28</b></div>
+      <div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#C8664A"/><path d="M26 82V46a24 24 0 0 1 48 0v36" fill="none" stroke="#F7F1EC" stroke-width="5.5" stroke-linecap="round"/><text x="50" y="72" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="30" fill="#F7F1EC">28</text></svg><span>leve<b>28</b></span></div>
       <div class="stepn" id="stepn"></div>
     </div>
     <div class="bar"><i id="bar"></i></div>
@@ -150,7 +171,9 @@ const STORE = "leve28_quiz";
 let A = {};            // respostas
 try{ A = JSON.parse(localStorage.getItem(STORE)||"{}"); }catch(e){ A = {}; }
 const save = ()=>{ try{ localStorage.setItem(STORE, JSON.stringify(A)); }catch(e){} };
-["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","ttclid"].forEach(k=>{ if(qs.get(k)) A["_"+k]=qs.get(k); });
+const UK=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","ttclid"];
+if(UK.some(k=>qs.get(k))) UK.forEach(k=>{ delete A["_"+k]; });   // clique novo apaga a origem antiga
+UK.forEach(k=>{ if(qs.get(k)) A["_"+k]=qs.get(k); });
 save();
 
 /* ---------- Tracking ---------- */
@@ -174,13 +197,17 @@ function track(name, data, standard){
 }
 function trackStep(id, idx){
   if(sent[id]) return; sent[id]=1;
-  track("QuizStep", {step:id, step_n:idx+1});
+  const nn=String(idx+1).padStart(2,"0");
+  track("QuizStep", {step:"s"+nn, step_n:idx+1});
+  track("Q"+nn, {});   // um evento por tela, com código neutro (tabela de telas fica fora do pixel)
 }
+let started=false;
+function startOnce(){ if(started) return; started=true; if(!A._t0){ A._t0=Date.now(); save(); } track("QuizStart", {}); }
 
 /* ---------- Helpers de texto ---------- */
-const nome = ()=> (A.nome||"").split(" ")[0] || "";
+const nome = ()=>{ const n=(A.nome||"").trim().split(/\s+/)[0]||""; return n ? n.charAt(0).toUpperCase()+n.slice(1).toLowerCase() : ""; };
 const faixa = ()=> A.idade || "45–54";
-const objTxt = {barriga:"barriga mais firme", postura:"postura reta e costas sem dor", gluteos:"glúteos e pernas mais firmes", leveza:"mais leveza e disposição"};
+const objTxt = {barriga:"barriga mais firme", postura:"postura e costas mais fortes", gluteos:"glúteos e pernas mais firmes", leveza:"mais leveza e disposição"};
 const cap = t => t.charAt(0).toUpperCase()+t.slice(1);
 const fmtBR = v => v.toFixed(2).replace(".",",");
 function dataFim(){ const d=new Date(); d.setDate(d.getDate()+28); return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"long"}); }
@@ -207,37 +234,37 @@ function perfil(){
 
 /* ---------- Telas ---------- */
 const S = [
- {id:"idade", type:"single", grid:true, kicker:"Teste de 1 minuto",
-  title:"Plano de Pilates na Parede de 28 dias, feito pro seu corpo",
-  sub:"Sem academia e sem equipamento. Comece escolhendo sua idade:",
+ {id:"idade", type:"single", grid:true, kicker:"Teste rápido",
+  title:"Qual plano de<br>Pilates na Parede<br><i>combina com você?</i>",
+  sub:"Escolha sua idade e monte seu plano de 28 dias",
   opts:[["35–44","🌷","35 a 44"],["45–54","🌸","45 a 54"],["55–64","🌺","55 a 64"],["65+","🌼","65 ou mais"]], key:"idade", auto:true},
  {id:"objetivo", type:"single", key:"objetivo", auto:true,
   title:"Qual é o seu objetivo principal?",
-  opts:[["barriga","🔥","Barriga mais firme"],["postura","🧍‍♀️","Postura e costas sem dor"],["gluteos","🍑","Glúteos e pernas firmes"],["leveza","🌿","Mais leveza e disposição"]]},
+  opts:[["barriga","🔥","Barriga mais firme"],["postura","🙋‍♀️","Postura e costas mais fortes"],["gluteos","🍑","Glúteos e pernas firmes"],["leveza","🌿","Mais leveza e disposição"]]},
  {id:"zonas", type:"multi", key:"zonas",
   title:"Em quais partes você quer ver diferença primeiro?", sub:"Pode marcar mais de uma.",
   opts:[["barriga","⭕","Barriga"],["bracos","💪","Braços"],["gluteos","🍑","Glúteos"],["coxas","🦵","Coxas"],["costas","🔙","Costas e postura"]]},
  {id:"eco1", type:"echo",
-  render:()=>`<div class="kicker">Boa notícia</div><h2>${cap(objTxt[A.objetivo]||"seu objetivo")} aos ${faixa()} anos é totalmente possível</h2>
-  <div class="echo"><div class="big">Por que a parede?</div>A parede é um apoio. Ela tira o peso das articulações e mostra se você está alinhada, então você trabalha o músculo certo sem precisar de instrutor do lado. É pilates de verdade, adaptado pra fazer em casa.</div>
-  <ul class="list"><li>Sem impacto: bom pra joelho e coluna</li><li>15 minutos por dia, no seu horário</li><li>Começa do zero, no seu nível</li></ul>`},
+  render:()=>`<div class="kicker">Anotado</div><h2>Dá pra treinar ${({barriga:"o abdômen",postura:"postura e costas",gluteos:"glúteos e pernas",leveza:"o corpo todo, sem pressa"})[A.objetivo]||"o corpo todo"} em casa, começando do zero</h2>
+  <div class="echo"><div class="big">Por que a parede?</div>A parede dá apoio e serve de referência: você sente quando está alinhada e faz o movimento com mais controle, no seu ritmo. São exercícios de pilates adaptados pra casa, com o passo a passo de cada um.</div>
+  <ul class="list"><li>Baixo impacto: sem pulo e sem corrida</li><li>15 minutos por dia, no seu horário</li><li>Começa do básico, com versão mais fácil de cada exercício</li></ul>`},
  {id:"dia", type:"single", key:"dia", auto:true,
   title:"Como você costuma se sentir no fim do dia?",
-  opts:[["cansada","😮‍💨","Exausta, sem energia pra nada"],["dolorida","😣","Com dor nas costas ou no pescoço"],["ok","🙂","Normal, mas poderia ser melhor"],["energia","⚡","Com energia de sobra"]]},
+  opts:[["cansada","😩","Exausta, sem energia pra nada"],["dolorida","😣","Com dor nas costas ou no pescoço"],["ok","🙂","Normal, mas poderia ser melhor"],["energia","⚡","Com energia de sobra"]]},
  {id:"sinais", type:"multi", key:"sinais",
   title:"Alguma dessas situações acontece com você?", sub:"Marque todas que se aplicam.",
-  opts:[["abaixar","🧺","Evito me abaixar pra pegar algo no chão"],["rigidez","🛏️","Acordo travada, demoro pra \"soltar\""],["escada","🪜","Canso ou sinto o joelho na escada"],["costas","💺","Dor nas costas depois de ficar sentada"],["chao","🧸","Evito brincar no chão com filhos ou netos"],["nenhum","✨","Nenhuma dessas"]], exclusive:"nenhum"},
+  opts:[["abaixar","🧺","Evito me abaixar pra pegar algo no chão"],["rigidez","🛏️","Acordo travada, demoro pra \"soltar\""],["escada","🚶‍♀️","Canso ou sinto o joelho na escada"],["costas","💺","Dor nas costas depois de ficar sentada"],["chao","🧸","Evito brincar no chão com filhos ou netos"],["nenhum","✨","Nenhuma dessas"]], exclusive:"nenhum"},
  {id:"eco2", type:"echo",
   render:()=>{ const n=(A.sinais||[]).filter(x=>x!=="nenhum").length;
-   return n>0 ? `<div class="kicker">Anotado</div><h2>${n===1?"Esse sinal":"Esses "+n+" sinais"} não é idade, é falta de uso</h2>
-   <div class="echo">Músculo que não é usado fica fraco e encurtado, em qualquer idade. A parte boa: ele responde rápido quando volta a ser usado do jeito certo. Seu plano vai priorizar exatamente esses pontos.</div>`
-   : `<div class="kicker">Ótimo sinal</div><h2>Seu corpo ainda está respondendo bem</h2><div class="echo">É o melhor momento pra começar: manter é muito mais fácil do que recuperar. Seu plano vai focar em firmar e prevenir.</div>`; }},
+   return n>0 ? `<div class="kicker">Anotado</div><h2>Não é só com você: corpo parado enferruja em qualquer idade</h2>
+   <div class="echo">Pouco movimento deixa qualquer corpo mais duro e mais fraco. A parte boa: dá pra retomar aos poucos, 15 minutos por dia, com versão mais fácil de cada exercício. Se alguma dor é forte, nova ou não passa, mostre pro seu médico antes de começar.</div>`
+   : `<div class="kicker">Bom ponto de partida</div><h2>Melhor hora pra começar</h2><div class="echo">Manter costuma ser mais fácil do que retomar. Seu plano vai no seu ritmo.</div>`; }},
  {id:"tentou", type:"multi", key:"tentou",
   title:"O que você já tentou antes?",
   opts:[["academia","🏋️‍♀️","Academia"],["caminhada","🚶‍♀️","Caminhada"],["app","📱","Vídeo ou app de treino"],["dieta","🥗","Dieta"],["nada","🤷‍♀️","Nunca tentei nada"]], exclusive:"nada"},
  {id:"barreira", type:"single", key:"barreira", auto:true,
   title:"O que mais te atrapalhou até hoje?",
-  opts:[["tempo","⏰","Falta de tempo"],["saber","❓","Não sabia se estava fazendo certo"],["vergonha","🙈","Vergonha ou desconforto na academia"],["dor","🩹","Sentia dor e parava"],["motivacao","📉","Começava animada e desanimava"]]},
+  opts:[["tempo","⏰","Falta de tempo"],["saber","❓","Não sabia se estava fazendo certo"],["vergonha","🙈","Vergonha ou desconforto na academia"],["dor","🤕","Sentia dor e parava"],["motivacao","📉","Começava animada e desanimava"]]},
  {id:"eco3", type:"echo",
   render:()=>{ const m={
     tempo:["Por isso são 15 minutos","O plano cabe entre um compromisso e outro. Sem deslocamento, sem trocar de roupa pra sair. Fez, acabou."],
@@ -248,7 +275,7 @@ const S = [
    return `<div class="kicker">Não foi culpa sua</div><h2>${m[0]}</h2><div class="echo">${m[1]}</div>`; }},
  {id:"flex", type:"single", key:"flex", auto:true,
   title:"Em pé, com as pernas esticadas, você consegue encostar as mãos nos pés?",
-  opts:[["sim","🙆‍♀️","Sim, com facilidade"],["quase","🤏","Quase, chego perto"],["nao","🙅‍♀️","Não, fico longe"]]},
+  opts:[["sim","🙆‍♀️","Sim, com facilidade"],["quase","👌","Quase, chego perto"],["nao","🙅‍♀️","Não, fico longe"]]},
  {id:"prancha", type:"single", key:"prancha", auto:true,
   title:"Quanto tempo você aguenta numa prancha apoiada na parede?",
   sub:"De pé, de frente pra parede, antebraços apoiados e corpo reto. Pode estimar.",
@@ -271,19 +298,19 @@ const S = [
   sub:"Ter uma data ajuda a manter a constância.",
   opts:[["fim_ano","🎄","Festas de fim de ano"],["viagem","✈️","Uma viagem"],["aniversario","🎂","Um aniversário"],["casamento","💍","Um casamento ou festa"],["nenhum","📅","Nada específico, quero começar já"]]},
  {id:"eco4", type:"echo",
-  render:()=>{ const ev={fim_ano:"das festas",viagem:"da sua viagem",aniversario:"do aniversário",casamento:"da festa",nenhum:""}[A.evento];
-   return `<div class="kicker">Seu calendário</div><h2>${ev?"Dá tempo de chegar diferente "+ev:"Começando amanhã, você termina em "+dataFim()}</h2>
-   <div class="echo"><div class="big">Início: ${dataInicio()}</div>28 dias de treinos curtos. Seu plano termina em <b>${dataFim()}</b>.</div>`; }},
+  render:()=>{ const ln={fim_ano:"Dá pra virar o ano com o treino já na rotina.",viagem:"Ter uma data ajuda a manter o ritmo. Marque no calendário.",aniversario:"Ter uma data ajuda a manter o ritmo. Marque no calendário.",casamento:"Ter uma data ajuda a manter o ritmo. Marque no calendário.",nenhum:"Sem data marcada? Então a data é amanhã."}[A.evento]||"";
+   return `<div class="kicker">Seu calendário</div><h2>Seu dia 1 é amanhã, ${dataInicio()}</h2>
+   <div class="echo"><div class="big">28 dias, até ${dataFim()}</div>${ln}</div>`; }},
  {id:"compromisso", type:"single", key:"compromisso", auto:true,
   title:"Quanto você está disposta a se comprometer com 15 minutos por dia?",
   opts:[["total","💯","Totalmente, é minha prioridade"],["quero","💪","Quero muito, vou me organizar"],["tentar","🙏","Vou tentar, mas tenho receio"]]},
  {id:"nome", type:"input", key:"nome", input:"text", ph:"Seu primeiro nome",
-  title:"Como você quer ser chamada no seu plano?", validate:v=>v.trim().length>=2 || "Digite seu nome"},
+  title:"Como você quer ser chamada?", sub:"Só o primeiro nome. Ele vai no seu plano.", validate:v=>v.trim().length>=2 || "Escreva seu primeiro nome pra continuar"},
  {id:"montando", type:"loading", title:()=>`${nome()||"Certo"}, estou montando seu plano…`},
- {id:"email", type:"input", key:"email", input:"email", ph:"seuemail@exemplo.com",
-  title:()=>`${nome()}, pra onde envio seu plano?`, sub:"Você recebe o acesso e o resumo do seu diagnóstico.",
-  validate:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || "Confira o e-mail",
-  note:"Seus dados ficam só com a gente. Nada de spam."},
+ {id:"email", type:"input", key:"email", input:"email", ph:"seunome@gmail.com",
+  title:()=>`${nome()}, qual é o seu melhor e&#8209;mail?`, sub:"Seu resultado aparece na próxima tela. Se você ficar com o plano, o acesso chega neste e-mail.",
+  validate:v=>{ v=v.trim(); if(!v) return "Digite seu e-mail pra continuar"; if(!v.includes("@")) return "Faltou o @. Exemplo: maria@gmail.com"; return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || "Confira o e-mail"; },
+  note:"Usamos seu e-mail pra entregar o acesso e falar com você sobre o seu plano. Sem spam."},
  {id:"diagnostico", type:"result"},
  {id:"projecao", type:"projection"},
  {id:"raspadinha", type:"scratch"},
@@ -292,7 +319,7 @@ const S = [
 const TOTAL_Q = S.length;
 
 /* ---------- Render ---------- */
-let i = 0;
+let i = 0, lock = false, shown = 0;
 const $app = document.getElementById("app");
 const $cta = document.getElementById("cta");
 const $bar = document.getElementById("ctabar");
@@ -305,63 +332,73 @@ function setCTA(label, enabled, onClick, pulse){
   $bar.style.display="block"; $cta.textContent=label; $cta.disabled=!enabled;
   $cta.classList.toggle("pulse", !!pulse); $cta.onclick = onClick;
 }
-function next(){ hist.push(i); i++; render(); window.scrollTo(0,0); }
+function next(){ if(S[i].type!=="loading") hist.push(i); i++; render(); window.scrollTo(0,0); }
 function val(x){ return typeof x==="function" ? x() : (x||""); }
 
 function render(){
   const s = S[i];
+  shown = Date.now(); lock = false;
+  document.body.classList.toggle("first", i===0);
   trackStep(s.id, i);
   if(i===0) track("ViewContent",{content_name:"quiz_leve28"},true);
-  document.getElementById("bar").style.width = Math.round((i)/(TOTAL_Q-1)*100)+"%";
-  document.getElementById("stepn").textContent = (s.type==="offer"||s.type==="scratch")?"":(i+1)+"/"+TOTAL_Q;
+  document.getElementById("bar").style.width = Math.round(6 + 94*i/(TOTAL_Q-1))+"%";
+  document.getElementById("stepn").textContent = "";
   $back.style.visibility = (i>0 && !["loading","offer"].includes(s.type)) ? "visible":"hidden";
   let h = "";
   const media = s.media ? `<div class="media">${/\.(mp4|webm)$/.test(s.media)?`<video src="${s.media}" autoplay muted loop playsinline preload="none"></video>`:`<img src="${s.media}" alt="" loading="lazy">`}</div>`:"";
   if(s.type==="single"||s.type==="multi"){
     h += (s.kicker?`<div class="kicker">${s.kicker}</div>`:"") + (i===0?`<h1>${val(s.title)}</h1>`:`<h2>${val(s.title)}</h2>`) + (s.sub?`<p class="sub">${val(s.sub)}</p>`:"") + media;
     const cur = A[s.key];
-    h += `<div class="opts ${s.grid?"grid2":""}">` + s.opts.map(o=>{
+    h += `<div class="opts ${s.grid?"grid2":""} ${s.opts.length>=5?"many":""}">` + s.opts.map(o=>{
       const sel = s.type==="multi" ? (cur||[]).includes(o[0]) : cur===o[0];
       return `<button class="opt ${sel?"sel":""}" data-v="${o[0]}"><span class="ic">${o[1]}</span><span class="tx">${o[2]}</span>${s.type==="multi"?'<span class="ck">✓</span>':""}</button>`;
     }).join("") + `</div>` + (s.note?`<p class="hint">${s.note}</p>`:"");
-    if(i===0) h += `<p class="disc">Ao continuar você concorda com os Termos de Uso e a Política de Privacidade. Conteúdo de bem-estar; não substitui orientação médica.</p>`;
+    if(i===0) h += `<p class="tap">👆 Toque na sua idade pra começar</p><p class="foot">em casa · sem equipamento · 15 min por dia</p><p class="disc">Conteúdo de bem-estar. Não substitui orientação médica.</p>`;
     $app.innerHTML = `<div class="screen">${h}</div>`;
     $app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
       const v=b.dataset.v;
-      if(s.type==="single"){ A[s.key]=v; save(); $app.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); setTimeout(next, 220); }
+      if(lock || Date.now()-shown<350) return;   // trava toque duplo
+      if(i===0) startOnce();
+      if(s.type==="single"){ lock=true; A[s.key]=v; save(); $app.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); setTimeout(next, 220); }
       else{
         let arr = A[s.key]||[];
         if(s.exclusive && v===s.exclusive) arr = arr.includes(v)?[]:[v];
         else { arr = arr.filter(x=>x!==s.exclusive); arr = arr.includes(v)?arr.filter(x=>x!==v):arr.concat(v); }
         A[s.key]=arr; save();
         $app.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel", arr.includes(x.dataset.v)));
-        setCTA("Continuar", arr.length>0, next);
+        arr.length ? setCTA("Continuar", true, next) : setCTA(null);
       }
     });
-    if(s.type==="multi") setCTA("Continuar", (A[s.key]||[]).length>0, next); else setCTA(null);
+    if(s.type==="multi" && (A[s.key]||[]).length) setCTA("Continuar", true, next); else setCTA(null);
   }
   else if(s.type==="echo"){
     $app.innerHTML = `<div class="screen">${s.render()}${media}</div>`;
     setCTA("Continuar", true, next);
   }
   else if(s.type==="input"){
+    const isMail = s.input==="email";
     $app.innerHTML = `<div class="screen"><h2>${val(s.title)}</h2>${s.sub?`<p class="sub">${val(s.sub)}</p>`:""}
-      <input class="field" id="inp" type="${s.input}" inputmode="${s.input==="email"?"email":"text"}" autocomplete="${s.input==="email"?"email":"given-name"}" placeholder="${s.ph}" value="${(A[s.key]||"").replace(/"/g,"&quot;")}">
-      <div class="err" id="err"></div>${s.note?`<p class="hint">${s.note}</p>`:""}</div>`;
+      <input class="field" id="inp" type="${s.input}" inputmode="${isMail?"email":"text"}" autocomplete="${isMail?"email":"given-name"}" autocapitalize="${isMail?"off":"words"}" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="${s.ph}" value="${(A[s.key]||"").replace(/"/g,"&quot;")}">
+      ${isMail?`<div class="chips">${["@gmail.com","@hotmail.com","@outlook.com","@yahoo.com.br"].map(d=>`<button type="button" data-d="${d}">${d}</button>`).join("")}</div>`:""}
+      <div class="err" id="err"></div>
+      <button class="btn ibtn" id="igo" type="button">Continuar</button>${s.note?`<p class="hint">${s.note}</p>`:""}</div>`;
     const inp = document.getElementById("inp");
-    const go = ()=>{ const r = s.validate(inp.value); if(r!==true){ document.getElementById("err").textContent=r; return; }
-      A[s.key]=inp.value.trim(); save();
-      if(s.key==="email"){ track("Lead",{content_name:"quiz_leve28"},true); sendLead(); }
+    const go = ()=>{ if(lock) return; const r = s.validate(inp.value); if(r!==true){ document.getElementById("err").textContent=r; return; }
+      lock = true; A[s.key]=inp.value.trim(); save();
+      if(s.key==="email" && !sent._lead){ sent._lead=1; track("Lead",{content_name:"quiz_leve28"},true); sendLead(); }
       next(); };
-    inp.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
+    inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); go(); } });
+    inp.addEventListener("focus",()=>{ setTimeout(()=>{ try{ inp.scrollIntoView({block:"center",behavior:"smooth"}); }catch(e){} }, 350); });
+    document.getElementById("igo").onclick = go;
+    $app.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{ const loc=inp.value.trim().split("@")[0]; inp.value = loc + b.dataset.d; document.getElementById("err").textContent=""; inp.focus(); });
     setTimeout(()=>inp.focus(),300);
-    setCTA("Continuar", true, go);
+    setCTA(null);
   }
   else if(s.type==="loading"){
     setCTA(null);
     const rows=[["Analisando suas respostas",0],["Ajustando ao seu nível",1],["Respeitando suas limitações",2],["Montando os 28 treinos",3]];
     $app.innerHTML = `<div class="screen"><h2>${val(s.title)}</h2><p class="sub">Isso leva só alguns segundos.</p><div class="loader">${rows.map(r=>`<div class="lrow"><div class="lt"><span>${r[0]}</span><span id="lp${r[1]}">0%</span></div><div class="lb"><i id="lb${r[1]}"></i></div></div>`).join("")}</div>
-    <div class="card"><b>Enquanto isso:</b> cada treino do seu plano tem de 5 a 7 exercícios, com passo a passo, timer e uma versão mais fácil.</div></div>`;
+    <div class="card"><b>Enquanto isso:</b> cada treino tem aquecimento, parte principal e alongamento, com passo a passo e versão mais fácil de cada exercício.</div></div>`;
     let k=0, p=0;
     const t=setInterval(()=>{ p+= 4+Math.random()*7; if(p>=100){ p=100; }
       document.getElementById("lb"+k).style.width=p+"%"; document.getElementById("lp"+k).textContent=Math.round(p)+"%";
@@ -395,7 +432,7 @@ function renderResult(){
   </div>
   <p class="small">Avaliação de bem-estar baseada nas suas respostas. Não é diagnóstico médico.</p></div>`;
   setCTA("Ver meu plano", true, next, true);
-  track("QuizResult",{perfil:p.id, score:p.score});
+  if(!sent._res){ sent._res=1; const sg=A._t0?Math.round((Date.now()-A._t0)/1000):0; track("QuizResult", (sg>0&&sg<3600)?{segundos:sg}:{}); }
 }
 
 function renderProjection(){
@@ -412,7 +449,7 @@ function renderProjection(){
    <path d="${path}" fill="none" stroke="#C8664A" stroke-width="3" stroke-linecap="round"/>
    ${pts.map((v,k)=>`<circle cx="${x(k)}" cy="${y(v)}" r="5" fill="#fff" stroke="#C8664A" stroke-width="3"/>`).join("")}
    ${["Hoje","Sem 1","Sem 2","Sem 3","Sem 4"].map((t,k)=>`<text x="${x(k)}" y="${H-3}" text-anchor="middle" font-size="11" fill="#7A6E68" font-family="Inter">${t}</text>`).join("")}
-   <text x="${x(4)}" y="${y(alvo)-12}" text-anchor="middle" font-size="12" font-weight="700" fill="#4E8B6B" font-family="Poppins">meta ${alvo}</text>
+   <text x="${x(4)+10}" y="${y(alvo)-12}" text-anchor="end" font-size="12" font-weight="700" fill="#4E8B6B" font-family="Poppins">meta ${alvo}</text>
   </svg><p class="small center">Meta de índice de mobilidade até ${fim}, treinando ${A.tempo||15} min por dia</p></div>
   <div class="ba"><div class="now"><b>Hoje</b><ul><li>• ${A.dia==="dolorida"?"Dor no fim do dia":"Cansaço no fim do dia"}</li><li>• ${A.flex==="sim"?"Boa flexibilidade":"Corpo rígido"}</li><li>• ${p.nome}</li></ul></div>
   <div class="then"><b>Em 28 dias</b><ul><li>• Mais disposição</li><li>• Postura mais alinhada</li><li>• ${objTxt[A.objetivo]?objTxt[A.objetivo].charAt(0).toUpperCase()+objTxt[A.objetivo].slice(1):"Corpo mais firme"}</li></ul></div></div>
@@ -421,17 +458,17 @@ function renderProjection(){
    <li>Passo a passo de cada exercício com versão mais fácil${(A.limites||[]).filter(x=>x!=="nenhuma").length?" e adaptação pra "+A.limites.filter(x=>x!=="nenhuma").map(x=>({joelho:"joelho",lombar:"lombar",ombro:"ombro"})[x]).join(" e "):""}</li>
    <li>Timer guiado e check de dia concluído</li><li>Acesso pelo celular, na hora</li></ul></div>
   <p class="small">Projeção ilustrativa baseada na constância do plano. Resultados variam de pessoa pra pessoa.</p></div>`;
-  setCTA("Continuar", true, next, true);
+  setCTA("Ver o valor do meu plano", true, next, true);
 }
 
 function renderScratch(){
-  $app.innerHTML = `<div class="screen center"><div class="kicker">Presente de boas-vindas</div><h2>Raspe e descubra seu desconto</h2><p class="sub">Use o dedo (ou o mouse) pra raspar.</p>
+  $app.innerHTML = `<div class="screen center"><div class="kicker">Presente de boas-vindas</div><h2>Raspe e descubra seu desconto</h2><p class="sub">Passe o dedo no cartão pra raspar.</p>
   <div class="scratch" id="sc"><div class="prize"><b>30% OFF</b><span>no seu plano de 28 dias</span></div><canvas id="cv"></canvas></div>
-  <p class="small mt" id="schint">Raspe pelo menos metade do cartão.</p></div>`;
+  <p class="small mt" id="schint">Raspe um pedaço do cartão.</p></div>`;
   setCTA(null);
   const cv=document.getElementById("cv"), box=document.getElementById("sc");
   const dpr=window.devicePixelRatio||1, w=box.clientWidth, h=box.clientHeight;
-  cv.width=w*dpr; cv.height=h*dpr; const ctx=cv.getContext("2d"); ctx.scale(dpr,dpr);
+  cv.width=w*dpr; cv.height=h*dpr; const ctx=cv.getContext("2d",{willReadFrequently:true}); ctx.scale(dpr,dpr);
   const gr=ctx.createLinearGradient(0,0,w,h); gr.addColorStop(0,"#C9BFB8"); gr.addColorStop(1,"#A8998F");
   ctx.fillStyle=gr; ctx.fillRect(0,0,w,h);
   ctx.fillStyle="#fff"; ctx.font="600 20px Poppins, sans-serif"; ctx.textAlign="center"; ctx.fillText("RASPE AQUI ✨", w/2, h/2+7);
@@ -439,13 +476,13 @@ function renderScratch(){
   let down=false, done=false;
   const pos=e=>{ const r=cv.getBoundingClientRect(); const t=e.touches?e.touches[0]:e; return [t.clientX-r.left,t.clientY-r.top]; };
   const scr=e=>{ if(!down||done) return; e.preventDefault(); const [x,y]=pos(e); ctx.beginPath(); ctx.arc(x,y,24,0,Math.PI*2); ctx.fill(); check(); };
-  let n=0; function check(){ if(++n%8) return; const d=ctx.getImageData(0,0,cv.width,cv.height).data; let c=0; for(let k=3;k<d.length;k+=40) if(d[k]===0) c++; if(c/(d.length/40)>.5) reveal(); }
+  let n=0; function check(){ if(++n%8) return; const d=ctx.getImageData(0,0,cv.width,cv.height).data; let c=0; for(let k=3;k<d.length;k+=40) if(d[k]===0) c++; if(c/(d.length/40)>.3) reveal(); }
   function reveal(){ if(done) return; done=true; cv.style.transition="opacity .4s"; cv.style.opacity=0; A._cupom=true; save();
     document.getElementById("schint").innerHTML="<b>Parabéns, "+nome()+"!</b> Seu desconto de 30% foi aplicado e está reservado por "+C.minutosReserva+" minutos.";
     track("ScratchRevealed",{}); setCTA("Ver meu plano com desconto", true, next, true); }
   cv.addEventListener("mousedown",e=>{down=true;scr(e)}); cv.addEventListener("mousemove",scr); window.addEventListener("mouseup",()=>down=false);
   cv.addEventListener("touchstart",e=>{down=true;scr(e)},{passive:false}); cv.addEventListener("touchmove",scr,{passive:false}); cv.addEventListener("touchend",()=>down=false);
-  setTimeout(()=>{ if(!done){ document.getElementById("schint").innerHTML+=' <a href="#" id="skip">Revelar</a>'; document.getElementById("skip").onclick=e=>{e.preventDefault();reveal();}; } }, 6000);
+  setTimeout(()=>{ if(!done && S[i] && S[i].type==="scratch") setCTA("Revelar agora", true, reveal); }, 3000);
 }
 
 function renderOffer(){
@@ -454,7 +491,7 @@ function renderOffer(){
   const pre = (u)=>{ const url=new URL(u, location.href);
     ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(k=>{ if(A["_"+k]) url.searchParams.set(k,A["_"+k]); });
     if(A.email) url.searchParams.set("email",A.email); if(A.nome) url.searchParams.set("name",A.nome);
-    url.searchParams.set("src","quiz_"+(A._perfil||"x")); return url.toString(); };
+    url.searchParams.set("src","quiz_a"); return url.toString(); };
   $app.innerHTML = `<div class="screen">
   <div class="timer"><span>Desconto reservado por</span><b id="tm">${String(C.minutosReserva).padStart(2,"0")}:00</b></div>
   <h2>${nome()}, seu plano <span style="color:var(--brand)">${p.nome}</span> está pronto</h2>
@@ -477,7 +514,13 @@ function renderOffer(){
    <details><summary>É assinatura?</summary><p>Não. Pagamento único, sem cobrança recorrente.</p></details>
   </div>
   <p class="disc">Conteúdo de bem-estar e atividade física leve. Não substitui avaliação ou acompanhamento médico. Resultados variam conforme constância e condição individual. Em caso de dor, pare o exercício.</p></div>`;
-  const go = ()=>{ A._plano=plan; save(); track("InitiateCheckout",{value:P[plan],currency:"BRL",content_name:plan},true); location.href = pre(C.checkout[plan]); };
+  let going=false;
+  const go = ()=>{ if(going) return; going=true; A._plano=plan; save();
+    track("InitiateCheckout",{value:P[plan],currency:"BRL",content_name:plan},true);
+    const url = pre(C.checkout[plan]);
+    $cta.textContent="Abrindo o pagamento…"; $cta.classList.remove("pulse");
+    setTimeout(()=>{ location.href = url; }, 380);
+    setTimeout(()=>{ going=false; if(S[i] && S[i].type==="offer") setCTA("Quero meu plano · R$ "+fmtBR(P[plan]), true, go, true); }, 4500); };
   $app.querySelectorAll(".plan").forEach(b=>b.onclick=()=>{ plan=b.dataset.p; $app.querySelectorAll(".plan").forEach(x=>x.classList.toggle("sel",x===b)); setCTA("Quero meu plano · R$ "+fmtBR(P[plan]), true, go, true); });
   setCTA("Quero meu plano · R$ "+fmtBR(P[plan]), true, go, true);
   let end = A._fimReserva || (Date.now()+C.minutosReserva*60000); A._fimReserva=end; save();
