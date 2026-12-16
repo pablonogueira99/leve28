@@ -207,7 +207,7 @@ function startOnce(){ if(started) return; started=true; if(!A._t0){ A._t0=Date.n
 /* ---------- Helpers de texto ---------- */
 const nome = ()=>{ const n=(A.nome||"").trim().split(/\s+/)[0]||""; return n ? n.charAt(0).toUpperCase()+n.slice(1).toLowerCase() : ""; };
 const faixa = ()=> A.idade || "45–54";
-const objTxt = {barriga:"barriga mais firme", postura:"postura e costas mais fortes", gluteos:"glúteos e pernas mais firmes", leveza:"mais leveza e disposição"};
+const objTxt = {barriga:"barriga mais firme", postura:"postura reta e costas sem dor", gluteos:"glúteos e pernas mais firmes", leveza:"mais leveza e disposição"};
 const cap = t => t.charAt(0).toUpperCase()+t.slice(1);
 const fmtBR = v => v.toFixed(2).replace(".",",");
 function dataFim(){ const d=new Date(); d.setDate(d.getDate()+28); return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"long"}); }
@@ -234,20 +234,20 @@ function perfil(){
 
 /* ---------- Telas ---------- */
 const S = [
- {id:"idade", type:"single", grid:true, kicker:"Teste rápido",
+ {id:"idade", type:"single", grid:true, kicker:"Teste de 1 minuto",
   title:"Qual plano de<br>Pilates na Parede<br><i>combina com você?</i>",
   sub:"Escolha sua idade e monte seu plano de 28 dias",
   opts:[["35–44","🌷","35 a 44"],["45–54","🌸","45 a 54"],["55–64","🌺","55 a 64"],["65+","🌼","65 ou mais"]], key:"idade", auto:true},
  {id:"objetivo", type:"single", key:"objetivo", auto:true,
   title:"Qual é o seu objetivo principal?",
-  opts:[["barriga","🔥","Barriga mais firme"],["postura","🙋‍♀️","Postura e costas mais fortes"],["gluteos","🍑","Glúteos e pernas firmes"],["leveza","🌿","Mais leveza e disposição"]]},
+  opts:[["barriga","🔥","Barriga mais firme"],["postura","🙋‍♀️","Postura e costas sem dor"],["gluteos","🍑","Glúteos e pernas firmes"],["leveza","🌿","Mais leveza e disposição"]]},
  {id:"zonas", type:"multi", key:"zonas",
   title:"Em quais partes você quer ver diferença primeiro?", sub:"Pode marcar mais de uma.",
   opts:[["barriga","⭕","Barriga"],["bracos","💪","Braços"],["gluteos","🍑","Glúteos"],["coxas","🦵","Coxas"],["costas","🔙","Costas e postura"]]},
  {id:"eco1", type:"echo",
-  render:()=>`<div class="kicker">Anotado</div><h2>Dá pra treinar ${({barriga:"o abdômen",postura:"postura e costas",gluteos:"glúteos e pernas",leveza:"o corpo todo, sem pressa"})[A.objetivo]||"o corpo todo"} em casa, começando do zero</h2>
-  <div class="echo"><div class="big">Por que a parede?</div>A parede dá apoio e serve de referência: você sente quando está alinhada e faz o movimento com mais controle, no seu ritmo. São exercícios de pilates adaptados pra casa, com o passo a passo de cada um.</div>
-  <ul class="list"><li>Baixo impacto: sem pulo e sem corrida</li><li>15 minutos por dia, no seu horário</li><li>Começa do básico, com versão mais fácil de cada exercício</li></ul>`},
+  render:()=>`<div class="kicker">Boa notícia</div><h2>${cap(objTxt[A.objetivo]||"seu objetivo")} aos ${faixa()} anos é totalmente possível</h2>
+  <div class="echo"><div class="big">Por que a parede?</div>A parede é um apoio. Ela tira o peso das articulações e mostra se você está alinhada, então você trabalha o músculo certo sem precisar de instrutor do lado. É pilates de verdade, adaptado pra fazer em casa.</div>
+  <ul class="list"><li>Sem impacto: bom pra joelho e coluna</li><li>15 minutos por dia, no seu horário</li><li>Começa do zero, no seu nível</li></ul>`},
  {id:"dia", type:"single", key:"dia", auto:true,
   title:"Como você costuma se sentir no fim do dia?",
   opts:[["cansada","😩","Exausta, sem energia pra nada"],["dolorida","😣","Com dor nas costas ou no pescoço"],["ok","🙂","Normal, mas poderia ser melhor"],["energia","⚡","Com energia de sobra"]]},
@@ -256,9 +256,9 @@ const S = [
   opts:[["abaixar","🧺","Evito me abaixar pra pegar algo no chão"],["rigidez","🛏️","Acordo travada, demoro pra \"soltar\""],["escada","🚶‍♀️","Canso ou sinto o joelho na escada"],["costas","💺","Dor nas costas depois de ficar sentada"],["chao","🧸","Evito brincar no chão com filhos ou netos"],["nenhum","✨","Nenhuma dessas"]], exclusive:"nenhum"},
  {id:"eco2", type:"echo",
   render:()=>{ const n=(A.sinais||[]).filter(x=>x!=="nenhum").length;
-   return n>0 ? `<div class="kicker">Anotado</div><h2>Não é só com você: corpo parado enferruja em qualquer idade</h2>
-   <div class="echo">Pouco movimento deixa qualquer corpo mais duro e mais fraco. A parte boa: dá pra retomar aos poucos, 15 minutos por dia, com versão mais fácil de cada exercício. Se alguma dor é forte, nova ou não passa, mostre pro seu médico antes de começar.</div>`
-   : `<div class="kicker">Bom ponto de partida</div><h2>Melhor hora pra começar</h2><div class="echo">Manter costuma ser mais fácil do que retomar. Seu plano vai no seu ritmo.</div>`; }},
+   return n>0 ? `<div class="kicker">Anotado</div><h2>${n===1?"Esse sinal":"Esses "+n+" sinais"} não é idade, é falta de uso</h2>
+   <div class="echo">Músculo que não é usado fica fraco e encurtado, em qualquer idade. A parte boa: ele responde rápido quando volta a ser usado do jeito certo. Seu plano vai priorizar exatamente esses pontos.</div>`
+   : `<div class="kicker">Ótimo sinal</div><h2>Seu corpo ainda está respondendo bem</h2><div class="echo">É o melhor momento pra começar: manter é muito mais fácil do que recuperar. Seu plano vai focar em firmar e prevenir.</div>`; }},
  {id:"tentou", type:"multi", key:"tentou",
   title:"O que você já tentou antes?",
   opts:[["academia","🏋️‍♀️","Academia"],["caminhada","🚶‍♀️","Caminhada"],["app","📱","Vídeo ou app de treino"],["dieta","🥗","Dieta"],["nada","🤷‍♀️","Nunca tentei nada"]], exclusive:"nada"},
@@ -298,9 +298,9 @@ const S = [
   sub:"Ter uma data ajuda a manter a constância.",
   opts:[["fim_ano","🎄","Festas de fim de ano"],["viagem","✈️","Uma viagem"],["aniversario","🎂","Um aniversário"],["casamento","💍","Um casamento ou festa"],["nenhum","📅","Nada específico, quero começar já"]]},
  {id:"eco4", type:"echo",
-  render:()=>{ const ln={fim_ano:"Dá pra virar o ano com o treino já na rotina.",viagem:"Ter uma data ajuda a manter o ritmo. Marque no calendário.",aniversario:"Ter uma data ajuda a manter o ritmo. Marque no calendário.",casamento:"Ter uma data ajuda a manter o ritmo. Marque no calendário.",nenhum:"Sem data marcada? Então a data é amanhã."}[A.evento]||"";
-   return `<div class="kicker">Seu calendário</div><h2>Seu dia 1 é amanhã, ${dataInicio()}</h2>
-   <div class="echo"><div class="big">28 dias, até ${dataFim()}</div>${ln}</div>`; }},
+  render:()=>{ const ev={fim_ano:"das festas",viagem:"da sua viagem",aniversario:"do aniversário",casamento:"da festa",nenhum:""}[A.evento];
+   return `<div class="kicker">Seu calendário</div><h2>${ev?"Dá tempo de chegar diferente "+ev:"Começando amanhã, você termina em "+dataFim()}</h2>
+   <div class="echo"><div class="big">Início: ${dataInicio()}</div>28 dias de treinos curtos. Seu plano termina em <b>${dataFim()}</b>.</div>`; }},
  {id:"compromisso", type:"single", key:"compromisso", auto:true,
   title:"Quanto você está disposta a se comprometer com 15 minutos por dia?",
   opts:[["total","💯","Totalmente, é minha prioridade"],["quero","💪","Quero muito, vou me organizar"],["tentar","🙏","Vou tentar, mas tenho receio"]]},
@@ -398,7 +398,7 @@ function render(){
     setCTA(null);
     const rows=[["Analisando suas respostas",0],["Ajustando ao seu nível",1],["Respeitando suas limitações",2],["Montando os 28 treinos",3]];
     $app.innerHTML = `<div class="screen"><h2>${val(s.title)}</h2><p class="sub">Isso leva só alguns segundos.</p><div class="loader">${rows.map(r=>`<div class="lrow"><div class="lt"><span>${r[0]}</span><span id="lp${r[1]}">0%</span></div><div class="lb"><i id="lb${r[1]}"></i></div></div>`).join("")}</div>
-    <div class="card"><b>Enquanto isso:</b> cada treino tem aquecimento, parte principal e alongamento, com passo a passo e versão mais fácil de cada exercício.</div></div>`;
+    <div class="card"><b>Enquanto isso:</b> cada treino do seu plano tem de 5 a 7 exercícios, com passo a passo, timer e uma versão mais fácil.</div></div>`;
     let k=0, p=0;
     const t=setInterval(()=>{ p+= 4+Math.random()*7; if(p>=100){ p=100; }
       document.getElementById("lb"+k).style.width=p+"%"; document.getElementById("lp"+k).textContent=Math.round(p)+"%";
