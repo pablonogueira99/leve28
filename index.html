@@ -172,7 +172,7 @@ let A = {};            // respostas
 try{ A = JSON.parse(localStorage.getItem(STORE)||"{}"); }catch(e){ A = {}; }
 const save = ()=>{ try{ localStorage.setItem(STORE, JSON.stringify(A)); }catch(e){} };
 const UK=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","ttclid"];
-const VOLTOU = qs.get("utm_source")==="back_redirect"; let RET = false; if(!VOLTOU && UK.some(k=>qs.get(k))) UK.forEach(k=>{ delete A["_"+k]; });   // clique novo apaga a origem antiga
+if(!A._v1){ A._v1 = Math.random()<0.5 ? "A" : "B"; save(); } const V1 = A._v1; /* teste A/B da 1a tela */ const VOLTOU = qs.get("utm_source")==="back_redirect"; let RET = false; if(!VOLTOU && UK.some(k=>qs.get(k))) UK.forEach(k=>{ delete A["_"+k]; });   // clique novo apaga a origem antiga
 if(!VOLTOU) UK.forEach(k=>{ if(qs.get(k)) A["_"+k]=qs.get(k); });
 save();
 
@@ -198,10 +198,10 @@ function track(name, data, standard){
 function trackStep(id, idx){ if(sent[id] || RET) return; sent[id]=1;
   const ORIG=["idade","objetivo","zonas","eco1","dia","sinais","eco2","tentou","barreira","eco3","flex","prancha","limites","tempo","horario","sono","evento","eco4","compromisso","nome","montando","email","diagnostico","projecao","raspadinha","oferta"]; const k=ORIG.indexOf(id); const nn=String(k>=0?k+1:idx+1).padStart(2,"0");
   track("QuizStep", {step:"s"+nn, step_n:(k>=0?k+1:idx+1)});
-  track("Q"+nn, {});   // um evento por tela, com código neutro (tabela de telas fica fora do pixel)
+  track("Q"+nn, {}); if(idx===0) track("T1"+V1+"_viu", {});   // um evento por tela, com código neutro (tabela de telas fica fora do pixel)
 }
 let started=false;
-function startOnce(){ if(started) return; started=true; if(!A._t0){ A._t0=Date.now(); save(); } track("QuizStart", {}); }
+function startOnce(){ if(started) return; started=true; if(!A._t0){ A._t0=Date.now(); save(); } track("QuizStart", {}); track("T1"+V1+"_respondeu", {}); }
 
 /* ---------- Helpers de texto ---------- */
 const nome = ()=>{ const n=(A.nome||"").trim().split(/\s+/)[0]||""; return n ? n.charAt(0).toUpperCase()+n.slice(1).toLowerCase() : ""; };
@@ -233,9 +233,9 @@ function perfil(){
 
 /* ---------- Telas ---------- */
 const S = [
- {id:"idade", type:"single", grid:true, kicker:"Teste de 1 minuto",
-  title:"Qual plano de<br>Pilates na Parede<br><i>combina com você?</i>",
-  sub:"Escolha sua idade e monte seu plano de 28 dias",
+ {id:"idade", type:"single", grid:true, kicker: V1==="B" ? "Teste grátis de 1 minuto" : "Teste de 1 minuto",
+  title: V1==="B" ? "Descubra o que está<br>travando seu corpo<br><i>em 1 minuto</i>" : "Qual plano de<br>Pilates na Parede<br><i>combina com você?</i>",
+  sub: V1==="B" ? "Você recebe seu diagnóstico e um plano de Pilates na Parede de 28 dias. Pra começar, qual a sua idade?" : "Escolha sua idade e monte seu plano de 28 dias",
   opts:[["35–44","🌷","35 a 44"],["45–54","🌸","45 a 54"],["55–64","🌺","55 a 64"],["65+","🌼","65 ou mais"]], key:"idade", auto:true},
  {id:"objetivo", type:"single", key:"objetivo", auto:true,
   title:"Qual é o seu objetivo principal?",
