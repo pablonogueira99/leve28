@@ -169,8 +169,8 @@ let A = {};
 try{ A = JSON.parse(localStorage.getItem(STORE)||"{}"); }catch(e){ A = {}; }
 const save = ()=>{ try{ localStorage.setItem(STORE, JSON.stringify(A)); }catch(e){} };
 const UK=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","ttclid"];
-if(UK.some(k=>qs.get(k))) UK.forEach(k=>{ delete A["_"+k]; });
-UK.forEach(k=>{ if(qs.get(k)) A["_"+k]=qs.get(k); });
+const VOLTOU = qs.get("utm_source")==="back_redirect"; let RET = false; if(!VOLTOU && UK.some(k=>qs.get(k))) UK.forEach(k=>{ delete A["_"+k]; });
+if(!VOLTOU) UK.forEach(k=>{ if(qs.get(k)) A["_"+k]=qs.get(k); });
 save();
 
 /* ---------- Tracking ---------- */
@@ -183,15 +183,14 @@ loadPixel();
 window.dataLayer = window.dataLayer || [];
 const sent = {};
 function track(name, data, standard){
-  data = data||{};
+  data = Object.assign({cr: A._utm_content||"sem_utm"}, data||{});
   window.dataLayer.push(Object.assign({event:"leve28_"+name}, data));
   if(window.fbq){ standard ? fbq('track', name, data) : fbq('trackCustom', name, data); }
 }
-function trackStep(id, idx){
-  if(sent[id]) return; sent[id]=1;
+function trackStep(id, idx){ if(sent[id] || RET) return; sent[id]=1;
   const nn=String(idx+1).padStart(2,"0");
   track("QuizStep", {step:"s"+nn, step_n:idx+1, lang:"es"});
-  track("Q"+nn, {lang:"es"});
+  track("QE"+nn, {lang:"es"});
 }
 let started=false;
 function startOnce(){ if(started) return; started=true; if(!A._t0){ A._t0=Date.now(); save(); } track("QuizStart", {lang:"es"}); }
@@ -419,7 +418,7 @@ function renderResult(){
   </div>
   <p class="small">Evaluación de bienestar basada en tus respuestas. No es un diagnóstico médico.</p></div>`;
   setCTA("Ver mi plan", true, next, true);
-  if(!sent._res){ sent._res=1; const sg=A._t0?Math.round((Date.now()-A._t0)/1000):0; track("QuizResult", (sg>0&&sg<3600)?{segundos:sg,lang:"es"}:{lang:"es"}); }
+  if(!sent._res){ sent._res=1; const sg=A._t0?Math.round((Date.now()-A._t0)/1000):0; track("QuizResult", (sg>0&&sg<3600)?{segundos:sg,lang:"es"}:{lang:"es"}); track("CompleteRegistration",{content_name:"diagnostico"},true); }
 }
 
 function renderProjection(){
@@ -474,7 +473,7 @@ function renderScratch(){
 }
 
 function renderOffer(){
-  const p = perfil(), P=C.precos;
+  const p = perfil(), P=C.precos; if(!sent._atc && !RET){ sent._atc=1; track("AddToCart",{value:P.p4,currency:"USD",content_name:"oferta"},true); }
   const pre = (u)=>{ const url=new URL(u, location.href);
     ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(k=>{ if(A["_"+k]) url.searchParams.set(k,A["_"+k]); });
     if(A.email) url.searchParams.set("email",A.email); if(A.nome) url.searchParams.set("name",A.nome);
@@ -516,8 +515,6 @@ function renderOffer(){
 }
 
 if(qs.get("retomar")==="1" && A.email){ i = S.findIndex(s=>s.id==="diagnostico"); }
-render();
-})();
-</script>
+if(VOLTOU && A.email){ RET = true; i = S.findIndex(s=>s.id==="oferta"); track("VoltouDoCheckout",{}); } render(); })(); </script>
 </body>
 </html>
