@@ -172,8 +172,8 @@ let A = {};            // respostas
 try{ A = JSON.parse(localStorage.getItem(STORE)||"{}"); }catch(e){ A = {}; }
 const save = ()=>{ try{ localStorage.setItem(STORE, JSON.stringify(A)); }catch(e){} };
 const UK=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","ttclid"];
-if(UK.some(k=>qs.get(k))) UK.forEach(k=>{ delete A["_"+k]; });   // clique novo apaga a origem antiga
-UK.forEach(k=>{ if(qs.get(k)) A["_"+k]=qs.get(k); });
+const VOLTOU = qs.get("utm_source")==="back_redirect"; let RET = false; if(!VOLTOU && UK.some(k=>qs.get(k))) UK.forEach(k=>{ delete A["_"+k]; });   // clique novo apaga a origem antiga
+if(!VOLTOU) UK.forEach(k=>{ if(qs.get(k)) A["_"+k]=qs.get(k); });
 save();
 
 /* ---------- Tracking ---------- */
@@ -190,13 +190,12 @@ loadPixel(); loadTT();
 window.dataLayer = window.dataLayer || [];
 const sent = {};
 function track(name, data, standard){
-  data = data||{};
+  data = Object.assign({cr: A._utm_content||"sem_utm"}, data||{});
   window.dataLayer.push(Object.assign({event:"leve28_"+name}, data));
   if(window.fbq){ standard ? fbq('track', name, data) : fbq('trackCustom', name, data); }
   if(window.ttq){ try{ ttq.track(name, data); }catch(e){} }
 }
-function trackStep(id, idx){
-  if(sent[id]) return; sent[id]=1;
+function trackStep(id, idx){ if(sent[id] || RET) return; sent[id]=1;
   const nn=String(idx+1).padStart(2,"0");
   track("QuizStep", {step:"s"+nn, step_n:idx+1});
   track("Q"+nn, {});   // um evento por tela, com código neutro (tabela de telas fica fora do pixel)
@@ -432,7 +431,7 @@ function renderResult(){
   </div>
   <p class="small">Avaliação de bem-estar baseada nas suas respostas. Não é diagnóstico médico.</p></div>`;
   setCTA("Ver meu plano", true, next, true);
-  if(!sent._res){ sent._res=1; const sg=A._t0?Math.round((Date.now()-A._t0)/1000):0; track("QuizResult", (sg>0&&sg<3600)?{segundos:sg}:{}); }
+  if(!sent._res){ sent._res=1; const sg=A._t0?Math.round((Date.now()-A._t0)/1000):0; track("QuizResult", (sg>0&&sg<3600)?{segundos:sg}:{}); track("CompleteRegistration",{content_name:"diagnostico"},true); }
 }
 
 function renderProjection(){
@@ -486,7 +485,7 @@ function renderScratch(){
 }
 
 function renderOffer(){
-  const p = perfil(), P=C.precos;
+  const p = perfil(), P=C.precos; if(!sent._atc && !RET){ sent._atc=1; track("AddToCart",{value:P[A._plano||"p4"],currency:"BRL",content_name:"oferta"},true); }
   let plan = A._plano || "p4";
   const pre = (u)=>{ const url=new URL(u, location.href);
     ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(k=>{ if(A["_"+k]) url.searchParams.set(k,A["_"+k]); });
@@ -532,8 +531,6 @@ function renderOffer(){
 
 /* retomar de onde parou se a pessoa voltar com ?retomar=1 */
 if(qs.get("retomar")==="1" && A.email){ i = S.findIndex(s=>s.id==="diagnostico"); }
-render();
-})();
-</script>
+if(VOLTOU && A.email){ RET = true; i = S.findIndex(s=>s.id==="oferta"); track("VoltouDoCheckout",{}); } render(); })(); </script>
 </body>
 </html>
