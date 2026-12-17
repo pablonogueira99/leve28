@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Leve28 · Mi plan</title>
+<meta name="theme-color" content="#F7F1EC">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Leve28">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Fraunces:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F1EC;--card:#fff;--ink:#2B2320;--muted:#5F544E;--line:#EADFD7;--brand:#C8664A;--brand-d:#A9503A;--brand-l:#F6E3DB;--ok:#4E8B6B;--ok-l:#E3F1E9;--shadow:0 6px 24px rgba(60,35,25,.08)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Poppins,sans-serif;line-height:1.2}
+.wrap{max-width:520px;margin:0 auto;padding:16px 18px calc(90px + env(safe-area-inset-bottom))}
+.hello{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.hello h1{font-size:22px}
+.streak{background:#fff;border-radius:99px;padding:6px 12px;font-weight:600;box-shadow:var(--shadow);font-size:14px}
+.card{background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.kicker{font-size:12px;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.today h2{font-size:22px;margin-bottom:6px}
+.muted{color:var(--muted);font-size:14px}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--brand);color:#fff;font:600 17px Poppins,sans-serif;padding:16px;cursor:pointer;text-align:center;text-decoration:none;margin-top:14px}
+.btn.sec{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.exl{list-style:none;margin-top:12px;display:grid;gap:8px}
+.exl li{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--bg);border-radius:12px;font-size:15px}
+.exl li span:last-child{color:var(--muted);white-space:nowrap}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{aspect-ratio:1;border-radius:12px;background:#fff;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 15px Poppins;cursor:pointer;color:var(--ink)}
+.day small{font:500 9px Inter;color:var(--muted)}
+.day.done{background:var(--ok);border-color:var(--ok);color:#fff}.day.done small{color:#E3F1E9}
+.day.cur{border-color:var(--brand)}
+.day.lock{opacity:.4}
+.wk{font:600 14px Poppins;margin:14px 0 8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:10}
+nav button{background:none;border:0;font:500 12px Inter;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 10px}
+nav button b{font-size:20px}
+nav button.on{color:var(--brand)}
+.exitem{display:flex;gap:12px;align-items:center;cursor:pointer}
+.thumb{width:64px;height:64px;border-radius:12px;background:var(--brand-l);flex:none;display:flex;align-items:center;justify-content:center;font-size:26px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.tagc{display:inline-block;font-size:11px;background:var(--bg);border-radius:99px;padding:2px 8px;margin-right:4px;color:var(--muted)}
+.player{position:fixed;inset:0;background:var(--bg);z-index:30;display:none;flex-direction:column;max-width:520px;margin:0 auto;padding:16px 18px calc(16px + env(safe-area-inset-bottom))}
+.player.on{display:flex}
+.ptop{display:flex;justify-content:space-between;align-items:center}
+.ptop button{background:#fff;border:1px solid var(--line);border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer}
+.pmedia{margin:12px 0;border-radius:18px;background:var(--brand-l);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:72px;overflow:hidden}
+.pmedia img,.pmedia video{width:100%;height:100%;object-fit:cover}
+.pclock{font:700 64px Poppins;text-align:center;margin:4px 0}
+.pbar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--brand);width:0}
+.psteps{font-size:15px;margin-top:10px;overflow:auto;flex:1}
+.psteps ol{padding-left:20px;display:grid;gap:4px}
+.prow{display:flex;gap:10px;margin-top:10px}
+.prow .btn{margin-top:0}
+.rest{color:var(--ok)}
+.modal{position:fixed;inset:0;background:rgba(43,35,32,.45);z-index:40;display:none;align-items:flex-end}
+.modal.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:520px;margin:0 auto;border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.sheet ol{padding-left:20px;margin:10px 0;display:grid;gap:6px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;font:500 16px Inter;margin-bottom:8px;cursor:pointer;color:var(--ink)}
+.opt.sel{border-color:var(--brand);background:#FFF8F5}
+.lockbox{border:2px dashed var(--line);border-radius:18px;padding:18px;text-align:center;margin-bottom:14px}
+.field{width:100%;border:2px solid var(--line);border-radius:14px;padding:14px;font:500 16px Inter;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600;width:70px}
+.disc{font-size:12px;color:var(--muted);margin-top:18px}
+.brand{display:flex;align-items:center;gap:8px;font:italic 400 20px/1 Fraunces,Georgia,serif;margin-bottom:12px}.brand b{color:var(--brand);font-style:normal;font-weight:700}.brand svg{width:26px;height:26px}
+.pmedia svg,.thumb svg{display:block}
+.install{display:flex;gap:12px;align-items:center}.install .ic{font-size:30px}
+.install .btn{margin-top:10px;padding:12px}
+</style>
+</head>
+<body>
+<div class="wrap" id="view"></div>
+<nav id="nav">
+ <button data-t="hoje" class="on"><b>🏠</b>Hoy</button>
+ <button data-t="plano"><b>📅</b>Plan</button>
+ <button data-t="exs"><b>📖</b>Ejercicios</button>
+</nav>
+<div class="player" id="player"></div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script src="exercicios.js"></script>
+<script src="figs.js"></script>
+<script>
+(function(){
+/* ============ CONFIG ============ */
+const CFG = {
+  suporte: "",                                                   // link de suporte (WhatsApp wa.me/... ou mailto:...). Vazio = mostra o aviso pra responder o e-mail da compra
+  ofertas: { facial:"", sono:"", cardapio:"", fases:"" }         // link de compra avulsa de cada extra (vazio = pedir pelo suporte)
+};
+/* ================================ */
+const qs = new URLSearchParams(location.search);
+const LS = (k,v)=>{ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||"null"); localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; } };
+let A = LS("leve28_quiz_es") || {};
+let ACC = LS("leve28_acc_es") || {};
+let DONE = LS("leve28_done_es") || {};
+/* Liberação por link: ?libera=p4,facial  (cada produto da Kirvano entrega o link com o seu código) */
+if(qs.get("libera")){ qs.get("libera").split(",").forEach(k=>ACC[k.trim()]=1); if(ACC.p12) ACC.fases=1; LS("leve28_acc_es",ACC); history.replaceState(null,"",location.pathname); }
+if(!ACC.inicio && (ACC.p4||ACC.p12)){ ACC.inicio = new Date().toISOString().slice(0,10); LS("leve28_acc_es",ACC); }
+const temPlano = ()=> ACC.p4 || ACC.p12;
+const EX = Object.fromEntries(EXS.map(e=>[e.id,e]));
+const icon = {aquecer:"🌬️",core:"⭕",gluteo:"🍑",postura:"🧍‍♀️",alongar:"🧘‍♀️"};
+const nome = ()=>{ const n=(A.nome||"").trim().split(/\s+/)[0]||""; return n ? n.charAt(0).toUpperCase()+n.slice(1).toLowerCase() : ""; };
+const LOGO = `<div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#C8664A"/><path d="M26 82V46a24 24 0 0 1 48 0v36" fill="none" stroke="#F7F1EC" stroke-width="5.5" stroke-linecap="round"/><text x="50" y="72" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="30" fill="#F7F1EC">28</text></svg><span>leve<b>28</b></span></div>`;
+const supBtn = (cls)=> CFG.suporte ? `<a class="btn ${cls||""}" href="${CFG.suporte}">Hablar con soporte</a>` : `<p class="muted" style="margin-top:10px">¿Necesitas ayuda? Responde el e-mail de tu compra y te atendemos.</p>`;
+const compraBtn = (k, txt, cls)=> CFG.ofertas[k] ? `<a class="btn ${cls||""}" href="${CFG.ofertas[k]}">${txt}</a>` : supBtn(cls);
+let deferredPrompt=null; window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferredPrompt=e; const b=document.getElementById("inst"), t=document.getElementById("instalt"); if(b) b.style.display="block"; if(t) t.style.display="none"; });
+const standalone = ()=> window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+function installCard(){
+  if(standalone() || LS("leve28_inst_ok_es")) return "";
+  return `<div class="card install"><div class="ic">📲</div><div style="flex:1"><b>Pon Leve28 en tu pantalla de inicio</b><p class="muted" style="margin-top:4px">${isIOS?"En Safari, toca Compartir y después <b>Agregar a inicio</b>.":"Se abre como una app, sin descargar nada de la tienda."}</p>${isIOS?"":`<button class="btn" id="inst" style="display:${deferredPrompt?"block":"none"}">Instalar la app</button><p class="muted" id="instalt" style="margin-top:6px;display:${deferredPrompt?"none":"block"}">En Chrome, toca los 3 puntitos y luego <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</p>`}</div></div>`;
+}
+function bindInstall(){ const b=document.getElementById("inst"); if(b) b.onclick=async()=>{ if(!deferredPrompt) return; deferredPrompt.prompt(); const r=await deferredPrompt.userChoice; if(r&&r.outcome==="accepted") LS("leve28_inst_ok_es",1); deferredPrompt=null; draw(); }; }
+
+/* ---------- Gerador do plano ---------- */
+function rng(seed){ let s=seed%2147483647; if(s<=0)s+=2147483646; return ()=> (s=s*16807%2147483647)/2147483647; }
+function hash(t){ let h=7; for(const c of t) h=(h*31+c.charCodeAt(0))%1000003; return h; }
+function permitidos(){
+  const lim = (A.limites||[]).filter(x=>x!=="nenhuma");
+  return EXS.filter(e=>!e.evita.some(l=>lim.includes(l)));
+}
+function pesos(e){
+  let w=1; const z=A.zonas||[]; const o=A.objetivo;
+  if(o==="barriga" && e.foco.includes("barriga")) w+=2;
+  if(o==="gluteos" && (e.foco.includes("gluteos")||e.foco.includes("coxas"))) w+=2;
+  if(o==="postura" && (e.cat==="postura"||e.foco.includes("costas"))) w+=2;
+  if(o==="leveza" && (e.cat==="alongar"||e.cat==="core")) w+=1;
+  e.foco.forEach(f=>{ if(z.includes(f)) w+=1; });
+  return w;
+}
+function pick(list, r, n, excl){
+  const pool = list.filter(e=>!excl.includes(e.id)); const out=[];
+  while(out.length<n && pool.length){ const tot=pool.reduce((a,e)=>a+pesos(e),0); let x=r()*tot;
+    for(let k=0;k<pool.length;k++){ x-=pesos(pool[k]); if(x<=0){ out.push(pool[k]); pool.splice(k,1); break; } } }
+  return out;
+}
+function treino(dia){                 // dia 1..84
+  const r = rng(hash((A.objetivo||"x")+(A.idade||"")+(A.zonas||[]).join()+dia)*7+dia);
+  const semana = Math.ceil(dia/7), fase = Math.ceil(dia/28);
+  const T = (+A.tempo||15)*60;
+  const ok = permitidos();
+  const by = c=> ok.filter(e=>e.cat===c);
+  const solto = dia%7===0;
+  const trab = Math.min(60, [0,30,35,40,45][((semana-1)%4)+1] + (fase-1)*5 + (A.prancha===">60"?5:0) - (A.prancha==="<15"?5:0));
+  const descanso = 15;
+  let itens=[];
+  const aq = pick(by("aquecer"), r, 2, []);
+  aq.forEach(e=>itens.push({id:e.id, seg:45}));
+  if(solto){
+    pick(by("alongar").concat(by("postura")), r, 6, []).forEach(e=>itens.push({id:e.id, seg:60}));
+  } else {
+    const main = pick(ok.filter(e=>["core","gluteo","postura"].includes(e.cat)), r, 6, []);
+    let usado = itens.reduce((a,x)=>a+x.seg+descanso,0) + 2*(60+descanso);
+    let rodada=0;
+    while(usado < T && rodada<4){ for(const e of main){ if(usado + trab + descanso > T) break; itens.push({id:e.id, seg:trab}); usado += trab+descanso; } rodada++; }
+  }
+  pick(by("alongar"), r, 2, itens.map(x=>x.id)).forEach(e=>itens.push({id:e.id, seg:60}));
+  const total = Math.round(itens.reduce((a,x)=>a+x.seg+descanso,0)/60);
+  const titulo = solto ? "Día de soltar el cuerpo" : ({barriga:"Centro firme",gluteos:"Glúteo activo",postura:"Columna alineada",leveza:"Cuerpo ligero"}[A.objetivo]||"Entrenamiento del día") + (fase>1?" · fase "+fase:"");
+  return {dia, semana, fase, titulo, itens, total, descanso, solto};
+}
+function diaAtual(){
+  const max = 28;
+  for(let d=1; d<=max; d++) if(!DONE[d]) return d;
+  return max;
+}
+function streak(){ let n=0; for(let d=1; DONE[d]; d++) n++; return n; }
+
+/* ---------- Telas ---------- */
+const $v = document.getElementById("view");
+let tab = "hoje";
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{ tab=b.dataset.t; document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b)); draw(); window.scrollTo(0,0); });
+
+function draw(){
+  if(!temPlano()) return semAcesso();
+  if(!A.objetivo || !A.tempo) return onboarding();
+  ({hoje:vHoje, plano:vPlano, exs:vExs, extras:vExtras})[tab]();
+}
+function semAcesso(){
+  document.getElementById("nav").style.display="none";
+  $v.innerHTML = LOGO + `<div class="card" style="margin-top:20px"><h2>Entra con el enlace de tu compra</h2><p class="muted" style="margin-top:8px">Para activar tu plan en este celular, abre el enlace de acceso que está en el material de tu compra, en el e-mail de Lastlink. ¿No lo encuentras? Revisa la carpeta de spam.</p>${supBtn()}</div>`;
+}
+function onboarding(){
+  document.getElementById("nav").style.display="none";
+  const Q=[["objetivo","¿Cuál es tu objetivo principal?",[["barriga","Abdomen más firme"],["postura","Postura y espalda sin dolor"],["gluteos","Glúteos y piernas firmes"],["leveza","Más ligereza y energía"]]],
+           ["tempo","¿Cuánto tiempo al día?",[["10","10 minutos"],["15","15 minutos"],["20","20 minutos"]]],
+           ["limites","¿Alguna limitación?",[["nenhuma","Ninguna"],["joelho","Rodilla"],["lombar","Zona lumbar"],["ombro","Hombro o cuello"]]],
+           ["prancha","¿Cuánto aguantas en una plancha en la pared?",[["<15","Menos de 15 s"],["15-30","15 a 30 s"],["30-60","30 a 60 s"],[">60","Más de 1 min"]]]];
+  let k=0;
+  const step=()=>{ if(k>=Q.length){ LS("leve28_quiz_es",A); document.getElementById("nav").style.display="flex"; return draw(); }
+    const [key,t,opts]=Q[k];
+    $v.innerHTML=LOGO+`<div class="kicker">Vamos a ajustar tu plan · ${k+1}/${Q.length}</div><h2 style="margin-bottom:14px">${t}</h2>${k===0&&!A.nome?`<input class="field" id="nm" placeholder="Tu primer nombre">`:""}${opts.map(o=>`<button class="opt" data-v="${o[0]}">${o[1]}</button>`).join("")}`;
+    $v.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ const nm=document.getElementById("nm"); if(nm&&nm.value.trim()) A.nome=nm.value.trim();
+      A[key] = key==="limites" ? [b.dataset.v] : b.dataset.v; k++; step(); }); };
+  step();
+}
+function vHoje(){
+  const d = diaAtual(), t = treino(d), s=streak();
+  $v.innerHTML = LOGO + `<div class="hello"><h1>Hola${nome()?", "+nome():""} 👋</h1><span class="streak">🔥 ${s} ${s===1?"día":"días"}</span></div>
+  <div class="card today"><div class="kicker">Día ${d} de 28 · semana ${t.semana}</div><h2>${t.titulo}</h2><p class="muted">${resumo(t).length} ejercicios · ~${t.total} min</p>
+   <ul class="exl">${resumo(t).map(x=>`<li><span>${icon[EX[x.id].cat]} ${EX[x.id].nome}</span><span>${x.n>1?x.n+"× ":""}${x.seg}s</span></li>`).join("")}</ul>
+   <button class="btn" id="go">▶ Empezar entrenamiento</button></div>
+  ${d===1?`<div class="card"><b>Antes de empezar</b><p class="muted" style="margin-top:6px">Elige una pared libre, usa ropa cómoda y un tapete o una toalla. ¿Sentiste dolor (no lo confundas con el esfuerzo del músculo trabajando)? Detente y haz la versión más fácil.</p></div>`:""}
+  <div class="card"><b>Tu semana</b><div class="cal" style="margin-top:10px">${semanaCal(t.semana)}</div></div>
+  ${installCard()}
+  <p class="disc">Contenido de bienestar. No reemplaza la orientación médica. Si sientes dolor, detente.</p>`;
+  document.getElementById("go").onclick=()=>play(t);
+  bindDays(); bindInstall();
+}
+function resumo(t){ const m=[]; t.itens.forEach(x=>{ const l=m.find(y=>y.id===x.id); l? l.n++ : m.push({id:x.id,seg:x.seg,n:1}); }); return m; }
+function semanaCal(w){ let h=""; for(let d=(w-1)*7+1; d<=w*7; d++) h+=dayBtn(d); return h; }
+function dayBtn(d){ const lock = d>28 && !ACC.fases; return `<button class="day ${DONE[d]?"done":""} ${d===diaAtual()?"cur":""} ${lock?"lock":""}" data-d="${d}">${DONE[d]?"✓":d}<small>${d%7===0?"soltar":"día"}</small></button>`; }
+function bindDays(){ $v.querySelectorAll(".day").forEach(b=>b.onclick=()=>{ const d=+b.dataset.d; if(d>28&&!ACC.fases) return upsellFases(); verDia(d); }); }
+function verDia(d){
+  const t=treino(d);
+  sheet(`<div class="kicker">Día ${d} · semana ${t.semana}</div><h2>${t.titulo}</h2><p class="muted">~${t.total} min</p><ul class="exl">${resumo(t).map(x=>`<li><span>${icon[EX[x.id].cat]} ${EX[x.id].nome}</span><span>${x.n>1?x.n+"× ":""}${x.seg}s</span></li>`).join("")}</ul>
+  <button class="btn" id="sgo">▶ Hacer este entrenamiento</button>${DONE[d]?`<button class="btn sec" id="undo">Desmarcar como hecho</button>`:`<button class="btn sec" id="mk">Marcar como hecho</button>`}`);
+  document.getElementById("sgo").onclick=()=>{ closeSheet(); play(t); };
+  const mk=document.getElementById("mk"), un=document.getElementById("undo");
+  if(mk) mk.onclick=()=>{ DONE[d]=1; LS("leve28_done_es",DONE); closeSheet(); draw(); };
+  if(un) un.onclick=()=>{ delete DONE[d]; LS("leve28_done_es",DONE); closeSheet(); draw(); };
+}
+function vPlano(){
+  const fases = 1; let h=`<h1 style="font-size:22px;margin-bottom:4px">Tu plan</h1><p class="muted">Toca un día para ver el entrenamiento.</p>`;
+  for(let f=1; f<=1; f++){
+    h+=`<div class="card"><b>${"28 días"}</b>`;
+    if(f>fases){ h+=`<p class="muted" style="margin:6px 0">Mais 4 semanas com exercícios mais longos e novos desafios.</p><button class="btn sec" data-up="1">🔒 Liberar fases 2 e 3</button></div>`; continue; }
+    for(let w=(f-1)*4+1; w<=f*4; w++) h+=`<div class="wk">Semana ${w}</div><div class="cal">${semanaCal(w)}</div>`;
+    h+=`</div>`;
+  }
+  $v.innerHTML=h; bindDays(); $v.querySelectorAll("[data-up]").forEach(b=>b.onclick=upsellFases);
+}
+function vExs(){
+  const lim=(A.limites||[]).filter(x=>x!=="nenhuma");
+  $v.innerHTML=`<h1 style="font-size:22px;margin-bottom:12px">Ejercicios</h1>` + EXS.map(e=>`<div class="card exitem" data-id="${e.id}"><div class="thumb">${media(e,true)}</div><div><b>${e.nome}</b><div style="margin-top:4px"><span class="tagc">${({aquecer:"calentamiento",core:"abdomen",gluteo:"glúteo y piernas",postura:"postura",alongar:"estiramiento"})[e.cat]}</span>${e.evita.some(l=>lim.includes(l))?'<span class="tagc">⚠️ fuera de tu plan</span>':""}</div></div></div>`).join("");
+  $v.querySelectorAll(".exitem").forEach(c=>c.onclick=()=>verEx(EX[c.dataset.id]));
+}
+function media(e, thumb){ return window.FIG ? FIG(e.id, {anim:!thumb}) : icon[e.cat]; }
+function verEx(e){ sheet(`<div class="pmedia" style="margin-top:0">${media(e)}</div><h2>${e.nome}</h2><ol>${e.passos.map(p=>`<li>${p}</li>`).join("")}</ol><p><b>Error común:</b> ${e.erro}</p><p style="margin-top:6px"><b>Versión más fácil:</b> ${e.facil}</p><button class="btn sec" onclick="document.getElementById('modal').classList.remove('on')">Cerrar</button>`); }
+function vExtras(){
+  const box=(k,t,d,fn)=> ACC[k] ? `<div class="card"><b>${t}</b><p class="muted" style="margin:4px 0">${d}</p><button class="btn" data-open="${k}">Abrir</button></div>`
+   : `<div class="lockbox"><b>🔒 ${t}</b><p class="muted" style="margin:6px 0">${d}</p>${compraBtn(k,"Quero liberar","sec")}</div>`;
+  $v.innerHTML=`<h1 style="font-size:22px;margin-bottom:12px">Extras</h1>`+
+   box("facial","Pilates Facial 7 min","7 movimentos rápidos pro rosto, pra fazer depois do treino.")+
+   box("sono","Rotina Sono Leve","7 minutos de alongamento na cama pra desacelerar antes de dormir.")+
+   box("cardapio","Cardápio Leve 7 dias","Sugestões simples de café, almoço, lanche e jantar, com lista de compras.")+
+   box("fases","Fases 2 e 3 (semanas 5 a 12)","Mais 8 semanas de treino pra continuar evoluindo depois dos 28 dias.")+
+   `<div class="card"><b>Precisa de ajuda?</b>${supBtn("sec")}</div>`;
+  $v.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{ const k=b.dataset.open;
+    if(k==="facial") play({titulo:"Pilates Facial", itens:FACIAL.map(x=>({livre:x,seg:x.seg})), descanso:10});
+    if(k==="sono") play({titulo:"Sono Leve", itens:SONO.map(x=>({livre:x,seg:x.seg})), descanso:5});
+    if(k==="cardapio") sheet(`<h2>Cardápio Leve 7 dias</h2><p class="muted" style="margin:6px 0 10px">${CARDAPIO.intro}</p><b>Regras simples</b><ol>${CARDAPIO.regras.map(r=>`<li>${r}</li>`).join("")}</ol>${CARDAPIO.dias.map(d=>`<div class="card" style="box-shadow:none;border:1px solid var(--line)"><b>${d.d}</b><table><tr><td>Café</td><td>${d.cafe}</td></tr><tr><td>Almoço</td><td>${d.almoco}</td></tr><tr><td>Lanche</td><td>${d.lanche}</td></tr><tr><td>Jantar</td><td>${d.jantar}</td></tr></table></div>`).join("")}<b>Lista de compras</b><p class="muted">${CARDAPIO.lista}</p><button class="btn sec" onclick="document.getElementById('modal').classList.remove('on')">Fechar</button>`);
+    if(k==="fases"){ tab="plano"; document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t==="plano")); draw(); }
+  });
+}
+function upsellFases(){ sheet(`<h2>Continue depois dos 28 dias</h2><p class="muted" style="margin:8px 0">As fases 2 e 3 trazem mais 8 semanas de treino, com exercícios mais longos e novas combinações, pra você não parar no meio do caminho.</p>${compraBtn("fases","Liberar fases 2 e 3")}<button class="btn sec" onclick="document.getElementById('modal').classList.remove('on')">Agora não</button>`); }
+function sheet(h){ document.getElementById("sheet").innerHTML=h; document.getElementById("modal").classList.add("on"); }
+function closeSheet(){ document.getElementById("modal").classList.remove("on"); }
+document.getElementById("modal").onclick=e=>{ if(e.target.id==="modal") closeSheet(); };
+
+/* ---------- Player com timer ---------- */
+let actx; function beep(f,ms){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); const o=actx.createOscillator(), g=actx.createGain(); o.frequency.value=f; o.connect(g); g.connect(actx.destination); g.gain.value=.08; o.start(); setTimeout(()=>o.stop(),ms); }catch(e){} }
+function play(t){
+  const P=document.getElementById("player"); P.classList.add("on");
+  try{ navigator.wakeLock && navigator.wakeLock.request("screen").then(l=>P._lock=l); }catch(e){}
+  let k=0, rest=false, left=0, paused=false, timer;
+  const fila = t.itens;
+  const show=()=>{
+    const it=fila[k]; const e = it.livre ? null : EX[it.id];
+    const nm = it.livre ? it.livre.nome : e.nome;
+    const passos = it.livre ? `<p>${it.livre.txt}</p>` : `<ol>${e.passos.map(p=>`<li>${p}</li>`).join("")}</ol><p class="muted" style="margin-top:6px">Más fácil: ${e.facil}</p>`;
+    const prox = fila[k+1] ? (fila[k+1].livre? fila[k+1].livre.nome : EX[fila[k+1].id].nome) : "fin";
+    P.innerHTML=`<div class="ptop"><button id="px">✕</button><span class="muted">${k+1} de ${fila.length}</span><button id="pp">${paused?"▶":"❚❚"}</button></div>
+     <div class="pmedia">${rest?"😌":(e?media(e):"🙂")}</div>
+     <div class="kicker ${rest?"rest":""}">${rest?"Descansa · siguiente: "+prox:t.titulo}</div><h2>${rest?"Respira":nm}</h2>
+     <div class="pclock" id="pc">${left}</div><div class="pbar"><i id="pb"></i></div>
+     <div class="psteps">${rest?"":passos}</div>
+     <div class="prow"><button class="btn sec" id="pv">‹ Atrás</button><button class="btn" id="pn">Saltar ›</button></div>`;
+    document.getElementById("px").onclick=stop;
+    document.getElementById("pp").onclick=()=>{ paused=!paused; document.getElementById("pp").textContent=paused?"▶":"❚❚"; };
+    document.getElementById("pn").onclick=adv;
+    document.getElementById("pv").onclick=()=>{ if(k>0){ k--; rest=false; left=fila[k].seg; show(); } };
+  };
+  const start=()=>{ left = rest ? t.descanso : fila[k].seg; show(); beep(rest?440:880,150); };
+  const adv=()=>{ if(!rest && k<fila.length-1 && t.descanso){ rest=true; } else { rest=false; k++; } if(k>=fila.length) return fim(); start(); };
+  const tick=()=>{ if(paused) return; left--; const c=document.getElementById("pc"); if(c) c.textContent=Math.max(0,left);
+    const tot = rest? t.descanso : fila[k].seg; const b=document.getElementById("pb"); if(b) b.style.width=(100-left/tot*100)+"%";
+    if(left<=3 && left>0) beep(660,80); if(left<=0) adv(); };
+  function stop(){ clearInterval(timer); P.classList.remove("on"); try{ P._lock && P._lock.release(); }catch(e){} }
+  function fim(){ clearInterval(timer);
+    if(t.dia){ DONE[t.dia]=1; LS("leve28_done_es",DONE); }
+    beep(988,300);
+    P.innerHTML=`<div style="margin:auto;text-align:center"><div style="font-size:72px">🎉</div><h2>${t.dia?"¡Día "+t.dia+" completado!":"¡Completado!"}</h2><p class="muted" style="margin:8px 0">${t.dia?"Racha: "+streak()+" "+(streak()===1?"día":"días")+". Mañana hay más.":"Buen trabajo."}</p><button class="btn" id="pok">Volver al inicio</button></div>`;
+    document.getElementById("pok").onclick=()=>{ stop(); draw(); }; }
+  start(); timer=setInterval(tick,1000);
+}
+
+draw();
+if("serviceWorker" in navigator && location.protocol==="https:"){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+})();
+</script>
+</body>
+</html>
