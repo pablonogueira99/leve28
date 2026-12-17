@@ -491,7 +491,7 @@ function renderOffer(){
   const pre = (u)=>{ const url=new URL(u, location.href);
     ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(k=>{ if(A["_"+k]) url.searchParams.set(k,A["_"+k]); });
     if(A.email) url.searchParams.set("email",A.email); if(A.nome) url.searchParams.set("name",A.nome);
-    url.searchParams.set("src","quiz_a"); return url.toString(); };
+    url.searchParams.set("src","quiz_a"); url.searchParams.set("paymentMethod","pix"); return url.toString(); };
   $app.innerHTML = `<div class="screen">
   <div class="timer"><span>Desconto reservado por</span><b id="tm">${String(C.minutosReserva).padStart(2,"0")}:00</b></div>
   <h2>${nome()}, seu plano <span style="color:var(--brand)">${p.nome}</span> está pronto</h2>
