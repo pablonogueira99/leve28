@@ -481,6 +481,7 @@ function renderScratch(){
 }
 
 function renderOffer(){
+  A._ofertaTs = Date.now(); save();
   const p = perfil(), P=C.precos; if(!sent._atc && !RET){ sent._atc=1; track("AddToCart",{value:P[A._plano||"p4"],currency:"BRL",content_name:"oferta"},true); }
   let plan = A._plano || "p4";
   const pre = (u)=>{ const url=new URL(u, location.href);
@@ -527,6 +528,8 @@ function renderOffer(){
 
 /* retomar de onde parou se a pessoa voltar com ?retomar=1 */
 if(qs.get("retomar")==="1" && (A.nome||A.email)){ i = S.findIndex(s=>s.id==="diagnostico"); }
-if(VOLTOU && (A.nome||A.email)){ RET = true; i = S.findIndex(s=>s.id==="oferta"); track("VoltouDoCheckout",{}); } render(); })(); </script>
+const NAV = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]||{}).type;
+const VOLTOU_BACK = !VOLTOU && NAV==="back_forward" && A._ofertaTs && (Date.now()-A._ofertaTs < 6*3600*1000);
+if((VOLTOU || VOLTOU_BACK) && (A.nome||A.email)){ RET = true; i = S.findIndex(s=>s.id==="oferta"); track("VoltouDoCheckout",{via: VOLTOU?"redirect":"back"}); } render(); })(); </script>
 </body>
 </html>
