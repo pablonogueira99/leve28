@@ -102,3 +102,26 @@ window.SONO = [
  {nome:"Borboleta deitada", seg:45, txt:"Solas dos pés juntas e joelhos abertos. Mãos na barriga, respirando devagar."},
  {nome:"Relaxamento final", seg:60, txt:"Corpo solto. Vá relaxando dos pés à cabeça, uma parte por vez."}
 ];
+/* Barriga e Cintura 7 min (order bump) */
+window.BARRIGA = [
+ {id:"respiracao", seg:40},
+ {id:"prancha", seg:40},
+ {livre:{nome:"Abdominal curto com pés na parede", txt:"Deitada, joelhos dobrados e pés apoiados na parede. Mãos atrás da cabeça, sem puxar o pescoço. Solte o ar e tire só os ombros do chão, devagar. Volte e repita. Mais fácil: mãos no peito e subida bem curta."}, seg:40},
+ {id:"deadbug", seg:45},
+ {id:"toe_tap", seg:40},
+ {livre:{nome:"Torção de cintura em pé", txt:"Em pé, de lado para a parede, a um braço de distância. Gire o tronco e encoste as duas mãos na parede, com o quadril parado e a barriga firme. Volte devagar. Metade do tempo para cada lado."}, seg:40},
+ {id:"prancha_toque", seg:40},
+ {id:"ponte", seg:40},
+ {id:"lateral", seg:40}
+];
+/* Costas e Pescoço Leves 7 min (order bump) */
+window.COSTAS = [
+ {id:"respiracao", seg:40},
+ {id:"rolamento", seg:45},
+ {id:"gato", seg:45},
+ {id:"anjo", seg:45},
+ {livre:{nome:"Queixo para trás na parede", txt:"Costas e cabeça encostadas na parede. Leve o queixo um pouco para trás, como se fizesse um queixo duplo, sem tirar a cabeça da parede. Segure 3 segundos e solte. Sem forçar."}, seg:40},
+ {livre:{nome:"Círculos de ombro", txt:"Em pé ou sentada, braços soltos. Faça círculos grandes e lentos com os ombros, para trás. Na metade do tempo, inverta para a frente."}, seg:40},
+ {id:"peito", seg:40},
+ {id:"crianca", seg:60}
+];

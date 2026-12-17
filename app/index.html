@@ -92,7 +92,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 4px;bord
 /* ============ CONFIG ============ */
 const CFG = {
   suporte: "",                                                   // link de suporte (WhatsApp wa.me/... ou mailto:...). Vazio = mostra o aviso pra responder o e-mail da compra
-  ofertas: { facial:"", sono:"", cardapio:"", fases:"" }         // link de compra avulsa de cada extra (vazio = pedir pelo suporte)
+  ofertas: { facial:"", sono:"", cardapio:"", fases:"", barriga:"", costas:"" }         // link de compra avulsa de cada extra (vazio = pedir pelo suporte)
 };
 /* ================================ */
 const qs = new URLSearchParams(location.search);
@@ -248,12 +248,16 @@ function vExtras(){
   const box=(k,t,d,fn)=> ACC[k] ? `<div class="card"><b>${t}</b><p class="muted" style="margin:4px 0">${d}</p><button class="btn" data-open="${k}">Abrir</button></div>`
    : `<div class="lockbox"><b>🔒 ${t}</b><p class="muted" style="margin:6px 0">${d}</p>${compraBtn(k,"Quero liberar","sec")}</div>`;
   $v.innerHTML=`<h1 style="font-size:22px;margin-bottom:12px">Extras</h1>`+
+   box("barriga","Barriga e Cintura 7 min","9 movimentos focados no abdômen e na cintura, pra fazer junto com o treino do dia ou sozinho.")+
+   box("costas","Costas e Pescoço Leves 7 min","8 movimentos suaves pra soltar a tensão das costas, dos ombros e do pescoço.")+
    box("facial","Pilates Facial 7 min","7 movimentos rápidos pro rosto, pra fazer depois do treino.")+
    box("sono","Rotina Sono Leve","7 minutos de alongamento na cama pra desacelerar antes de dormir.")+
    box("cardapio","Cardápio Leve 7 dias","Sugestões simples de café, almoço, lanche e jantar, com lista de compras.")+
    box("fases","Fases 2 e 3 (semanas 5 a 12)","Mais 8 semanas de treino pra continuar evoluindo depois dos 28 dias.")+
    `<div class="card"><b>Precisa de ajuda?</b>${supBtn("sec")}</div>`;
   $v.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{ const k=b.dataset.open;
+    if(k==="barriga") play({titulo:"Barriga e Cintura", itens:BARRIGA, descanso:10});
+    if(k==="costas") play({titulo:"Costas e Pescoço", itens:COSTAS, descanso:10});
     if(k==="facial") play({titulo:"Pilates Facial", itens:FACIAL.map(x=>({livre:x,seg:x.seg})), descanso:10});
     if(k==="sono") play({titulo:"Sono Leve", itens:SONO.map(x=>({livre:x,seg:x.seg})), descanso:5});
     if(k==="cardapio") sheet(`<h2>Cardápio Leve 7 dias</h2><p class="muted" style="margin:6px 0 10px">${CARDAPIO.intro}</p><b>Regras simples</b><ol>${CARDAPIO.regras.map(r=>`<li>${r}</li>`).join("")}</ol>${CARDAPIO.dias.map(d=>`<div class="card" style="box-shadow:none;border:1px solid var(--line)"><b>${d.d}</b><table><tr><td>Café</td><td>${d.cafe}</td></tr><tr><td>Almoço</td><td>${d.almoco}</td></tr><tr><td>Lanche</td><td>${d.lanche}</td></tr><tr><td>Jantar</td><td>${d.jantar}</td></tr></table></div>`).join("")}<b>Lista de compras</b><p class="muted">${CARDAPIO.lista}</p><button class="btn sec" onclick="document.getElementById('modal').classList.remove('on')">Fechar</button>`);
