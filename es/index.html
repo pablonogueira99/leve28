@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leve28 · Pilates en la Pared</title>
+<meta name="description" content="Responde un test rápido y arma tu plan de Pilates en la Pared de 28 días: 15 minutos al día, en casa, sin equipo.">
+<meta name="theme-color" content="#F7F1EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Fraunces:ital,wght@0,600;0,700;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Fraunces:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet"></noscript>
+<script>
+/* ===================== CONFIGURAÇÃO — edite só aqui ===================== */
+window.LEVE28 = {
+  marca: "Leve28",
+  pixelId: "1732708541802512",                       // ID do pixel/dataset da Meta (ex.: "123456789012345")
+  checkout: {
+    p4: "https://lastlink.com/p/C3F3DCB9A/checkout-payment/"   // checkout em dólar da Lastlink (produto em espanhol)
+  },
+  precos: { p4: 7, p4de: 9.90 },   // US$; "de" = preço cheio sem o cupom da raspadinha
+  minutosReserva: 10
+};
+/* ======================================================================= */
+</script>
+<style>
+:root{
+  --bg:#F7F1EC; --card:#FFFFFF; --ink:#2B2320; --muted:#5F544E; --line:#EADFD7;
+  --brand:#C8664A; --brand-d:#A9503A; --brand-l:#F6E3DB; --ok:#4E8B6B; --ok-l:#E3F1E9; --gold:#E9B44C;
+  --r:18px; --shadow:0 6px 24px rgba(60,35,25,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.45}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:0 18px calc(110px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px}
+.top{display:flex;align-items:center;gap:12px}
+.back{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;color:var(--ink);cursor:pointer;visibility:hidden}
+.logo{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font:italic 400 22px/1 Fraunces,Georgia,'Times New Roman',serif;letter-spacing:-.02em}
+.logo b{color:var(--brand);font-style:normal;font-weight:700}
+.logo svg{width:26px;height:26px;flex:none}
+.stepn{width:36px;font-size:12px;color:var(--muted);text-align:right}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--brand);border-radius:9px;transition:width .35s}
+main{flex:1;padding-top:10px}
+.screen{animation:in .28s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{font-size:13px;font-weight:600;color:var(--brand);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+h1{font-size:27px;margin-bottom:10px}
+h2{font-size:22px;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:18px}
+.media{border-radius:var(--r);overflow:hidden;margin:6px 0 16px;background:var(--brand-l);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-size:64px}
+.media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
+.opts{display:grid;gap:10px}
+.opts.grid2{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:15px 14px;font:500 16px Inter,sans-serif;color:var(--ink);cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,transform .1s}
+.opt:active{transform:scale(.985)}
+.opt .ic{font-size:24px;width:30px;text-align:center;flex:none}
+.opt .tx{flex:1}
+.opt .tx small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:2px}
+.opt.sel{border-color:var(--brand);background:#FFF8F5}
+.opt .ck{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+.opt.sel .ck{background:var(--brand);border-color:var(--brand)}
+.grid2 .opt{flex-direction:column;text-align:center;padding:16px 10px}
+.grid2 .opt .ic{font-size:38px;width:auto}
+.field{width:100%;border:2px solid var(--line);border-radius:14px;padding:16px;font:500 17px Inter,sans-serif;background:#fff;color:var(--ink);outline:none}
+.field:focus{border-color:var(--brand)}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.err{font-size:13px;color:#B3261E;margin-top:8px;min-height:18px}
+.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:linear-gradient(to top,var(--bg) 70%,rgba(247,241,236,0));padding:16px 18px calc(16px + env(safe-area-inset-bottom))}
+.cta-bar .in{max-width:480px;margin:0 auto}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--brand);color:#fff;font:600 17px Poppins,sans-serif;padding:17px;cursor:pointer;box-shadow:0 8px 20px rgba(200,102,74,.35);text-align:center;text-decoration:none}
+.btn:disabled{background:#D9C9C0;box-shadow:none;cursor:not-allowed}
+.btn.pulse{animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+.card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.echo{background:var(--ok-l);border-radius:var(--r);padding:20px;margin:8px 0 14px}
+.echo .big{font:700 22px Poppins;margin-bottom:8px}
+.list{list-style:none;display:grid;gap:10px;margin:12px 0}
+.list li{display:flex;gap:10px;align-items:flex-start}
+.list li:before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.loader{margin:24px 0}
+.lrow{margin:14px 0}
+.lrow .lt{display:flex;justify-content:space-between;font-size:14px;font-weight:500;margin-bottom:6px}
+.lrow .lb{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.lrow .lb i{display:block;height:100%;width:0;background:var(--brand);border-radius:8px}
+.gauge{display:flex;align-items:center;gap:16px}
+.ring{width:110px;height:110px;flex:none}
+.score{font:700 34px Poppins}
+.tag{display:inline-block;background:var(--brand-l);color:var(--brand-d);font-weight:600;font-size:13px;border-radius:99px;padding:5px 12px;margin-bottom:10px}
+.meter{margin:10px 0}
+.meter .lt{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.meter .lb{height:10px;border-radius:10px;background:linear-gradient(90deg,#4E8B6B,#E9B44C,#C8664A);position:relative}
+.meter .lb b{position:absolute;top:-5px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translateX(-50%)}
+.chart{width:100%;height:auto;display:block;margin:6px 0}
+.scratch{position:relative;width:100%;aspect-ratio:2/1;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);background:#fff;touch-action:none;user-select:none}
+.scratch .prize{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFF4E0,#FBE3D9)}
+.scratch .prize b{font:700 46px Poppins;color:var(--brand)}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.plan{position:relative;display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;cursor:pointer;font-family:Inter}
+.plan.sel{border-color:var(--brand);background:#FFF8F5}
+.plan .badge{position:absolute;top:-11px;right:14px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px}
+.plan .row{display:flex;align-items:center;gap:12px}
+.plan .rd{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}
+.plan.sel .rd{border:7px solid var(--brand)}
+.plan .nm{font:600 17px Poppins;flex:1}
+.plan .nm small{display:block;font:400 13px Inter;color:var(--muted)}
+.plan .pr{text-align:right}
+.plan .pr s{color:var(--muted);font-size:13px}
+.plan .pr b{display:block;font:700 22px Poppins}
+.plan .pr small{font-size:12px;color:var(--muted)}
+.timer{background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:14px}
+.timer b{font:700 18px Poppins;color:var(--gold)}
+.faq details{background:#fff;border-radius:12px;padding:14px;margin-bottom:8px;box-shadow:var(--shadow)}
+.faq summary{font-weight:600;cursor:pointer}
+.faq p{margin-top:8px;color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}
+.disc{font-size:12px;color:var(--muted);margin-top:22px;line-height:1.5}
+.first .back,.first .stepn{display:none}
+.first header{padding:10px 0 8px}
+.first .logo{justify-content:flex-start}
+.first .bar{margin-top:10px}
+.first .kicker{margin-bottom:6px;color:var(--brand-d)}
+.first h1{font:600 27px/1.1 Fraunces,Georgia,'Times New Roman',serif;letter-spacing:-.02em;margin-bottom:8px}
+.first h1 i{font-weight:400;color:var(--brand)}
+.first .sub{font-size:15px;margin-bottom:12px}
+.first .grid2 .opt{padding:13px 8px;gap:6px;font:600 17px Inter,sans-serif}
+.first .grid2 .opt .ic{font-size:34px;line-height:1}
+.tap{margin-top:12px;text-align:center;font:600 15px/1.45 Inter,sans-serif}
+.foot{margin-top:6px;text-align:center;font-size:13px;color:var(--muted)}
+.first .disc{margin-top:14px;text-align:center}
+.opts.many .opt{padding:11px 12px}
+.opts.many .opt .ic{font-size:20px;width:26px}
+.opts.many .opt .tx{font-size:15px}
+.ibtn{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;font:500 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.badge-row span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:13px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ba div{background:#fff;border-radius:14px;padding:12px;box-shadow:var(--shadow);font-size:14px}
+.ba div b{display:block;font-family:Poppins;margin-bottom:6px}
+.ba .now b{color:var(--brand)} .ba .then b{color:var(--ok)}
+.ba ul{list-style:none;display:grid;gap:4px}
+.mt{margin-top:14px}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <button class="back" id="back" aria-label="Volver">‹</button>
+      <div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#C8664A"/><path d="M26 82V46a24 24 0 0 1 48 0v36" fill="none" stroke="#F7F1EC" stroke-width="5.5" stroke-linecap="round"/><text x="50" y="72" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="30" fill="#F7F1EC">28</text></svg><span>leve<b>28</b></span></div>
+      <div class="stepn" id="stepn"></div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+  </header>
+  <main id="app"></main>
+</div>
+<div class="cta-bar" id="ctabar" style="display:none"><div class="in"><button class="btn" id="cta">Continuar</button></div></div>
+
+<script>
+(function(){
+const C = window.LEVE28;
+const qs = new URLSearchParams(location.search);
+const STORE = "leve28_quiz_es";
+let A = {};
+try{ A = JSON.parse(localStorage.getItem(STORE)||"{}"); }catch(e){ A = {}; }
+const save = ()=>{ try{ localStorage.setItem(STORE, JSON.stringify(A)); }catch(e){} };
+const UK=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","ttclid"];
+if(UK.some(k=>qs.get(k))) UK.forEach(k=>{ delete A["_"+k]; });
+UK.forEach(k=>{ if(qs.get(k)) A["_"+k]=qs.get(k); });
+save();
+
+/* ---------- Tracking ---------- */
+function loadPixel(){
+  if(!C.pixelId) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', C.pixelId); fbq('track','PageView');
+}
+loadPixel();
+window.dataLayer = window.dataLayer || [];
+const sent = {};
+function track(name, data, standard){
+  data = data||{};
+  window.dataLayer.push(Object.assign({event:"leve28_"+name}, data));
+  if(window.fbq){ standard ? fbq('track', name, data) : fbq('trackCustom', name, data); }
+}
+function trackStep(id, idx){
+  if(sent[id]) return; sent[id]=1;
+  const nn=String(idx+1).padStart(2,"0");
+  track("QuizStep", {step:"s"+nn, step_n:idx+1, lang:"es"});
+  track("Q"+nn, {lang:"es"});
+}
+let started=false;
+function startOnce(){ if(started) return; started=true; if(!A._t0){ A._t0=Date.now(); save(); } track("QuizStart", {lang:"es"}); }
+
+/* ---------- Textos ---------- */
+const nome = ()=>{ const n=(A.nome||"").trim().split(/\s+/)[0]||""; return n ? n.charAt(0).toUpperCase()+n.slice(1).toLowerCase() : ""; };
+const faixa = ()=> A.idade || "45–54";
+const objTxt = {barriga:"un abdomen más firme", postura:"una postura recta y la espalda sin dolor", gluteos:"glúteos y piernas más firmes", leveza:"más ligereza y energía"};
+const cap = t => t.charAt(0).toUpperCase()+t.slice(1);
+const fmt = v => (Math.round(v*100)%100 ? v.toFixed(2) : String(Math.round(v)));
+const precio = v => "US$ "+fmt(v);
+function dataFim(){ const d=new Date(); d.setDate(d.getDate()+28); return d.toLocaleDateString("es",{day:"numeric",month:"long"}); }
+function dataInicio(){ const d=new Date(); d.setDate(d.getDate()+1); return d.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"}); }
+
+/* ---------- Diagnóstico ---------- */
+function perfil(){
+  const s = A.sinais||[];
+  const scoreBase = {"35–44":78,"45–54":70,"55–64":62,"65+":55}[faixa()]||68;
+  let sc = scoreBase;
+  sc -= (s.filter(x=>x!=="nenhum").length)*5;
+  sc -= {nao:8, quase:4, sim:0}[A.flex]||0;
+  sc -= {"<15":8,"15-30":4,"30-60":0,">60":-4}[A.prancha]||0;
+  sc -= {cansada:4,dolorida:6,ok:0,energia:-3}[A.dia]||0;
+  sc = Math.max(28, Math.min(88, Math.round(sc)));
+  let p;
+  if(A.objetivo==="postura" || s.includes("costas") || s.includes("rigidez")) p = {id:"travado", nome:"Cuerpo rígido", txt:"Tu cuerpo pasa mucho tiempo en la misma posición. Los músculos que sostienen la columna se apagan y la espalda y el cuello terminan haciendo todo el trabajo. Por eso la rigidez por la mañana y el cansancio al final del día."};
+  else if(A.objetivo==="barriga") p = {id:"core", nome:"Core dormido", txt:"El músculo más profundo del abdomen (el transverso) está poco activo. Sin él, el abdomen se ve más suelto, la postura se va hacia adelante y la zona lumbar se queja. Los abdominales comunes no llegan a ese músculo; los ejercicios de control y respiración sí."};
+  else if(A.objetivo==="gluteos") p = {id:"gluteo", nome:"Glúteo apagado", txt:"Cuando pasamos el día sentadas, el glúteo \"se olvida\" de trabajar y los muslos y la zona lumbar compensan. De ahí vienen los glúteos más caídos y la rodilla que suena en la escalera."};
+  else p = {id:"energia", nome:"Energía en modo ahorro", txt:"Tu cuerpo está ahorrando movimiento. Poco movimiento genera menos energía, y eso genera menos movimiento. Para romper ese ciclo no necesitas un entrenamiento pesado, necesitas constancia corta todos los días."};
+  p.score = sc;
+  return p;
+}
+
+/* ---------- Pantallas ---------- */
+const S = [
+ {id:"idade", type:"single", grid:true, kicker:"Test de 1 minuto",
+  title:"¿Qué plan de<br>Pilates en la Pared<br><i>es para ti?</i>",
+  sub:"Elige tu edad y arma tu plan de 28 días",
+  opts:[["35–44","🌷","35 a 44"],["45–54","🌸","45 a 54"],["55–64","🌺","55 a 64"],["65+","🌼","65 o más"]], key:"idade", auto:true},
+ {id:"objetivo", type:"single", key:"objetivo", auto:true,
+  title:"¿Cuál es tu objetivo principal?",
+  opts:[["barriga","🔥","Abdomen más firme"],["postura","🙋‍♀️","Postura y espalda sin dolor"],["gluteos","🍑","Glúteos y piernas firmes"],["leveza","🌿","Más ligereza y energía"]]},
+ {id:"zonas", type:"multi", key:"zonas",
+  title:"¿En qué partes quieres ver la diferencia primero?", sub:"Puedes marcar más de una.",
+  opts:[["barriga","⭕","Abdomen"],["bracos","💪","Brazos"],["gluteos","🍑","Glúteos"],["coxas","🦵","Muslos"],["costas","🔙","Espalda y postura"]]},
+ {id:"eco1", type:"echo",
+  render:()=>`<div class="kicker">Buena noticia</div><h2>Lograr ${objTxt[A.objetivo]||"tu objetivo"} a los ${faixa()} años es totalmente posible</h2>
+  <div class="echo"><div class="big">¿Por qué la pared?</div>La pared es un apoyo. Le quita peso a las articulaciones y te muestra si estás alineada, así trabajas el músculo correcto sin necesitar un instructor al lado. Es pilates de verdad, adaptado para hacerlo en casa.</div>
+  <ul class="list"><li>Sin impacto: ideal para rodillas y columna</li><li>15 minutos al día, a tu horario</li><li>Empiezas desde cero, a tu nivel</li></ul>`},
+ {id:"dia", type:"single", key:"dia", auto:true,
+  title:"¿Cómo te sueles sentir al final del día?",
+  opts:[["cansada","😩","Agotada, sin energía para nada"],["dolorida","😣","Con dolor de espalda o de cuello"],["ok","🙂","Normal, pero podría estar mejor"],["energia","⚡","Con energía de sobra"]]},
+ {id:"sinais", type:"multi", key:"sinais",
+  title:"¿Te pasa alguna de estas situaciones?", sub:"Marca todas las que apliquen.",
+  opts:[["abaixar","🧺","Evito agacharme para recoger algo del piso"],["rigidez","🛏️","Me levanto rígida y me cuesta \"soltarme\""],["escada","🚶‍♀️","Me canso o siento la rodilla en la escalera"],["costas","💺","Dolor de espalda después de estar sentada"],["chao","🧸","Evito jugar en el piso con mis hijos o nietos"],["nenhum","✨","Ninguna de estas"]], exclusive:"nenhum"},
+ {id:"eco2", type:"echo",
+  render:()=>{ const n=(A.sinais||[]).filter(x=>x!=="nenhum").length;
+   return n>0 ? `<div class="kicker">Anotado</div><h2>${n===1?"Esa señal no es la edad":"Esas "+n+" señales no son la edad"}, es falta de uso</h2>
+   <div class="echo">El músculo que no se usa se debilita y se acorta, a cualquier edad. Lo bueno: responde rápido cuando vuelves a usarlo de la forma correcta. Tu plan va a priorizar justamente esos puntos.</div>`
+   : `<div class="kicker">Excelente señal</div><h2>Tu cuerpo todavía responde bien</h2><div class="echo">Es el mejor momento para empezar: mantener es mucho más fácil que recuperar. Tu plan se va a enfocar en tonificar y prevenir.</div>`; }},
+ {id:"tentou", type:"multi", key:"tentou",
+  title:"¿Qué has intentado antes?",
+  opts:[["academia","🏋️‍♀️","Gimnasio"],["caminhada","🚶‍♀️","Caminar"],["app","📱","Videos o app de ejercicio"],["dieta","🥗","Dieta"],["nada","🤷‍♀️","Nunca intenté nada"]], exclusive:"nada"},
+ {id:"barreira", type:"single", key:"barreira", auto:true,
+  title:"¿Qué es lo que más te ha frenado hasta hoy?",
+  opts:[["tempo","⏰","Falta de tiempo"],["saber","❓","No sabía si lo estaba haciendo bien"],["vergonha","🙈","Vergüenza o incomodidad en el gimnasio"],["dor","🤕","Sentía dolor y lo dejaba"],["motivacao","📉","Empezaba con ganas y me desanimaba"]]},
+ {id:"eco3", type:"echo",
+  render:()=>{ const m={
+    tempo:["Por eso son 15 minutos","El plan cabe entre un compromiso y otro. Sin trasladarte, sin cambiarte de ropa para salir. Lo haces y listo."],
+    saber:["Por eso cada ejercicio tiene paso a paso","Ves cómo hacerlo, el error más común y una versión más fácil. La misma pared te muestra si estás alineada."],
+    vergonha:["Por eso es en casa","Nadie mirando, sin compararte. Solo tú, una pared y 15 minutos."],
+    dor:["Por eso empieza suave y se adapta","Todo ejercicio tiene una versión más fácil. Si marcas alguna limitación, el plan cambia el ejercicio."],
+    motivacao:["Por eso es un reto con fecha","Cada día es un entrenamiento distinto y corto, con check de completado. Ver crecer la racha de días te ayuda a mantener la constancia."]}[A.barreira]||["Tu plan ya lo tiene en cuenta",""];
+   return `<div class="kicker">No fue tu culpa</div><h2>${m[0]}</h2><div class="echo">${m[1]}</div>`; }},
+ {id:"flex", type:"single", key:"flex", auto:true,
+  title:"De pie, con las piernas estiradas, ¿logras tocarte los pies con las manos?",
+  opts:[["sim","🙆‍♀️","Sí, con facilidad"],["quase","👌","Casi, me acerco"],["nao","🙅‍♀️","No, me quedo lejos"]]},
+ {id:"prancha", type:"single", key:"prancha", auto:true,
+  title:"¿Cuánto tiempo aguantas en una plancha apoyada en la pared?",
+  sub:"De pie, frente a la pared, antebrazos apoyados y cuerpo recto. Puedes calcularlo.",
+  opts:[["<15","⏱️","Menos de 15 segundos"],["15-30","⏱️","15 a 30 segundos"],["30-60","⏱️","30 a 60 segundos"],[">60","🏅","Más de 1 minuto"]]},
+ {id:"limites", type:"multi", key:"limites",
+  title:"¿Tienes alguna limitación que el plan deba respetar?",
+  opts:[["joelho","🦵","Rodilla"],["lombar","🔙","Zona lumbar"],["ombro","🤷","Hombro o cuello"],["nenhuma","✅","Ninguna"]], exclusive:"nenhuma",
+  note:"Si tienes una lesión, una cirugía reciente o estás embarazada, habla con tu médico antes de empezar."},
+ {id:"tempo", type:"single", key:"tempo", auto:true,
+  title:"¿Cuánto tiempo al día puedes reservar?",
+  opts:[["10","⏳","10 minutos"],["15","⏳","15 minutos"],["20","⏳","20 minutos"]]},
+ {id:"horario", type:"single", key:"horario", auto:true,
+  title:"¿Cuál es el mejor horario para entrenar?",
+  opts:[["manha","🌅","Por la mañana, antes de empezar el día"],["tarde","☀️","Por la tarde, en una pausa"],["noite","🌙","Por la noche, para relajarme"],["varia","🔄","Varía mucho"]]},
+ {id:"sono", type:"single", key:"sono", auto:true,
+  title:"¿Cómo está tu sueño?",
+  opts:[["bom","😴","Duermo bien"],["leve","🌗","Duermo, pero me levanto cansada"],["ruim","🌀","Duermo mal o poco"]]},
+ {id:"evento", type:"single", key:"evento", auto:true,
+  title:"¿Se acerca algún momento importante?",
+  sub:"Tener una fecha ayuda a mantener la constancia.",
+  opts:[["fim_ano","🎄","Las fiestas de fin de año"],["viagem","✈️","Un viaje"],["aniversario","🎂","Un cumpleaños"],["casamento","💍","Una boda o fiesta"],["nenhum","📅","Nada en especial, quiero empezar ya"]]},
+ {id:"eco4", type:"echo",
+  render:()=>{ const ev={fim_ano:"a las fiestas",viagem:"a tu viaje",aniversario:"al cumpleaños",casamento:"a la fiesta",nenhum:""}[A.evento];
+   return `<div class="kicker">Tu calendario</div><h2>${ev?"Hay tiempo para llegar distinta "+ev:"Si empiezas mañana, terminas el "+dataFim()}</h2>
+   <div class="echo"><div class="big">Inicio: ${dataInicio()}</div>28 días de entrenamientos cortos. Tu plan termina el <b>${dataFim()}</b>.</div>`; }},
+ {id:"compromisso", type:"single", key:"compromisso", auto:true,
+  title:"¿Qué tan dispuesta estás a comprometerte con 15 minutos al día?",
+  opts:[["total","💯","Totalmente, es mi prioridad"],["quero","💪","Tengo muchas ganas, me voy a organizar"],["tentar","🙏","Lo voy a intentar, pero tengo miedo"]]},
+ {id:"nome", type:"input", key:"nome", input:"text", ph:"Tu primer nombre",
+  title:"¿Cómo quieres que te llamemos?", sub:"Solo tu primer nombre. Va en tu plan.", validate:v=>v.trim().length>=2 || "Escribe tu primer nombre para continuar"},
+ {id:"montando", type:"loading", title:()=>`${nome()||"Listo"}, estoy armando tu plan…`},
+ {id:"email", type:"input", key:"email", input:"email", ph:"tunombre@gmail.com",
+  title:()=>`${nome()}, ¿cuál es tu mejor e&#8209;mail?`, sub:"Tu resultado aparece en la siguiente pantalla. Si te quedas con el plan, el acceso llega a este e-mail.",
+  validate:v=>{ v=v.trim(); if(!v) return "Escribe tu e-mail para continuar"; if(!v.includes("@")) return "Falta la @. Ejemplo: maria@gmail.com"; return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || "Revisa tu e-mail"; },
+  note:"Usamos tu e-mail para enviarte el acceso y hablar contigo sobre tu plan. Sin spam."},
+ {id:"diagnostico", type:"result"},
+ {id:"projecao", type:"projection"},
+ {id:"raspadinha", type:"scratch"},
+ {id:"oferta", type:"offer"}
+];
+const TOTAL_Q = S.length;
+
+/* ---------- Render ---------- */
+let i = 0, lock = false, shown = 0;
+const $app = document.getElementById("app");
+const $cta = document.getElementById("cta");
+const $bar = document.getElementById("ctabar");
+const $back = document.getElementById("back");
+const hist = [];
+$back.onclick = ()=>{ if(hist.length){ i = hist.pop(); render(); } };
+
+function setCTA(label, enabled, onClick, pulse){
+  if(label===null){ $bar.style.display="none"; return; }
+  $bar.style.display="block"; $cta.textContent=label; $cta.disabled=!enabled;
+  $cta.classList.toggle("pulse", !!pulse); $cta.onclick = onClick;
+}
+function next(){ if(S[i].type!=="loading") hist.push(i); i++; render(); window.scrollTo(0,0); }
+function val(x){ return typeof x==="function" ? x() : (x||""); }
+
+function render(){
+  const s = S[i];
+  shown = Date.now(); lock = false;
+  document.body.classList.toggle("first", i===0);
+  trackStep(s.id, i);
+  if(i===0) track("ViewContent",{content_name:"quiz_leve28_es"},true);
+  document.getElementById("bar").style.width = Math.round(6 + 94*i/(TOTAL_Q-1))+"%";
+  document.getElementById("stepn").textContent = "";
+  $back.style.visibility = (i>0 && !["loading","offer"].includes(s.type)) ? "visible":"hidden";
+  let h = "";
+  if(s.type==="single"||s.type==="multi"){
+    h += (s.kicker?`<div class="kicker">${s.kicker}</div>`:"") + (i===0?`<h1>${val(s.title)}</h1>`:`<h2>${val(s.title)}</h2>`) + (s.sub?`<p class="sub">${val(s.sub)}</p>`:"");
+    const cur = A[s.key];
+    h += `<div class="opts ${s.grid?"grid2":""} ${s.opts.length>=5?"many":""}">` + s.opts.map(o=>{
+      const sel = s.type==="multi" ? (cur||[]).includes(o[0]) : cur===o[0];
+      return `<button class="opt ${sel?"sel":""}" data-v="${o[0]}"><span class="ic">${o[1]}</span><span class="tx">${o[2]}</span>${s.type==="multi"?'<span class="ck">✓</span>':""}</button>`;
+    }).join("") + `</div>` + (s.note?`<p class="hint">${s.note}</p>`:"");
+    if(i===0) h += `<p class="tap">👆 Toca tu edad para empezar</p><p class="foot">en casa · sin equipo · 15 min al día</p><p class="disc">Contenido de bienestar. No reemplaza la orientación médica.</p>`;
+    $app.innerHTML = `<div class="screen">${h}</div>`;
+    $app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const v=b.dataset.v;
+      if(lock || Date.now()-shown<350) return;
+      if(i===0) startOnce();
+      if(s.type==="single"){ lock=true; A[s.key]=v; save(); $app.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); setTimeout(next, 220); }
+      else{
+        let arr = A[s.key]||[];
+        if(s.exclusive && v===s.exclusive) arr = arr.includes(v)?[]:[v];
+        else { arr = arr.filter(x=>x!==s.exclusive); arr = arr.includes(v)?arr.filter(x=>x!==v):arr.concat(v); }
+        A[s.key]=arr; save();
+        $app.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel", arr.includes(x.dataset.v)));
+        arr.length ? setCTA("Continuar", true, next) : setCTA(null);
+      }
+    });
+    if(s.type==="multi" && (A[s.key]||[]).length) setCTA("Continuar", true, next); else setCTA(null);
+  }
+  else if(s.type==="echo"){
+    $app.innerHTML = `<div class="screen">${s.render()}</div>`;
+    setCTA("Continuar", true, next);
+  }
+  else if(s.type==="input"){
+    const isMail = s.input==="email";
+    $app.innerHTML = `<div class="screen"><h2>${val(s.title)}</h2>${s.sub?`<p class="sub">${val(s.sub)}</p>`:""}
+      <input class="field" id="inp" type="${s.input}" inputmode="${isMail?"email":"text"}" autocomplete="${isMail?"email":"given-name"}" autocapitalize="${isMail?"off":"words"}" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="${s.ph}" value="${(A[s.key]||"").replace(/"/g,"&quot;")}">
+      ${isMail?`<div class="chips">${["@gmail.com","@hotmail.com","@outlook.com","@yahoo.com"].map(d=>`<button type="button" data-d="${d}">${d}</button>`).join("")}</div>`:""}
+      <div class="err" id="err"></div>
+      <button class="btn ibtn" id="igo" type="button">Continuar</button>${s.note?`<p class="hint">${s.note}</p>`:""}</div>`;
+    const inp = document.getElementById("inp");
+    const go = ()=>{ if(lock) return; const r = s.validate(inp.value); if(r!==true){ document.getElementById("err").textContent=r; return; }
+      lock = true; A[s.key]=inp.value.trim(); save();
+      if(s.key==="email" && !sent._lead){ sent._lead=1; track("Lead",{content_name:"quiz_leve28_es"},true); }
+      next(); };
+    inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); go(); } });
+    inp.addEventListener("focus",()=>{ setTimeout(()=>{ try{ inp.scrollIntoView({block:"center",behavior:"smooth"}); }catch(e){} }, 350); });
+    document.getElementById("igo").onclick = go;
+    $app.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{ const loc=inp.value.trim().split("@")[0]; inp.value = loc + b.dataset.d; document.getElementById("err").textContent=""; inp.focus(); });
+    setTimeout(()=>inp.focus(),300);
+    setCTA(null);
+  }
+  else if(s.type==="loading"){
+    setCTA(null);
+    const rows=[["Analizando tus respuestas",0],["Ajustando a tu nivel",1],["Respetando tus limitaciones",2],["Armando los 28 entrenamientos",3]];
+    $app.innerHTML = `<div class="screen"><h2>${val(s.title)}</h2><p class="sub">Esto toma solo unos segundos.</p><div class="loader">${rows.map(r=>`<div class="lrow"><div class="lt"><span>${r[0]}</span><span id="lp${r[1]}">0%</span></div><div class="lb"><i id="lb${r[1]}"></i></div></div>`).join("")}</div>
+    <div class="card"><b>Mientras tanto:</b> cada entrenamiento de tu plan tiene de 5 a 7 ejercicios, con paso a paso, cronómetro y una versión más fácil.</div></div>`;
+    let k=0, p=0;
+    const t=setInterval(()=>{ p+= 4+Math.random()*7; if(p>=100){ p=100; }
+      document.getElementById("lb"+k).style.width=p+"%"; document.getElementById("lp"+k).textContent=Math.round(p)+"%";
+      if(p===100){ k++; p=0; if(k>=rows.length){ clearInterval(t); setTimeout(next,400); } } }, 70);
+  }
+  else if(s.type==="result"){ renderResult(); }
+  else if(s.type==="projection"){ renderProjection(); }
+  else if(s.type==="scratch"){ renderScratch(); }
+  else if(s.type==="offer"){ renderOffer(); }
+}
+
+function renderResult(){
+  const p = perfil(); A._perfil=p.id; A._score=p.score; save();
+  const ring = (sc)=>{ const r=46, c=2*Math.PI*r, off=c*(1-sc/100);
+    return `<svg class="ring" viewBox="0 0 110 110"><circle cx="55" cy="55" r="${r}" fill="none" stroke="#EADFD7" stroke-width="10"/><circle cx="55" cy="55" r="${r}" fill="none" stroke="#C8664A" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 55 55)"/><text x="55" y="62" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="26" fill="#2B2320">${sc}</text></svg>`; };
+  const cor = (A.flex==="nao"?78:A.flex==="quase"?50:24);
+  const forca = ({"<15":80,"15-30":58,"30-60":36,">60":18})[A.prancha]||50;
+  const ener = ({cansada:78,dolorida:66,ok:42,energia:18})[A.dia]||50;
+  $app.innerHTML = `<div class="screen"><div class="kicker">Tu diagnóstico</div><h2>${nome()}, tu perfil es: ${p.nome}</h2>
+  <div class="card"><div class="gauge">${ring(p.score)}<div><b>Índice de movilidad</b><p class="small">De 0 a 100, calculado con tus respuestas. Cuanto más alto, más libre se mueve tu cuerpo.</p></div></div></div>
+  <div class="card"><span class="tag">Lo que está pasando</span><p>${p.txt}</p></div>
+  <div class="card"><b>Puntos de atención</b>
+   <div class="meter"><div class="lt"><span>Rigidez</span><span>${cor>60?"alta":cor>40?"media":"baja"}</span></div><div class="lb"><b style="left:${cor}%"></b></div></div>
+   <div class="meter"><div class="lt"><span>Fuerza del centro del cuerpo</span><span>${forca>60?"baja":forca>40?"media":"buena"}</span></div><div class="lb"><b style="left:${forca}%"></b></div></div>
+   <div class="meter"><div class="lt"><span>Cansancio en el día a día</span><span>${ener>60?"alto":ener>40?"medio":"bajo"}</span></div><div class="lb"><b style="left:${ener}%"></b></div></div>
+  </div>
+  <p class="small">Evaluación de bienestar basada en tus respuestas. No es un diagnóstico médico.</p></div>`;
+  setCTA("Ver mi plan", true, next, true);
+  if(!sent._res){ sent._res=1; const sg=A._t0?Math.round((Date.now()-A._t0)/1000):0; track("QuizResult", (sg>0&&sg<3600)?{segundos:sg,lang:"es"}:{lang:"es"}); }
+}
+
+function renderProjection(){
+  const p = perfil();
+  const alvo = Math.min(95, p.score + 18);
+  const pts = [p.score, p.score+5, p.score+10, p.score+14, alvo];
+  const W=320,H=150, x=k=>20+k*70, y=v=>H-20-(v-20)/80*(H-40);
+  const path = pts.map((v,k)=>(k?"L":"M")+x(k)+","+y(v)).join(" ");
+  const fim = dataFim();
+  const lim = (A.limites||[]).filter(x=>x!=="nenhuma");
+  $app.innerHTML = `<div class="screen"><div class="kicker">Tu proyección</div><h2>${nome()}, tu plan de 28 días está listo</h2>
+  <div class="card"><svg class="chart" viewBox="0 0 ${W} ${H}">
+   <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#C8664A" stop-opacity=".25"/><stop offset="1" stop-color="#C8664A" stop-opacity="0"/></linearGradient></defs>
+   <path d="${path} L${x(4)},${H-20} L${x(0)},${H-20} Z" fill="url(#g)"/>
+   <path d="${path}" fill="none" stroke="#C8664A" stroke-width="3" stroke-linecap="round"/>
+   ${pts.map((v,k)=>`<circle cx="${x(k)}" cy="${y(v)}" r="5" fill="#fff" stroke="#C8664A" stroke-width="3"/>`).join("")}
+   ${["Hoy","Sem 1","Sem 2","Sem 3","Sem 4"].map((t,k)=>`<text x="${x(k)}" y="${H-3}" text-anchor="middle" font-size="11" fill="#7A6E68" font-family="Inter">${t}</text>`).join("")}
+   <text x="${x(4)+10}" y="${y(alvo)-12}" text-anchor="end" font-size="12" font-weight="700" fill="#4E8B6B" font-family="Poppins">meta ${alvo}</text>
+  </svg><p class="small center">Meta de índice de movilidad al ${fim}, entrenando ${A.tempo||15} min al día</p></div>
+  <div class="ba"><div class="now"><b>Hoy</b><ul><li>• ${A.dia==="dolorida"?"Dolor al final del día":"Cansancio al final del día"}</li><li>• ${A.flex==="sim"?"Buena flexibilidad":"Cuerpo rígido"}</li><li>• ${p.nome}</li></ul></div>
+  <div class="then"><b>En 28 días</b><ul><li>• Más energía</li><li>• Postura más alineada</li><li>• ${objTxt[A.objetivo]?cap(objTxt[A.objetivo].replace(/^(un |una )/,"")):"Cuerpo más firme"}</li></ul></div></div>
+  <div class="card"><b>Qué incluye tu plan</b><ul class="list">
+   <li>28 entrenamientos de ${A.tempo||15} min armados para el perfil ${p.nome}</li>
+   <li>Paso a paso de cada ejercicio con versión más fácil${lim.length?" y adaptación para "+lim.map(x=>({joelho:"rodilla",lombar:"zona lumbar",ombro:"hombro"})[x]).join(" y "):""}</li>
+   <li>Cronómetro guiado y check de día completado</li><li>Acceso desde el celular, al instante</li></ul></div>
+  <p class="small">Proyección ilustrativa basada en la constancia del plan. Los resultados varían de persona a persona.</p></div>`;
+  setCTA("Ver el precio de mi plan", true, next, true);
+}
+
+function renderScratch(){
+  $app.innerHTML = `<div class="screen center"><div class="kicker">Regalo de bienvenida</div><h2>Raspa y descubre tu descuento</h2><p class="sub">Pasa el dedo por la tarjeta para raspar.</p>
+  <div class="scratch" id="sc"><div class="prize"><b>30% OFF</b><span>en tu plan de 28 días</span></div><canvas id="cv"></canvas></div>
+  <p class="small mt" id="schint">Raspa una parte de la tarjeta.</p></div>`;
+  setCTA(null);
+  const cv=document.getElementById("cv"), box=document.getElementById("sc");
+  const dpr=window.devicePixelRatio||1, w=box.clientWidth, h=box.clientHeight;
+  cv.width=w*dpr; cv.height=h*dpr; const ctx=cv.getContext("2d",{willReadFrequently:true}); ctx.scale(dpr,dpr);
+  const gr=ctx.createLinearGradient(0,0,w,h); gr.addColorStop(0,"#C9BFB8"); gr.addColorStop(1,"#A8998F");
+  ctx.fillStyle=gr; ctx.fillRect(0,0,w,h);
+  ctx.fillStyle="#fff"; ctx.font="600 20px Poppins, sans-serif"; ctx.textAlign="center"; ctx.fillText("RASPA AQUÍ ✨", w/2, h/2+7);
+  ctx.globalCompositeOperation="destination-out";
+  let down=false, done=false;
+  const pos=e=>{ const r=cv.getBoundingClientRect(); const t=e.touches?e.touches[0]:e; return [t.clientX-r.left,t.clientY-r.top]; };
+  const scr=e=>{ if(!down||done) return; e.preventDefault(); const [x,y]=pos(e); ctx.beginPath(); ctx.arc(x,y,24,0,Math.PI*2); ctx.fill(); check(); };
+  let n=0; function check(){ if(++n%8) return; const d=ctx.getImageData(0,0,cv.width,cv.height).data; let c=0; for(let k=3;k<d.length;k+=40) if(d[k]===0) c++; if(c/(d.length/40)>.3) reveal(); }
+  function reveal(){ if(done) return; done=true; cv.style.transition="opacity .4s"; cv.style.opacity=0; A._cupom=true; save();
+    document.getElementById("schint").innerHTML="<b>¡Felicidades, "+nome()+"!</b> Tu descuento del 30% ya está aplicado y reservado por "+C.minutosReserva+" minutos.";
+    track("ScratchRevealed",{lang:"es"}); setCTA("Ver mi plan con descuento", true, next, true); }
+  cv.addEventListener("mousedown",e=>{down=true;scr(e)}); cv.addEventListener("mousemove",scr); window.addEventListener("mouseup",()=>down=false);
+  cv.addEventListener("touchstart",e=>{down=true;scr(e)},{passive:false}); cv.addEventListener("touchmove",scr,{passive:false}); cv.addEventListener("touchend",()=>down=false);
+  setTimeout(()=>{ if(!done && S[i] && S[i].type==="scratch") setCTA("Revelar ahora", true, reveal); }, 3000);
+}
+
+function renderOffer(){
+  const p = perfil(), P=C.precos;
+  const pre = (u)=>{ const url=new URL(u, location.href);
+    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(k=>{ if(A["_"+k]) url.searchParams.set(k,A["_"+k]); });
+    if(A.email) url.searchParams.set("email",A.email); if(A.nome) url.searchParams.set("name",A.nome);
+    url.searchParams.set("src","quiz_es"); return url.toString(); };
+  $app.innerHTML = `<div class="screen">
+  <div class="timer"><span>Descuento reservado por</span><b id="tm">${String(C.minutosReserva).padStart(2,"0")}:00</b></div>
+  <h2>${nome()}, tu plan <span style="color:var(--brand)">${p.nome}</span> está listo</h2>
+  <div class="badge-row"><span>🎯 ${cap(objTxt[A.objetivo]||"cuerpo más firme")}</span><span>⏱️ ${A.tempo||15} min/día</span><span>📅 hasta el ${dataFim()}</span></div>
+  <button class="plan sel" data-p="p4"><div class="row"><span class="rd"></span><span class="nm">Plan 28 días<small>4 semanas · acceso de por vida</small></span><span class="pr"><s>${precio(P.p4de)}</s><b>${precio(P.p4)}</b><small>pago único</small></span></div></button>
+  <p class="small center">Cupón del 30% ya aplicado · pago con tarjeta, cobro en dólares</p>
+  <div class="card mt"><b>Lo que recibes</b><ul class="list">
+   <li>Tu plan personalizado de 28 entrenamientos (${A.tempo||15} min)</li>
+   <li>App en el celular con cronómetro que guía cada ejercicio</li>
+   <li>Paso a paso y versión más fácil de cada ejercicio</li>
+   <li>Adaptaciones para rodilla, zona lumbar y hombro</li>
+   <li>Acceso inmediato, sin descargar nada</li></ul></div>
+  <div class="card"><b>Garantía de 7 días</b><p class="small">Empieza hoy. Si en 7 días sientes que no es para ti, te devolvemos el 100% del valor. Solo tienes que pedirlo.</p></div>
+  <div class="faq"><h3 style="margin:16px 0 10px">Preguntas frecuentes</h3>
+   <details><summary>Nunca hice pilates. ¿Puedo?</summary><p>Sí. El plan empieza desde lo básico y cada ejercicio tiene una versión más fácil. La pared sirve de apoyo justamente para quien está empezando.</p></details>
+   <details><summary>¿Necesito algún equipo?</summary><p>No. Solo una pared libre y, si quieres, un tapete o una toalla.</p></details>
+   <details><summary>Tengo más de 60 años. ¿Me sirve?</summary><p>Sí. Los ejercicios son de bajo impacto. Si tienes alguna condición de salud, consulta con tu médico antes.</p></details>
+   <details><summary>¿Cómo recibo el acceso?</summary><p>Justo después del pago recibes el enlace en tu e-mail y ya puedes empezar desde el celular.</p></details>
+   <details><summary>¿Es una suscripción?</summary><p>No. Pago único, sin cobros recurrentes.</p></details>
+  </div>
+  <p class="disc">Contenido de bienestar y actividad física suave. No reemplaza la evaluación ni el acompañamiento médico. Los resultados varían según la constancia y la condición de cada persona. Si sientes dolor, detén el ejercicio.</p></div>`;
+  let going=false;
+  const go = ()=>{ if(going||!C.checkout.p4) return; going=true; A._plano="p4"; save();
+    track("InitiateCheckout",{value:P.p4,currency:"USD",content_name:"p4_es"},true);
+    const url = pre(C.checkout.p4);
+    $cta.textContent="Abriendo el pago…"; $cta.classList.remove("pulse");
+    setTimeout(()=>{ location.href = url; }, 380);
+    setTimeout(()=>{ going=false; if(S[i] && S[i].type==="offer") setCTA("Quiero mi plan · "+precio(P.p4), true, go, true); }, 4500); };
+  setCTA("Quiero mi plan · "+precio(P.p4), true, go, true);
+  let end = A._fimReserva || (Date.now()+C.minutosReserva*60000); A._fimReserva=end; save();
+  const tm=document.getElementById("tm");
+  const t=setInterval(()=>{ let r=Math.max(0,end-Date.now()); const m=Math.floor(r/60000), s=Math.floor(r%60000/1000);
+    if(!document.body.contains(tm)) return clearInterval(t);
+    tm.textContent = r>0 ? String(m).padStart(2,"0")+":"+String(s).padStart(2,"0") : "reservado"; if(r<=0) clearInterval(t); },1000);
+}
+
+if(qs.get("retomar")==="1" && A.email){ i = S.findIndex(s=>s.id==="diagnostico"); }
+render();
+})();
+</script>
+</body>
+</html>
