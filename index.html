@@ -196,8 +196,8 @@ function track(name, data, standard){
   if(window.ttq){ try{ ttq.track(name, data); }catch(e){} }
 }
 function trackStep(id, idx){ if(sent[id] || RET) return; sent[id]=1;
-  const nn=String(idx+1).padStart(2,"0");
-  track("QuizStep", {step:"s"+nn, step_n:idx+1});
+  const ORIG=["idade","objetivo","zonas","eco1","dia","sinais","eco2","tentou","barreira","eco3","flex","prancha","limites","tempo","horario","sono","evento","eco4","compromisso","nome","montando","email","diagnostico","projecao","raspadinha","oferta"]; const k=ORIG.indexOf(id); const nn=String(k>=0?k+1:idx+1).padStart(2,"0");
+  track("QuizStep", {step:"s"+nn, step_n:(k>=0?k+1:idx+1)});
   track("Q"+nn, {});   // um evento por tela, com código neutro (tabela de telas fica fora do pixel)
 }
 let started=false;
@@ -306,10 +306,6 @@ const S = [
  {id:"nome", type:"input", key:"nome", input:"text", ph:"Seu primeiro nome",
   title:"Como você quer ser chamada?", sub:"Só o primeiro nome. Ele vai no seu plano.", validate:v=>v.trim().length>=2 || "Escreva seu primeiro nome pra continuar"},
  {id:"montando", type:"loading", title:()=>`${nome()||"Certo"}, estou montando seu plano…`},
- {id:"email", type:"input", key:"email", input:"email", ph:"seunome@gmail.com",
-  title:()=>`${nome()}, qual é o seu melhor e&#8209;mail?`, sub:"Seu resultado aparece na próxima tela. Se você ficar com o plano, o acesso chega neste e-mail.",
-  validate:v=>{ v=v.trim(); if(!v) return "Digite seu e-mail pra continuar"; if(!v.includes("@")) return "Faltou o @. Exemplo: maria@gmail.com"; return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || "Confira o e-mail"; },
-  note:"Usamos seu e-mail pra entregar o acesso e falar com você sobre o seu plano. Sem spam."},
  {id:"diagnostico", type:"result"},
  {id:"projecao", type:"projection"},
  {id:"raspadinha", type:"scratch"},
@@ -384,7 +380,7 @@ function render(){
     const inp = document.getElementById("inp");
     const go = ()=>{ if(lock) return; const r = s.validate(inp.value); if(r!==true){ document.getElementById("err").textContent=r; return; }
       lock = true; A[s.key]=inp.value.trim(); save();
-      if(s.key==="email" && !sent._lead){ sent._lead=1; track("Lead",{content_name:"quiz_leve28"},true); sendLead(); }
+      if(s.key==="nome" && !sent._lead){ sent._lead=1; track("Lead",{content_name:"quiz_leve28"},true); sendLead(); }
       next(); };
     inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); go(); } });
     inp.addEventListener("focus",()=>{ setTimeout(()=>{ try{ inp.scrollIntoView({block:"center",behavior:"smooth"}); }catch(e){} }, 350); });
@@ -530,7 +526,7 @@ function renderOffer(){
 }
 
 /* retomar de onde parou se a pessoa voltar com ?retomar=1 */
-if(qs.get("retomar")==="1" && A.email){ i = S.findIndex(s=>s.id==="diagnostico"); }
-if(VOLTOU && A.email){ RET = true; i = S.findIndex(s=>s.id==="oferta"); track("VoltouDoCheckout",{}); } render(); })(); </script>
+if(qs.get("retomar")==="1" && (A.nome||A.email)){ i = S.findIndex(s=>s.id==="diagnostico"); }
+if(VOLTOU && (A.nome||A.email)){ RET = true; i = S.findIndex(s=>s.id==="oferta"); track("VoltouDoCheckout",{}); } render(); })(); </script>
 </body>
 </html>
