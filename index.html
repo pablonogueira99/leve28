@@ -123,6 +123,14 @@ h2{font-size:22px;margin-bottom:8px}
 .first header{padding:10px 0 8px}
 .first .logo{justify-content:flex-start}
 .first .bar{margin-top:10px}
+.first h1.eco{font-size:24px}
+.plano{display:none;flex-wrap:wrap;gap:5px;align-items:center;margin-top:9px;font-size:12px;line-height:1.2}
+.plano.on{display:flex}
+.plano b{font:600 11px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.plano span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--ink);white-space:nowrap}
+.plano span.novo{border-color:var(--brand);color:var(--brand-d);animation:in .4s ease}
+.retomou{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted);margin-bottom:14px}
+.retomou a{color:var(--brand-d);font-weight:600;white-space:nowrap}
 .first .kicker{margin-bottom:6px;color:var(--brand-d)}
 .first h1{font:600 27px/1.1 Fraunces,Georgia,'Times New Roman',serif;letter-spacing:-.02em;margin-bottom:8px}
 .first h1 i{font-weight:400;color:var(--brand)}
@@ -183,6 +191,7 @@ h2{font-size:22px;margin-bottom:8px}
       <div class="stepn" id="stepn"></div>
     </div>
     <div class="bar"><i id="bar"></i></div>
+    <div class="plano" id="plano"></div>
   </header>
   <main id="app"></main>
 </div>
@@ -198,9 +207,29 @@ let A = {};            // respostas
 try{ A = JSON.parse(localStorage.getItem(STORE)||"{}"); }catch(e){ A = {}; }
 const save = ()=>{ try{ localStorage.setItem(STORE, JSON.stringify(A)); }catch(e){} };
 const UK=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","ttclid"];
-if(!A._v1){ A._v1 = Math.random()<0.5 ? "A" : "B"; save(); } const V1 = A._v1; /* teste A/B da 1a tela */ const VOLTOU = qs.get("utm_source")==="back_redirect"; let RET = false; if(!VOLTOU && UK.some(k=>qs.get(k))) UK.forEach(k=>{ delete A["_"+k]; });   // clique novo apaga a origem antiga
+if(!A._v1){ A._v1 = Math.random()<0.5 ? "A" : "B"; save(); } let V1 = A._v1; /* teste A/B da 1a tela */ const VOLTOU = qs.get("utm_source")==="back_redirect"; let RET = false; if(!VOLTOU && UK.some(k=>qs.get(k))) UK.forEach(k=>{ delete A["_"+k]; });   // clique novo apaga a origem antiga
 if(!VOLTOU) UK.forEach(k=>{ if(qs.get(k)) A["_"+k]=qs.get(k); });
 save();
+/* 1a tela repete a promessa do anuncio de onde a pessoa veio (utm_content) */
+const SUB_C="Escolha sua idade e monte seu plano de 28 dias", SUB_M="15 minutos por dia, em casa. Escolha sua idade e monte seu plano", SUB_Q="Diga onde quer ver diferença primeiro e receba seu plano de 28 dias. Pra começar, qual a sua idade?";
+const ECOS = {
+ c1a_40mais:["Teste de 1 minuto · mulheres 40+","Depois dos 40, qual<br>Pilates na Parede<br><i>combina com seu corpo?</i>",SUB_C],
+ c1b_mae:["Teste de 1 minuto · para mães","Mãe sem tempo: qual<br>Pilates na Parede<br><i>cabe na sua rotina?</i>",SUB_M],
+ c1c_sentada:["Teste de 1 minuto","Passa o dia sentada?<br>Veja qual Pilates na Parede<br><i>é pra você</i>",SUB_C],
+ c1b2_trabalha:["Teste de 1 minuto · para mães","Mãe que trabalha fora:<br>qual Pilates na Parede<br><i>cabe na sua rotina?</i>",SUB_M],
+ c1b3_mae40:["Teste de 1 minuto · mães 40+","Mãe depois dos 40:<br>qual Pilates na Parede<br><i>cabe na sua rotina?</i>",SUB_M],
+ c1b4_avo:["Teste de 1 minuto · para avós","Avó com a casa cheia:<br>qual Pilates na Parede<br><i>cabe na sua rotina?</i>",SUB_M],
+ e1a_mae:["Teste de 1 minuto · para mães","Mãe sem tempo,<br>qual Pilates na Parede<br><i>combina com você?</i>",SUB_C],
+ e1b_40mais:["Teste de 1 minuto · mulheres 40+","Depois dos 40,<br>qual Pilates na Parede<br><i>combina com você?</i>",SUB_C],
+ e1c_cansada:["Teste de 1 minuto","Chega cansada à noite?<br>Qual Pilates na Parede<br><i>combina com você?</i>",SUB_C],
+ q1_maos_pes:["Teste de 1 minuto","Em pé, você encosta as mãos nos pés?<br><i>Veja qual Pilates na Parede é pra você</i>","O teste mede sua flexibilidade e monta seu plano de 28 dias. Pra começar, qual a sua idade?"],
+ q2_parte:["Teste de 1 minuto","Barriga, coxas<br>ou postura?<br><i>Monte o Pilates na Parede do seu jeito</i>",SUB_Q],
+ q2b_bracos:["Teste de 1 minuto","Barriga, braços<br>ou glúteos?<br><i>Monte o Pilates na Parede do seu jeito</i>",SUB_Q],
+ q2c_40mais:["Teste de 1 minuto · mulheres 40+","Depois dos 40: barriga, coxas ou postura?<br><i>Monte o Pilates na Parede do seu jeito</i>",SUB_Q],
+ q2d_incomoda:["Teste de 1 minuto","O que mais te incomoda hoje: barriga, coxas ou postura?<br><i>Seu plano começa por aí</i>","Responda o teste e receba seu plano de 28 dias. Pra começar, qual a sua idade?"],
+ q3_prancha:["Teste de 1 minuto","Quanto tempo você aguenta numa prancha na parede?<br><i>Descubra seu nível</i>","O teste vê seu ponto de partida e monta seu plano de 28 dias. Pra começar, qual a sua idade?"]
+};
+const ECO = ECOS[A._utm_content] || null; if(ECO) V1 = "E";   // E = tela 1 igual ao anuncio
 
 /* ---------- Tracking ---------- */
 function loadPixel(){
@@ -259,9 +288,9 @@ function perfil(){
 
 /* ---------- Telas ---------- */
 const S = [
- {id:"idade", type:"single", grid:true, kicker: V1==="B" ? "Teste grátis de 1 minuto" : "Teste de 1 minuto",
-  title: V1==="B" ? "Descubra o que está<br>travando seu corpo<br><i>em 1 minuto</i>" : "Qual plano de<br>Pilates na Parede<br><i>combina com você?</i>",
-  sub: V1==="B" ? "Você recebe seu diagnóstico e um plano de Pilates na Parede de 28 dias. Pra começar, qual a sua idade?" : "Escolha sua idade e monte seu plano de 28 dias",
+ {id:"idade", type:"single", grid:true, eco: !!ECO, kicker: ECO ? ECO[0] : V1==="B" ? "Teste grátis de 1 minuto" : "Teste de 1 minuto",
+  title: ECO ? ECO[1] : V1==="B" ? "Descubra o que está<br>travando seu corpo<br><i>em 1 minuto</i>" : "Qual plano de<br>Pilates na Parede<br><i>combina com você?</i>",
+  sub: ECO ? ECO[2] : V1==="B" ? "Você recebe seu diagnóstico e um plano de Pilates na Parede de 28 dias. Pra começar, qual a sua idade?" : "Escolha sua idade e monte seu plano de 28 dias",
   opts:[["35–44","🌷","35 a 44"],["45–54","🌸","45 a 54"],["55–64","🌺","55 a 64"],["65+","🌼","65 ou mais"]], key:"idade", auto:true},
  {id:"objetivo", type:"single", key:"objetivo", auto:true,
   title:"Qual é o seu objetivo principal?",
@@ -281,7 +310,7 @@ const S = [
   opts:[["abaixar","🧺","Evito me abaixar pra pegar algo no chão"],["rigidez","🛏️","Acordo travada, demoro pra \"soltar\""],["escada","🚶‍♀️","Canso ou sinto o joelho na escada"],["costas","💺","Dor nas costas depois de ficar sentada"],["chao","🧸","Evito brincar no chão com filhos ou netos"],["nenhum","✨","Nenhuma dessas"]], exclusive:"nenhum"},
  {id:"eco2", type:"echo",
   render:()=>{ const n=(A.sinais||[]).filter(x=>x!=="nenhum").length;
-   return n>0 ? `<div class="kicker">Anotado</div><h2>${n===1?"Esse sinal":"Esses "+n+" sinais"} não é idade, é falta de uso</h2>
+   return n>0 ? `<div class="kicker">Anotado</div><h2>${n===1?"Esse sinal não é idade, é":"Esses "+n+" sinais não são idade, são"} falta de uso</h2>
    <div class="echo">Músculo que não é usado fica fraco e encurtado, em qualquer idade. A parte boa: ele responde rápido quando volta a ser usado do jeito certo. Seu plano vai priorizar exatamente esses pontos.</div>`
    : `<div class="kicker">Ótimo sinal</div><h2>Seu corpo ainda está respondendo bem</h2><div class="echo">É o melhor momento pra começar: manter é muito mais fácil do que recuperar. Seu plano vai focar em firmar e prevenir.</div>`; }},
  {id:"barreira", type:"single", key:"barreira", auto:true,
@@ -347,9 +376,31 @@ function setCTA(label, enabled, onClick, pulse){
 function next(){ if(S[i].type!=="loading") hist.push(i); i++; render(); window.scrollTo(0,0); }
 function val(x){ return typeof x==="function" ? x() : (x||""); }
 
+let planoN = 0;
+function planoLinha(s){
+  const el = document.getElementById("plano"); if(!el) return;
+  const antes = id => { const k = S.findIndex(x=>x.id===id); return k>=0 && k<i; };
+  const zn={barriga:"barriga",bracos:"braços",gluteos:"glúteos",coxas:"coxas",costas:"costas"}, ob={barriga:"barriga firme",postura:"postura e costas",gluteos:"glúteos e pernas",leveza:"leveza e disposição"}, lm={joelho:"do joelho",lombar:"da lombar",ombro:"do ombro"};
+  const junta = a => a.length<2 ? a.join("") : a.slice(0,-1).join(", ")+" e "+a[a.length-1];
+  const p = [];
+  if(antes("idade") && A.idade) p.push(A.idade+" anos");
+  if(antes("objetivo") && ob[A.objetivo]) p.push(ob[A.objetivo]);
+  if(antes("zonas") && (A.zonas||[]).length) p.push("foco em "+junta(A.zonas.map(z=>zn[z]||z)));
+  const l = antes("limites") ? (A.limites||[]).filter(x=>lm[x]) : []; if(l.length) p.push("cuidando "+junta(l.map(x=>lm[x])));
+  if(antes("tempo") && A.tempo) p.push(A.tempo+" min por dia");
+  if(antes("evento") && A.evento) p.push("dia 28 em "+dataFim());
+  const on = i>0 && ["single","multi","echo"].includes(s.type) && p.length>0;
+  el.classList.toggle("on", on);
+  if(on) el.innerHTML = "<b>Seu plano até agora</b>" + p.map((t,k)=>`<span class="${k===p.length-1 && p.length>planoN ? "novo" : ""}">${t}</span>`).join("");
+  planoN = p.length;
+}
 function render(){
   const s = S[i];
   shown = Date.now(); lock = false;
+  if(!RET && i>0){ A._tela = s.id; A._telaTs = Date.now(); save(); }
+  const QT = ["single","multi","input"], rest = S.slice(i).filter(x=>QT.includes(x.type)).length;
+  const falta = (i>0 && QT.includes(s.type) && rest<=3) ? (rest===1 ? "Última pergunta" : "Faltam "+rest+" perguntas") : "";
+  planoLinha(s);
   document.body.classList.toggle("first", i===0);
   trackStep(s.id, i);
   if(i===0) track("ViewContent",{content_name:"quiz_leve28"},true);
@@ -359,7 +410,7 @@ function render(){
   let h = "";
   const media = s.media ? `<div class="media">${/\.(mp4|webm)$/.test(s.media)?`<video src="${s.media}" autoplay muted loop playsinline preload="none"></video>`:`<img src="${s.media}" alt="" loading="lazy">`}</div>`:"";
   if(s.type==="single"||s.type==="multi"){
-    h += (s.kicker?`<div class="kicker">${s.kicker}</div>`:"") + (i===0?`<h1>${val(s.title)}</h1>`:`<h2>${val(s.title)}</h2>`) + (s.sub?`<p class="sub">${val(s.sub)}</p>`:"") + media;
+    h += ((s.kicker||falta)?`<div class="kicker">${s.kicker||falta}</div>`:"") + (i===0?`<h1${s.eco?' class="eco"':""}>${val(s.title)}</h1>`:`<h2>${val(s.title)}</h2>`) + (s.sub?`<p class="sub">${val(s.sub)}</p>`:"") + media;
     const cur = A[s.key];
     h += `<div class="opts ${s.grid?"grid2":""} ${s.opts.length>=5?"many":""}">` + s.opts.map(o=>{
       const sel = s.type==="multi" ? (cur||[]).includes(o[0]) : cur===o[0];
@@ -389,7 +440,7 @@ function render(){
   }
   else if(s.type==="input"){
     const isMail = s.input==="email";
-    $app.innerHTML = `<div class="screen"><h2>${val(s.title)}</h2>${s.sub?`<p class="sub">${val(s.sub)}</p>`:""}
+    $app.innerHTML = `<div class="screen">${falta?`<div class="kicker">${falta}</div>`:""}<h2>${val(s.title)}</h2>${s.sub?`<p class="sub">${val(s.sub)}</p>`:""}
       <input class="field" id="inp" type="${s.input}" inputmode="${isMail?"email":"text"}" autocomplete="${isMail?"email":"given-name"}" autocapitalize="${isMail?"off":"words"}" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="${s.ph}" value="${(A[s.key]||"").replace(/"/g,"&quot;")}">
       ${isMail?`<div class="chips">${["@gmail.com","@hotmail.com","@outlook.com","@yahoo.com.br"].map(d=>`<button type="button" data-d="${d}">${d}</button>`).join("")}</div>`:""}
       <div class="err" id="err"></div>
@@ -455,6 +506,13 @@ function renderProjection(){
   const W=320,H=150, x=k=>20+k*70, y=v=>H-20-(v-20)/80*(H-40);
   const path = pts.map((v,k)=>(k?"L":"M")+x(k)+","+y(v)).join(" ");
   const fim = dataFim();
+  /* quadro hoje x 28 dias com o que ela marcou em "sinais" */
+  const SIN = {rigidez:["Acorda travada","Levantar da cama sem travar"], abaixar:["Evita se abaixar","Abaixar e levantar com mais facilidade"], escada:["Cansa na escada","Subir escada com mais firmeza"], costas:["Costas doem ao ficar sentada","Costas mais soltas no fim do dia"], chao:["Evita brincar no chão","Sentar e levantar do chão com mais facilidade"]};
+  const ss = (A.sinais||[]).filter(x=>SIN[x]).slice(0,2);
+  const objC = objTxt[A.objetivo] ? cap(objTxt[A.objetivo]) : "Corpo mais firme";
+  const diaH = A.dia==="dolorida" ? "Dor no fim do dia" : "Cansaço no fim do dia";
+  const hojeL = ss.length ? ss.map(x=>SIN[x][0]).concat(ss.length<2 ? [diaH] : [], [p.nome]) : [diaH, A.flex==="sim"?"Boa flexibilidade":"Corpo rígido", p.nome];
+  const metaL = ss.length ? ss.map(x=>SIN[x][1]).concat(ss.length<2 ? ["Mais disposição"] : [], [objC]) : ["Mais disposição","Postura mais alinhada",objC];
   $app.innerHTML = `<div class="screen"><div class="kicker">Sua projeção</div><h2>${nome()?nome()+", seu":"Seu"} plano de 28 dias está pronto</h2>
   <div class="card"><svg class="chart" viewBox="0 0 ${W} ${H}">
    <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#C8664A" stop-opacity=".25"/><stop offset="1" stop-color="#C8664A" stop-opacity="0"/></linearGradient></defs>
@@ -464,8 +522,8 @@ function renderProjection(){
    ${["Hoje","Sem 1","Sem 2","Sem 3","Sem 4"].map((t,k)=>`<text x="${x(k)}" y="${H-3}" text-anchor="middle" font-size="11" fill="#7A6E68" font-family="Inter">${t}</text>`).join("")}
    <text x="${x(4)+10}" y="${y(alvo)-12}" text-anchor="end" font-size="12" font-weight="700" fill="#4E8B6B" font-family="Poppins">meta ${alvo}</text>
   </svg><p class="small center">Meta de índice de mobilidade até ${fim}, treinando ${A.tempo||15} min por dia</p></div>
-  <div class="ba"><div class="now"><b>Hoje</b><ul><li>• ${A.dia==="dolorida"?"Dor no fim do dia":"Cansaço no fim do dia"}</li><li>• ${A.flex==="sim"?"Boa flexibilidade":"Corpo rígido"}</li><li>• ${p.nome}</li></ul></div>
-  <div class="then"><b>Em 28 dias</b><ul><li>• Mais disposição</li><li>• Postura mais alinhada</li><li>• ${objTxt[A.objetivo]?objTxt[A.objetivo].charAt(0).toUpperCase()+objTxt[A.objetivo].slice(1):"Corpo mais firme"}</li></ul></div></div>
+  <div class="ba"><div class="now"><b>Hoje</b><ul>${hojeL.map(t=>`<li>• ${t}</li>`).join("")}</ul></div>
+  <div class="then"><b>${ss.length?"Em 28 dias · suas metas":"Em 28 dias"}</b><ul>${metaL.map(t=>`<li>• ${t}</li>`).join("")}</ul></div></div>
   <div class="card"><b>O que tem no seu plano</b><ul class="list">
    <li>28 treinos de ${A.tempo||15} min montados pro perfil ${p.nome}</li>
    <li>Passo a passo de cada exercício com versão mais fácil${(A.limites||[]).filter(x=>x!=="nenhuma").length?" e adaptação pra "+A.limites.filter(x=>x!=="nenhuma").map(x=>({joelho:"joelho",lombar:"lombar",ombro:"ombro"})[x]).join(" e "):""}</li>
@@ -615,6 +673,19 @@ function renderOffer(){
 if(qs.get("retomar")==="1" && (A.nome||A.email||A._perfil)){ i = S.findIndex(s=>s.id==="diagnostico"); }
 const NAV = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]||{}).type;
 const VOLTOU_BACK = !VOLTOU && NAV==="back_forward" && A._ofertaTs && (Date.now()-A._ofertaTs < 6*3600*1000);
-if((VOLTOU || VOLTOU_BACK) && (A.nome||A.email||A._perfil)){ RET = true; i = S.findIndex(s=>s.id==="oferta"); track("VoltouDoCheckout",{via: VOLTOU?"redirect":"back"}); } render(); })(); </script>
+if((VOLTOU || VOLTOU_BACK) && (A.nome||A.email||A._perfil)){ RET = true; i = S.findIndex(s=>s.id==="oferta"); track("VoltouDoCheckout",{via: VOLTOU?"redirect":"back"}); }
+/* quem fechou no meio e voltou em ate 72h continua de onde parou */
+let RESUMED = false;
+if(i===0 && !RET && A._tela && A._telaTs && Date.now()-A._telaTs < 72*3600*1000){
+  let k = S.findIndex(s=>s.id===A._tela);
+  if(k>0 && S[k].type==="loading") k = S.findIndex(s=>s.id==="diagnostico");
+  if(k>0 && S[k].type==="scratch" && A._cupom) k = S.findIndex(s=>s.id==="oferta");
+  if(k>0){ i = k; for(let j=0;j<k;j++) if(S[j].type!=="loading") hist.push(j); sent[S[k].id] = 1; if(S[k].type==="offer") RET = true; RESUMED = true; track("Retomou",{tela:S[k].id}); }
+}
+render();
+if(RESUMED && S[i].type!=="offer"){ const sc = $app.querySelector(".screen"); if(sc){ const d = document.createElement("div"); d.className = "retomou";
+  d.innerHTML = 'Você parou aqui e seu plano ficou salvo. <a href="#" id="zerar">Começar de novo</a>'; sc.insertBefore(d, sc.firstChild);
+  document.getElementById("zerar").onclick = e=>{ e.preventDefault(); const keep = {}; Object.keys(A).forEach(key=>{ if(/^_(utm_|fbclid|ttclid|v1)/.test(key)) keep[key] = A[key]; }); A = keep; save(); i = 0; hist.length = 0; RET = false; render(); window.scrollTo(0,0); }; } }
+})(); </script>
 </body>
 </html>
