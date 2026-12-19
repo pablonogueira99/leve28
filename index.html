@@ -284,9 +284,6 @@ const S = [
    return n>0 ? `<div class="kicker">Anotado</div><h2>${n===1?"Esse sinal":"Esses "+n+" sinais"} não é idade, é falta de uso</h2>
    <div class="echo">Músculo que não é usado fica fraco e encurtado, em qualquer idade. A parte boa: ele responde rápido quando volta a ser usado do jeito certo. Seu plano vai priorizar exatamente esses pontos.</div>`
    : `<div class="kicker">Ótimo sinal</div><h2>Seu corpo ainda está respondendo bem</h2><div class="echo">É o melhor momento pra começar: manter é muito mais fácil do que recuperar. Seu plano vai focar em firmar e prevenir.</div>`; }},
- {id:"tentou", type:"multi", key:"tentou",
-  title:"O que você já tentou antes?",
-  opts:[["academia","🏋️‍♀️","Academia"],["caminhada","🚶‍♀️","Caminhada"],["app","📱","Vídeo ou app de treino"],["dieta","🥗","Dieta"],["nada","🤷‍♀️","Nunca tentei nada"]], exclusive:"nada"},
  {id:"barreira", type:"single", key:"barreira", auto:true,
   title:"O que mais te atrapalhou até hoje?",
   opts:[["tempo","⏰","Falta de tempo"],["saber","❓","Não sabia se estava fazendo certo"],["vergonha","🙈","Vergonha ou desconforto na academia"],["dor","🤕","Sentia dor e parava"],["motivacao","📉","Começava animada e desanimava"]]},
@@ -312,12 +309,6 @@ const S = [
  {id:"tempo", type:"single", key:"tempo", auto:true,
   title:"Quanto tempo por dia você consegue reservar?",
   opts:[["10","⏳","10 minutos"],["15","⏳","15 minutos"],["20","⏳","20 minutos"]]},
- {id:"horario", type:"single", key:"horario", auto:true,
-  title:"Qual o melhor horário pra você treinar?",
-  opts:[["manha","🌅","De manhã, antes do dia começar"],["tarde","☀️","À tarde, numa pausa"],["noite","🌙","À noite, pra relaxar"],["varia","🔄","Varia muito"]]},
- {id:"sono", type:"single", key:"sono", auto:true,
-  title:"Como anda o seu sono?",
-  opts:[["bom","😴","Durmo bem"],["leve","🌗","Durmo, mas acordo cansada"],["ruim","🌀","Durmo mal ou pouco"]]},
  {id:"evento", type:"single", key:"evento", auto:true,
   title:"Tem algum momento importante chegando?",
   sub:"Ter uma data ajuda a manter a constância.",
@@ -402,7 +393,7 @@ function render(){
       <input class="field" id="inp" type="${s.input}" inputmode="${isMail?"email":"text"}" autocomplete="${isMail?"email":"given-name"}" autocapitalize="${isMail?"off":"words"}" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="${s.ph}" value="${(A[s.key]||"").replace(/"/g,"&quot;")}">
       ${isMail?`<div class="chips">${["@gmail.com","@hotmail.com","@outlook.com","@yahoo.com.br"].map(d=>`<button type="button" data-d="${d}">${d}</button>`).join("")}</div>`:""}
       <div class="err" id="err"></div>
-      <button class="btn ibtn" id="igo" type="button">Continuar</button>${s.note?`<p class="hint">${s.note}</p>`:""}</div>`;
+      <button class="btn ibtn" id="igo" type="button">Continuar</button>${s.key==="nome"?`<p class="hint" style="text-align:center;margin-top:14px"><a href="#" id="iskip" style="color:var(--muted);text-decoration:underline;padding:10px 16px;display:inline-block">Pular esta etapa</a></p>`:""}${s.note?`<p class="hint">${s.note}</p>`:""}</div>`;
     const inp = document.getElementById("inp");
     const go = ()=>{ if(lock) return; const r = s.validate(inp.value); if(r!==true){ document.getElementById("err").textContent=r; return; }
       lock = true; A[s.key]=inp.value.trim(); save();
@@ -411,6 +402,7 @@ function render(){
     inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); go(); } });
     inp.addEventListener("focus",()=>{ setTimeout(()=>{ try{ inp.scrollIntoView({block:"center",behavior:"smooth"}); }catch(e){} }, 350); });
     document.getElementById("igo").onclick = go;
+    const sk = document.getElementById("iskip"); if(sk) sk.onclick = e=>{ e.preventDefault(); if(lock) return; lock = true; A[s.key]=""; save(); track("NomePulou",{}); next(); };
     $app.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{ const loc=inp.value.trim().split("@")[0]; inp.value = loc + b.dataset.d; document.getElementById("err").textContent=""; inp.focus(); });
     setTimeout(()=>inp.focus(),300);
     setCTA(null);
@@ -443,7 +435,7 @@ function renderResult(){
   const cor = (A.flex==="nao"?78:A.flex==="quase"?50:24);
   const forca = ({"<15":80,"15-30":58,"30-60":36,">60":18})[A.prancha]||50;
   const ener = ({cansada:78,dolorida:66,ok:42,energia:18})[A.dia]||50;
-  $app.innerHTML = `<div class="screen"><div class="kicker">Seu diagnóstico</div><h2>${nome()}, seu perfil é: ${p.nome}</h2>
+  $app.innerHTML = `<div class="screen"><div class="kicker">Seu diagnóstico</div><h2>${nome()?nome()+", seu":"Seu"} perfil é: ${p.nome}</h2>
   <div class="card"><div class="gauge">${ring(p.score)}<div><b>Índice de mobilidade</b><p class="small">De 0 a 100, calculado a partir das suas respostas. Quanto maior, mais livre o seu corpo se move.</p></div></div></div>
   <div class="card"><span class="tag">O que está acontecendo</span><p>${p.txt}</p></div>
   <div class="card"><b>Pontos de atenção</b>
@@ -463,7 +455,7 @@ function renderProjection(){
   const W=320,H=150, x=k=>20+k*70, y=v=>H-20-(v-20)/80*(H-40);
   const path = pts.map((v,k)=>(k?"L":"M")+x(k)+","+y(v)).join(" ");
   const fim = dataFim();
-  $app.innerHTML = `<div class="screen"><div class="kicker">Sua projeção</div><h2>${nome()}, seu plano de 28 dias está pronto</h2>
+  $app.innerHTML = `<div class="screen"><div class="kicker">Sua projeção</div><h2>${nome()?nome()+", seu":"Seu"} plano de 28 dias está pronto</h2>
   <div class="card"><svg class="chart" viewBox="0 0 ${W} ${H}">
    <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#C8664A" stop-opacity=".25"/><stop offset="1" stop-color="#C8664A" stop-opacity="0"/></linearGradient></defs>
    <path d="${path} L${x(4)},${H-20} L${x(0)},${H-20} Z" fill="url(#g)"/>
@@ -499,8 +491,9 @@ function renderScratch(){
   const scr=e=>{ if(!down||done) return; e.preventDefault(); const [x,y]=pos(e); ctx.beginPath(); ctx.arc(x,y,24,0,Math.PI*2); ctx.fill(); check(); };
   let n=0; function check(){ if(++n%8) return; const d=ctx.getImageData(0,0,cv.width,cv.height).data; let c=0; for(let k=3;k<d.length;k+=40) if(d[k]===0) c++; if(c/(d.length/40)>.3) reveal(); }
   function reveal(){ if(done) return; done=true; cv.style.transition="opacity .4s"; cv.style.opacity=0; A._cupom=true; save();
-    document.getElementById("schint").innerHTML="<b>Parabéns, "+nome()+"!</b> Seu desconto de 30% foi aplicado e está reservado por "+C.minutosReserva+" minutos.";
-    track("ScratchRevealed",{}); setCTA("Ver meu plano com desconto", true, next, true); }
+    document.getElementById("schint").innerHTML="<b>Parabéns"+(nome()?", "+nome():"")+"!</b> Seu desconto de 30% foi aplicado e está reservado por "+C.minutosReserva+" minutos.";
+    track("ScratchRevealed",{}); setCTA("Ver meu plano com desconto", true, next, true);
+    setTimeout(()=>{ if(S[i] && S[i].type==="scratch") next(); }, 2500); }
   cv.addEventListener("mousedown",e=>{down=true;scr(e)}); cv.addEventListener("mousemove",scr); window.addEventListener("mouseup",()=>down=false);
   cv.addEventListener("touchstart",e=>{down=true;scr(e)},{passive:false}); cv.addEventListener("touchmove",scr,{passive:false}); cv.addEventListener("touchend",()=>down=false);
   setTimeout(()=>{ if(!done && S[i] && S[i].type==="scratch") setCTA("Revelar agora", true, reveal); }, 3000);
@@ -551,7 +544,7 @@ function renderOffer(){
   $app.innerHTML = `<div class="screen">
   <div class="timer"><span>Desconto reservado por</span><b id="tm">${String(C.minutosReserva).padStart(2,"0")}:00</b></div>
   ${A._testou ? `<div class="feito"><b>Você fez o minuto 1 do seu dia 1 ✓</b>Faltam ${min-1} minutos pro treino de hoje. Ele já está montado.</div>` : ""}
-  <h2>${nome()}, seu plano <span style="color:var(--brand)">${p.nome}</span> está pronto</h2>
+  <h2>${nome()?nome()+", seu":"Seu"} plano <span style="color:var(--brand)">${p.nome}</span> está pronto</h2>
   ${RET ? btTeste : ""}
   <div class="card seu">
     <div class="k">Montado com as suas respostas</div>
@@ -619,9 +612,9 @@ function renderOffer(){
 }
 
 /* retomar de onde parou se a pessoa voltar com ?retomar=1 */
-if(qs.get("retomar")==="1" && (A.nome||A.email)){ i = S.findIndex(s=>s.id==="diagnostico"); }
+if(qs.get("retomar")==="1" && (A.nome||A.email||A._perfil)){ i = S.findIndex(s=>s.id==="diagnostico"); }
 const NAV = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]||{}).type;
 const VOLTOU_BACK = !VOLTOU && NAV==="back_forward" && A._ofertaTs && (Date.now()-A._ofertaTs < 6*3600*1000);
-if((VOLTOU || VOLTOU_BACK) && (A.nome||A.email)){ RET = true; i = S.findIndex(s=>s.id==="oferta"); track("VoltouDoCheckout",{via: VOLTOU?"redirect":"back"}); } render(); })(); </script>
+if((VOLTOU || VOLTOU_BACK) && (A.nome||A.email||A._perfil)){ RET = true; i = S.findIndex(s=>s.id==="oferta"); track("VoltouDoCheckout",{via: VOLTOU?"redirect":"back"}); } render(); })(); </script>
 </body>
 </html>
