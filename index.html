@@ -302,6 +302,15 @@ function track(name, data, standard){
   if(window.fbq){ standard ? fbq('track', name, data) : fbq('trackCustom', name, data); }
   if(window.ttq){ try{ ttq.track(name, data); }catch(e){} }
 }
+/* Clarity so na 1a tela e na oferta (sem dados de saude). Mascaramento estrito no projeto. */
+const CLARITY_ID="zw906mr6mh", CL_OK={idade:1, oferta:1}; let clOn=false, clLoaded=false;
+function clarityTela(id){ try{
+  const ok=!!CL_OK[id];
+  if(ok && !clLoaded){ clLoaded=true; clOn=true; (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CLARITY_ID); }
+  else if(ok && !clOn){ clarity("start"); clOn=true; }
+  else if(!ok && clOn){ clarity("stop"); clOn=false; }
+  if(ok){ clarity("set","tela",id); clarity("event","tela_"+id); }
+}catch(e){} }
 function trackStep(id, idx){ if(sent[id] || RET) return; sent[id]=1;
   const ORIG=["idade","objetivo","zonas","eco1","dia","sinais","eco2","tentou","barreira","eco3","flex","prancha","limites","tempo","horario","sono","evento","eco4","compromisso","nome","montando","email","diagnostico","projecao","raspadinha","oferta"]; const k=ORIG.indexOf(id); const nn=String(k>=0?k+1:idx+1).padStart(2,"0");
   track("QuizStep", {step:"s"+nn, step_n:(k>=0?k+1:idx+1)});
@@ -455,6 +464,7 @@ function render(){
   planoLinha(s);
   document.body.classList.toggle("first", i===0);
   trackStep(s.id, i);
+  clarityTela(s.id);
   if(i===0) track("ViewContent",{content_name:"quiz_leve28"},true);
   document.getElementById("bar").style.width = Math.round(6 + 94*i/(TOTAL_Q-1))+"%";
   document.getElementById("stepn").textContent = "";
