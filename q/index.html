@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desafio de 28 dias de Pilates na Parede · Leve28</title>
+<meta name="description" content="Monte seu Desafio de 28 dias de Pilates na Parede com base na sua idade: 15 minutos por dia, em casa, só com uma parede.">
+<meta name="theme-color" content="#F7F1EC">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Fraunces:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F1EC; --card:#FFFFFF; --ink:#2B2320; --muted:#5F544E; --line:#EADFD7;
+  --brand:#C8664A; --brand-d:#A9503A; --brand-l:#F6E3DB; --ok:#4E8B6B; --ok-l:#E3F1E9; --gold:#E9B44C;
+  --r:18px; --shadow:0 6px 24px rgba(60,35,25,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.45}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:0 18px calc(110px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px}
+.top{display:flex;align-items:center;gap:12px}
+.back{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;color:var(--ink);cursor:pointer;visibility:hidden}
+.logo{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font:italic 400 22px/1 Fraunces,Georgia,'Times New Roman',serif;letter-spacing:-.02em}
+.logo b{color:var(--brand);font-style:normal;font-weight:700}
+.logo svg{width:26px;height:26px;flex:none}
+.stepn{width:36px;font-size:12px;color:var(--muted);text-align:right}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--brand);border-radius:9px;transition:width .35s}
+main{flex:1;padding-top:10px}
+.screen{animation:in .28s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{font-size:13px;font-weight:600;color:var(--brand);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+h1{font-size:27px;margin-bottom:10px}
+h2{font-size:22px;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:18px}
+.media{border-radius:var(--r);overflow:hidden;margin:6px 0 16px;background:var(--brand-l);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-size:64px}
+.media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
+.opts{display:grid;gap:10px}
+.opts.grid2{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:15px 14px;font:500 16px Inter,sans-serif;color:var(--ink);cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,transform .1s}
+.opt:active{transform:scale(.985)}
+.opt .ic{font-size:24px;width:30px;text-align:center;flex:none}
+.opt .tx{flex:1}
+.opt .tx small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:2px}
+.opt.sel{border-color:var(--brand);background:#FFF8F5}
+.opt .ck{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+.opt.sel .ck{background:var(--brand);border-color:var(--brand)}
+.grid2 .opt{flex-direction:column;text-align:center;padding:16px 10px}
+.grid2 .opt .ic{font-size:38px;width:auto}
+.field{width:100%;border:2px solid var(--line);border-radius:14px;padding:16px;font:500 17px Inter,sans-serif;background:#fff;color:var(--ink);outline:none}
+.field:focus{border-color:var(--brand)}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.err{font-size:13px;color:#B3261E;margin-top:8px;min-height:18px}
+.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:linear-gradient(to top,var(--bg) 70%,rgba(247,241,236,0));padding:16px 18px calc(16px + env(safe-area-inset-bottom))}
+.cta-bar .in{max-width:480px;margin:0 auto}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--brand);color:#fff;font:600 17px Poppins,sans-serif;padding:17px;cursor:pointer;box-shadow:0 8px 20px rgba(200,102,74,.35);text-align:center;text-decoration:none}
+.btn:disabled{background:#D9C9C0;box-shadow:none;cursor:not-allowed}
+.btn.pulse{animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+.card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.echo{background:var(--ok-l);border-radius:var(--r);padding:20px;margin:8px 0 14px}
+.echo .big{font:700 22px Poppins;margin-bottom:8px}
+.list{list-style:none;display:grid;gap:10px;margin:12px 0}
+.list li{display:flex;gap:10px;align-items:flex-start}
+.list li:before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.loader{margin:24px 0}
+.lrow{margin:14px 0}
+.lrow .lt{display:flex;justify-content:space-between;font-size:14px;font-weight:500;margin-bottom:6px}
+.lrow .lb{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.lrow .lb i{display:block;height:100%;width:0;background:var(--brand);border-radius:8px}
+.gauge{display:flex;align-items:center;gap:16px}
+.ring{width:110px;height:110px;flex:none}
+.score{font:700 34px Poppins}
+.tag{display:inline-block;background:var(--brand-l);color:var(--brand-d);font-weight:600;font-size:13px;border-radius:99px;padding:5px 12px;margin-bottom:10px}
+.meter{margin:10px 0}
+.meter .lt{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.meter .lb{height:10px;border-radius:10px;background:linear-gradient(90deg,#4E8B6B,#E9B44C,#C8664A);position:relative}
+.meter .lb b{position:absolute;top:-5px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translateX(-50%)}
+.chart{width:100%;height:auto;display:block;margin:6px 0}
+.scratch{position:relative;width:100%;aspect-ratio:2/1;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);background:#fff;touch-action:none;user-select:none}
+.scratch .prize{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFF4E0,#FBE3D9)}
+.scratch .prize b{font:700 46px Poppins;color:var(--brand)}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.plan{position:relative;display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;cursor:pointer;font-family:Inter}
+.plan.sel{border-color:var(--brand);background:#FFF8F5}
+.plan .badge{position:absolute;top:-11px;right:14px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px}
+.plan .row{display:flex;align-items:center;gap:12px}
+.plan .rd{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}
+.plan.sel .rd{border:7px solid var(--brand)}
+.plan .nm{font:600 17px Poppins;flex:1}
+.plan .nm small{display:block;font:400 13px Inter;color:var(--muted)}
+.plan .pr{text-align:right}
+.plan .pr s{color:var(--muted);font-size:13px}
+.plan .pr b{display:block;font:700 22px Poppins}
+.plan .pr small{font-size:12px;color:var(--muted)}
+.timer{background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:14px}
+.timer b{font:700 18px Poppins;color:var(--gold)}
+.faq details{background:#fff;border-radius:12px;padding:14px;margin-bottom:8px;box-shadow:var(--shadow)}
+.faq summary{font-weight:600;cursor:pointer}
+.faq p{margin-top:8px;color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}
+.disc{font-size:12px;color:var(--muted);margin-top:22px;line-height:1.5}
+.first .back,.first .stepn{display:none}
+.first header{padding:10px 0 8px}
+.first .logo{justify-content:flex-start}
+.first .bar{margin-top:10px}
+.first h1.eco{font-size:24px}
+.plano{display:none;flex-wrap:wrap;gap:5px;align-items:center;margin-top:9px;font-size:12px;line-height:1.2}
+.plano.on{display:flex}
+.plano b{font:600 11px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.plano span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--ink);white-space:nowrap}
+.plano span.novo{border-color:var(--brand);color:var(--brand-d);animation:in .4s ease}
+.retomou{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted);margin-bottom:14px}
+.retomou a{color:var(--brand-d);font-weight:600;white-space:nowrap}
+.first .kicker{margin-bottom:6px;color:var(--brand-d)}
+.first h1{font:600 27px/1.1 Fraunces,Georgia,'Times New Roman',serif;letter-spacing:-.02em;margin-bottom:8px}
+.first h1 i{font-weight:400;color:var(--brand)}
+.first .sub{font-size:15px;margin-bottom:12px}
+.first .grid2 .opt{padding:13px 8px;gap:6px;font:600 17px Inter,sans-serif}
+.first .grid2 .opt .ic{font-size:34px;line-height:1}
+.tap{margin-top:12px;text-align:center;font:600 15px/1.45 Inter,sans-serif}
+.foot{margin-top:6px;text-align:center;font-size:13px;color:var(--muted)}
+.first .disc{margin-top:14px;text-align:center}
+.opts.many .opt{padding:11px 12px}
+.opts.many .opt .ic{font-size:20px;width:26px}
+.opts.many .opt .tx{font-size:15px}
+.ibtn{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;font:500 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.badge-row span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:13px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ba div{background:#fff;border-radius:14px;padding:12px;box-shadow:var(--shadow);font-size:14px}
+.ba div b{display:block;font-family:Poppins;margin-bottom:6px}
+.ba .now b{color:var(--brand)} .ba .then b{color:var(--ok)}
+.ba ul{list-style:none;display:grid;gap:4px}
+.mt{margin-top:14px}
+.center{text-align:center}
+
+.seu{border:2px solid var(--brand-l);padding:15px}
+.seu .k{font:600 12px Inter,sans-serif;color:var(--brand-d);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.chips2{display:flex;flex-wrap:wrap;gap:7px}
+.chips2 span{background:var(--bg);border-radius:99px;padding:6px 11px;font-size:13.5px;font-weight:500}
+.rota{display:flex;align-items:center;gap:10px;margin:13px 0 12px;padding:11px 12px;background:var(--ok-l);border-radius:14px}
+.rota div{flex:1}.rota small{display:block;font-size:12px;color:var(--muted)}.rota b{font:600 15px Poppins,sans-serif}
+.rota i{font-style:normal;color:var(--ok);font-size:20px;flex:none}
+.d1{display:flex;gap:12px;align-items:center}
+.d1 .f{width:96px;height:76px;flex:none;background:var(--bg);border-radius:12px;overflow:hidden}
+.d1 small{display:block;font-size:12px;color:var(--muted)}.d1 b{display:block;font:600 16px Poppins,sans-serif;line-height:1.2}.d1 span{font-size:13px;color:var(--muted)}
+.um{font-size:12px;color:var(--muted);margin-top:10px}
+.resumo{font:600 18px/1.3 Poppins,sans-serif;letter-spacing:-.01em}
+.btn.ghost{background:#fff;color:var(--brand-d);border:2px solid var(--brand);box-shadow:none;padding:13px;font-size:16px;margin:4px 0 14px}
+.feito{background:var(--ok-l);border-radius:14px;padding:13px 14px;margin-bottom:12px;font-size:15px}
+.feito b{display:block;font-family:Poppins,sans-serif}
+.pnum{list-style:none;display:grid;gap:8px;counter-reset:p;margin-top:10px}
+.pnum li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.pnum li:before{counter-increment:p;content:counter(p);flex:none;width:22px;height:22px;border-radius:50%;background:var(--brand-l);color:var(--brand-d);font:700 13px Poppins,sans-serif;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.pnum li span{flex:1}
+.exfig{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);height:210px;margin-bottom:12px;padding:8px}
+.relogio{margin:4px 0 12px}.relogio .lt{display:flex;justify-content:space-between;align-items:baseline;font:600 15px Poppins,sans-serif;margin-bottom:6px}.relogio .lt b{font:700 28px Poppins,sans-serif}
+.relogio .lb{height:10px;background:var(--line);border-radius:10px;overflow:hidden}.relogio .lb i{display:block;height:100%;width:0;background:var(--brand);border-radius:10px}
+.porT{display:block;font-size:12px;color:var(--ok);font-weight:600}
+.gar{border-left:5px solid var(--ok)}.gar p{font-size:14px;color:var(--muted);margin-top:4px}
+
+</style>
+<script>
+window.LEVE28Q = {
+  pixelId: "1732708541802512",
+  leadWebhook: "",
+  checkout: "https://lastlink.com/p/CAED93238/checkout-payment/",
+  precos: { por: 27, de: 38.90 },
+  steps: 
+[
+ {id:"idade", type:"hero", kicker:"Desafio de 28 dias de Pilates na Parede", h:"Monte o seu desafio com base na sua <i>idade</i>", sub:"15 minutos por dia, em casa, só com uma parede. Responda em 3 minutos.", grid:true,
+  o:[{t:"18 a 29",i:"🌱",v:"18-29"},{t:"30 a 39",i:"🌸",v:"30-39"},{t:"40 a 49",i:"🌺",v:"40-49"},{t:"50+",i:"🌻",v:"50+"}], foot:"Ao continuar você concorda em usar suas respostas só para montar o seu plano."},
+ {id:"ja_fez", type:"single", h:"Você já praticou pilates na parede?", o:[{t:"Sim",i:"👍"},{t:"Não",i:"🙋‍♀️"}]},
+ {id:"i1", type:"info", noCount:true, icon:"💪", h:"Você vai se dar bem!", p:"O Pilates na Parede usa a parede como apoio: fica mais fácil acertar a postura e sentir o músculo trabalhando, mesmo começando do zero."},
+ {id:"foco", type:"multi", h:"Primeiro, no que você quer se concentrar?", o:[{t:"Perder peso",i:"⚖️"},{t:"Definir o corpo e manter o peso",i:"✨"},{t:"Melhorar a postura",i:"🧍‍♀️"},{t:"Aliviar dor nas costas",i:"🩹"},{t:"Reduzir o estresse",i:"😌"},{t:"Mais flexibilidade",i:"🤸‍♀️"},{t:"Mais energia",i:"⚡"}]},
+ {id:"corpo", type:"single", h:"Como você descreve o seu corpo hoje?", o:[{t:"Magro",i:"🔹"},{t:"Médio",i:"🔸"},{t:"Cheinho",i:"🟠"},{t:"Plus size",i:"🟤"}]},
+ {id:"corpo_meta", type:"single", h:"E qual corpo você quer ter?", o:[{t:"Mais definido",i:"💎"},{t:"Com curvas firmes",i:"🍑"},{t:"Algumas medidas a menos",i:"📏"},{t:"Mais leve e sem dor",i:"🌿"}]},
+ {id:"i2", type:"info", noCount:true, icon:"🤝", h:"Conte com a gente pra chegar lá", p:"O seu desafio vai ser ajustado pra esse objetivo, no seu ritmo."},
+ {id:"areas", type:"multi", h:"Em que áreas você mais quer ver diferença?", o:[{t:"Barriga",i:"🎯"},{t:"Glúteos",i:"🍑"},{t:"Pernas",i:"🦵"},{t:"Braços",i:"💪"},{t:"Costas e postura",i:"🧍‍♀️"},{t:"Corpo todo",i:"✨"}]},
+ {id:"peso_var", type:"single", h:"Como o seu peso costuma variar?", o:[{t:"Ganho rápido e demoro pra perder"},{t:"Ganho e perco com facilidade"},{t:"Tenho dificuldade de ganhar peso ou músculo"}]},
+ {id:"melhor_forma", type:"single", h:"Quando foi a última vez que você esteve na melhor forma da sua vida?", o:[{t:"Há menos de 1 ano"},{t:"Entre 1 e 2 anos atrás"},{t:"Há mais de 3 anos"},{t:"Nunca"}]},
+ {id:"i3", type:"info", noCount:true, icon:"🔥", h:"Vamos te deixar mais forte do que antes", p:"Não importa há quanto tempo: com 15 minutos por dia e constância, o corpo responde."},
+ {id:"dia", type:"single", h:"Como é um dia normal pra você?", o:[{t:"Passo a maior parte do dia sentada",i:"🪑"},{t:"Me movimento de vez em quando",i:"🚶‍♀️"},{t:"Passo o dia em pé",i:"🧍‍♀️"}]},
+ {id:"atividades", type:"multi", h:"Você faz alguma dessas atividades?", none:"Nenhuma delas", o:[{t:"Passear com o cachorro",i:"🐕"},{t:"Subir escadas com frequência",i:"🪜"},{t:"Brincar com os filhos",i:"🧒"},{t:"Tarefas de casa",i:"🧹"},{t:"Nenhuma delas",i:"➖"}]},
+ {id:"caminhada", type:"single", h:"Com que frequência você caminha?", o:[{t:"Quase todo dia"},{t:"3 a 4 vezes por semana"},{t:"1 a 2 vezes por semana"},{t:"Uma vez por mês ou menos"}]},
+ {id:"flex", type:"single", h:"Em pé, você consegue tocar a ponta dos pés?", o:[{t:"Não chego nem perto",i:"😅"},{t:"Quase, mas não consigo",i:"🤏"},{t:"Sim, com facilidade",i:"🙌"}]},
+ {id:"i4", type:"info", noCount:true, icon:"💗", h:"Estamos aqui pra te apoiar!", p:"Seu plano começa pelo que o seu corpo consegue hoje e vai evoluindo dia a dia."},
+ {id:"afirmacao", type:"single", h:"Você se identifica com essa frase?", sub:"“Eu começo animada, mas paro na segunda semana.”", o:[{t:"Sim, sou eu",v:"sim",i:"🙋‍♀️"},{t:"Às vezes",v:"as_vezes",i:"🤷‍♀️"},{t:"Não",v:"nao",i:"🙅‍♀️"}]},
+ {id:"i5", type:"info", noCount:true, icon:"🎉", h:"Boa notícia: você pode participar do desafio!", p:"Treinos curtos e guiados são o que mais ajuda quem costuma parar no meio. Agora vamos calcular o seu ponto de partida."},
+ {id:"altura", type:"number", h:"Qual é a sua altura?", unit:"cm", min:130, max:210, ph:"165"},
+ {id:"peso", type:"number", h:"Qual é o seu peso atual?", unit:"kg", min:35, max:250, ph:"70"},
+ {id:"peso_meta", type:"number", h:"E qual peso você gostaria de ter?", sub:"Faça uma estimativa. Você pode mudar depois.", unit:"kg", min:35, max:250, ph:"62"},
+ {id:"l1", type:"loader", noCount:true, h:"Processamento preliminar", sub:"Calculando o seu ponto de partida…", rows:["Seu IMC","Nível de atividade","Zonas-alvo","Sua meta"]},
+ {id:"perfil", type:"profile", noCount:true},
+ {id:"intensidade", type:"single", h:"Escolha o nível de intensidade dos treinos", o:[{t:"Algo simples e fácil",i:"🌿"},{t:"Não tenho medo de suar",i:"💦"},{t:"Eu aceito um desafio",i:"🔥"}]},
+ {id:"freq", type:"single", h:"Quantas vezes por semana você se exercita hoje?", o:[{t:"Quase nunca"},{t:"1 a 2 vezes"},{t:"3 a 4 vezes"},{t:"5 vezes ou mais"}]},
+ {id:"tempo", type:"single", h:"Quanto tempo por dia você consegue reservar?", o:[{t:"10 a 15 minutos",i:"⏱️"},{t:"15 a 25 minutos",i:"⏰"},{t:"25 minutos ou mais",i:"🕐"}]},
+ {id:"i6", type:"info", noCount:true, icon:"✅", h:"Você não precisa de treino pesado", p:"Pilates na parede é de baixo impacto: trabalha força, postura e firmeza sem pular e sem academia."},
+ {id:"cuidados", type:"multi", h:"Alguma dessas situações pede cuidado no seu treino?", sub:"Assim o plano entra com a versão mais leve onde for preciso.", none:"Nenhuma", o:[{t:"Coluna sensível",i:"🦴"},{t:"Dor nos joelhos",i:"🦵"},{t:"Quadril travado",i:"🧘‍♀️"},{t:"Grávida ou pós-parto recente",i:"🤰"},{t:"Nenhuma",i:"➖"}]},
+ {id:"i7", type:"info", noCount:true, icon:"🛡️", h:"A gente cuida de você", p:"Os exercícios têm versões adaptadas. Se você tem alguma condição de saúde, grávida ou em pós-parto, converse com seu médico antes de começar."},
+ {id:"celulite", type:"single", h:"A celulite te incomoda?", o:[{t:"Sim"},{t:"Um pouco"},{t:"Não"}]},
+ {id:"local", type:"single", h:"Onde você prefere treinar?", o:[{t:"Em casa",i:"🏠"},{t:"Em qualquer lugar",i:"🌍"},{t:"No trabalho ou em viagem",i:"🧳"}]},
+ {id:"l2", type:"loader", noCount:true, h:"Analisando suas respostas…", sub:"Ajustando o desafio às suas preferências e ao seu nível.", rows:["Nível de dificuldade","Duração dos treinos","Frequência","Foco do plano"]},
+ {id:"programa", type:"program", noCount:true},
+ {id:"agua", type:"single", h:"Quantos copos de água você bebe por dia?", o:[{t:"Bebo mais café ou chá",i:"☕"},{t:"Cerca de 2 copos",i:"💧"},{t:"Entre 2 e 6 copos",i:"💧💧"},{t:"Mais de 6 copos",i:"🌊"}]},
+ {id:"energia", type:"single", h:"Como é a sua energia durante o dia?", o:[{t:"Me sinto um bicho-preguiça",i:"🦥"},{t:"Instável: tenho altos e baixos",i:"🎢"},{t:"Ótima, quase sempre cheia de energia",i:"⚡"}]},
+ {id:"sono_h", type:"single", h:"Quanto tempo você costuma dormir?", o:[{t:"Menos de 5 horas"},{t:"Entre 5 e 6 horas"},{t:"Entre 7 e 8 horas"},{t:"Mais de 8 horas"}]},
+ {id:"sono_m", type:"multi", h:"Tem algo que você quer melhorar no seu sono?", none:"Não, eu durmo bem", o:[{t:"Demoro pra dormir"},{t:"Acordo cansada"},{t:"Acordo várias vezes à noite"},{t:"Ondas de calor à noite"},{t:"Não, eu durmo bem"}]},
+ {id:"i8", type:"info", noCount:true, icon:"🌙", h:"Dormir melhor ajuda o corpo a responder", p:"O plano tem um alongamento curto pra noite, que ajuda a relaxar antes de dormir."},
+ {id:"habitos", type:"multi", h:"Você tem algum desses hábitos?", none:"Nenhum desses", o:[{t:"Adoro doce",i:"🍫"},{t:"Como tarde da noite",i:"🌜"},{t:"Belisco entre as refeições",i:"🍪"},{t:"Não vivo sem refrigerante",i:"🥤"},{t:"Gosto de salgadinho",i:"🍟"},{t:"Como olhando pra tela",i:"📱"},{t:"Nenhum desses",i:"➖"}]},
+ {id:"i9", type:"info", noCount:true, icon:"👏", h:"Reconhecer é o primeiro passo", p:"Você não precisa cortar tudo: o desafio trabalha um hábito por vez."},
+ {id:"eventos", type:"multi", h:"Algum desses acontecimentos mexeu com o seu corpo nos últimos anos?", none:"Nenhum", o:[{t:"Trabalho sob pressão"},{t:"Rotina muito atarefada"},{t:"Gravidez ou pós-parto"},{t:"Metabolismo mais lento com a idade"},{t:"Estresse ou ansiedade"},{t:"Dificuldades financeiras"},{t:"Nenhum"}]},
+ {id:"bloq", type:"blockers", noCount:true},
+ {id:"menopausa", type:"single", h:"Você já passou pela menopausa?", sub:"As mudanças hormonais mexem com o metabolismo e a disposição.", o:[{t:"Não"},{t:"Estou passando"},{t:"Já passei"},{t:"Prefiro não responder"}]},
+ {id:"motivo", type:"single", h:"Qual o principal motivo pra você entrar em forma?", o:[{t:"Me sentir mais confiante com meu corpo",i:"💖"},{t:"Mais saúde e energia",i:"🌿"},{t:"Mudar meu visual",i:"✨"},{t:"Caber melhor nas roupas",i:"👗"},{t:"Acabar com a dor nas costas",i:"🩹"}]},
+ {id:"motivacao", type:"single", h:"E como está a sua motivação agora?", o:[{t:"Estou 100% pronta",i:"🚀"},{t:"Tenho esperança de que vai dar certo",i:"🙏"},{t:"Vou com calma",i:"🐢"}]},
+ {id:"atrapalhou", type:"multi", h:"O que mais te atrapalhou a manter os treinos no passado?", o:[{t:"Não vi resultado"},{t:"Perdia peso e recuperava"},{t:"Não tinha um plano"},{t:"Os planos eram rígidos demais"},{t:"Faltava tempo"},{t:"Treinos difíceis demais"}]},
+ {id:"ritmo", type:"single", h:"Quão rápido você quer começar a ver mudança?", o:[{t:"O mais rápido possível",i:"⚡"},{t:"No meio-termo",i:"⚖️"},{t:"Devagar e constante",i:"🐢"}]},
+ {id:"l3", type:"loader", noCount:true, h:"Montando o seu desafio…", sub:"Juntando tudo o que você respondeu.", rows:["Treinos do dia 1 ao 28","Versões mais fáceis","Foco nas suas áreas","Rotina de hábitos"]},
+ {id:"email", type:"email", noCount:true},
+ {id:"oferta", type:"offer", noCount:true}
+]
+};
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="top"><button class="back" id="back" aria-label="Voltar">‹</button><div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#C8664A"/><path d="M26 82V46a24 24 0 0 1 48 0v36" fill="none" stroke="#F7F1EC" stroke-width="5.5" stroke-linecap="round"/><text x="50" y="72" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="30" fill="#F7F1EC">28</text></svg><span>leve<b>28</b></span></div><div class="stepn" id="stepn"></div></div><div class="bar"><i id="bar"></i></div></header>
+  <main id="app"></main>
+</div>
+<div class="cta-bar" id="ctabar" style="display:none"><div class="in"><button class="btn" id="cta">Continuar</button></div></div>
+<script src="app.js"></script>
+</body>
+</html>
