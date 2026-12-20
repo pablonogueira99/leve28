@@ -57,8 +57,18 @@ function blockers(){
   return b.slice(0,4);
 }
 
+/* Clarity so na 1a tela e na oferta (sem dados de saude). Mascaramento estrito no projeto. */
+const CLARITY_ID="zw906mr6mh", CL_OK={idade:1, oferta:1}; let clOn=false, clLoaded=false;
+function clarityTela(id){ try{
+  const ok=!!CL_OK[id];
+  if(ok && !clLoaded){ clLoaded=true; clOn=true; (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CLARITY_ID); }
+  else if(ok && !clOn){ clarity("start"); clOn=true; }
+  else if(!ok && clOn){ clarity("stop"); clOn=false; }
+  if(ok){ clarity("set","tela",id); clarity("event","tela_"+id); }
+}catch(e){} }
 function render(){
   const s = S[idx]; if(!s) return;
+  clarityTela(s.id);
   head(s);
   const app = $("app");
   if(!sent[s.id]){ sent[s.id]=1; track("Q2_"+s.id, {passo: idx+1}); }
