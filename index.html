@@ -208,7 +208,7 @@ let A = {};            // respostas
 try{ A = JSON.parse(localStorage.getItem(STORE)||"{}"); }catch(e){ A = {}; }
 const save = ()=>{ try{ localStorage.setItem(STORE, JSON.stringify(A)); }catch(e){} };
 const UK=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","ttclid"];
-if(!A._v1){ A._v1 = Math.random()<0.5 ? "A" : "B"; save(); } let V1 = A._v1; /* teste A/B da 1a tela */ const VOLTOU = qs.get("utm_source")==="back_redirect"; let RET = false; if(!VOLTOU && UK.some(k=>qs.get(k))) UK.forEach(k=>{ delete A["_"+k]; });   // clique novo apaga a origem antiga
+if(!A._v1){ A._v1 = Math.random()<0.5 ? "A" : "B"; save(); } let V1 = "A"; /* teste A/B encerrado em 22/12: A segurou 70% x 59% da B */ const VOLTOU = qs.get("utm_source")==="back_redirect"; let RET = false; if(!VOLTOU && UK.some(k=>qs.get(k))) UK.forEach(k=>{ delete A["_"+k]; });   // clique novo apaga a origem antiga
 if(!VOLTOU) UK.forEach(k=>{ if(qs.get(k)) A["_"+k]=qs.get(k); });
 save();
 /* 1a tela repete a promessa do anuncio de onde a pessoa veio (utm_content) */
