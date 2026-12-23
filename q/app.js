@@ -146,7 +146,9 @@ function render(){
     app.innerHTML = `<div class="screen"><div class="kicker">✅ O Pilates na Parede combina com você</div><h1>Pra onde enviamos o seu plano?</h1><p class="sub">Digite seu nome e e-mail para receber o seu desafio personalizado.</p>
       <input class="field" id="nm" type="text" autocomplete="given-name" autocapitalize="words" placeholder="Seu primeiro nome" value="${esc(A.nome||"")}">
       <input class="field mt" id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="seu@email.com" value="${esc(A.email||"")}">
-      <div class="err" id="err"></div><p class="hint">🔒 Usamos seus dados só para enviar o seu plano. Sem spam.</p></div>`;
+      <div class="err" id="err"></div><p class="hint">🔒 Usamos seus dados só para enviar o seu plano. Sem spam.</p>
+      <button type="button" class="pular" id="pular">Pular e ver meu plano</button></div>`;
+    $("pular").onclick=()=>{ track("Q2_email_pulou", {}); next(); };
     const go=()=>{ const n=$("nm").value.trim(), e=$("em").value.trim();
       if(n.length<2){ $("err").textContent="Digite seu nome."; return; }
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){ $("err").textContent="Confira o e-mail."; return; }
@@ -171,20 +173,22 @@ function renderOffer(){
   const alvo=(A.areas||["corpo todo"]).join(", ").toLowerCase();
   $("app").innerHTML = `<div class="screen">
     <div class="kicker">Seu plano está pronto</div>
-    <h1>${esc(A.nome||"Você")}, seu Desafio de 28 Dias de Pilates na Parede</h1>
+    <h1>${A.nome?esc(A.nome)+", seu":"Seu"} Desafio de 28 Dias de Pilates na Parede</h1>
     <p class="sub">Montado pela sua idade (${esc(A.idade||"")}), seu nível e o seu foco: ${esc(alvo)}.</p>
     <div class="ba"><div class="now"><b>Agora</b><ul><li>⚖️ ${A.peso?esc(A.peso)+" kg":"—"}</li><li>🎯 ${esc((A.corpo||"").toLowerCase()||"seu corpo hoje")}</li><li>⚡ ${esc((A.energia||"energia instável").split(":")[0])}</li></ul></div>
     <div class="then"><b>Sua meta</b><ul><li>⚖️ ${A.peso_meta?esc(A.peso_meta)+" kg":"definir"}</li><li>🎯 ${esc((A.corpo_meta||"corpo mais firme").toLowerCase())}</li><li>⚡ mais disposição</li></ul></div></div>
-    ${diff>0?`<p class="small">Sua meta é ${diff} kg a menos. O ritmo depende de cada corpo, da alimentação e da constância — o desafio te ajuda com o treino diário e os hábitos.</p>`:""}
-    <div class="card mt"><h2>O que você recebe</h2><ul class="list">
+    <div class="fones"><figure><img src="img/play.webp" width="480" height="922" alt="Tela do treino guiado com cronômetro"><figcaption>Treino guiado</figcaption></figure><figure><img src="img/hoje.webp" width="480" height="922" alt="Tela do treino do dia"><figcaption>Treino do dia</figcaption></figure></div>
+    ${diff>0?`<p class="small" style="margin-bottom:14px">Sua meta é ${diff} kg a menos. O ritmo depende de cada corpo, da alimentação e da constância — o desafio te ajuda com o treino diário e os hábitos.</p>`:""}
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div><s class="small">de R$ ${C.precos.de.toFixed(2).replace(".",",")}</s><div style="font:700 30px Poppins">R$ ${C.precos.por},00</div><div class="small">ou 5x de R$ 6,06 no cartão · pagamento único</div></div><div class="tag" style="white-space:nowrap;margin:0">30% OFF</div></div></div>
+    <a class="btn pulse" id="buy" href="${checkoutUrl()}">Quero começar meu desafio</a>
+    <div class="card gar mt"><b>Garantia de 30 dias</b><p>Faça o desafio. Se em até 30 dias achar que não é pra você, devolvemos 100% do valor. É só pedir.</p></div>
+    <div class="card"><h2>O que você recebe</h2><ul class="list">
       <li><span><b>28 dias de treino guiado</b> de 10 a 15 minutos, só com uma parede</span></li>
       <li><span><b>App no celular</b> com cronômetro e o treino do dia</span></li>
       <li><span><b>Versão mais fácil</b> de cada exercício para quem está começando</span></li>
       <li><span><b>Foco em ${esc(alvo)}</b> conforme as suas respostas</span></li>
       <li><span><b>PDF para imprimir</b> e acesso imediato</span></li></ul></div>
-    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div><s class="small">de R$ ${C.precos.de.toFixed(2).replace(".",",")}</s><div style="font:700 30px Poppins">R$ ${C.precos.por},00</div><div class="small">ou 5x de R$ 6,06 no cartão · pagamento único</div></div><div class="tag">30% OFF</div></div></div>
-    <a class="btn pulse" id="buy" href="${checkoutUrl()}">Quero começar meu desafio</a>
-    <div class="card gar mt"><b>Garantia de 30 dias</b><p>Faça o desafio. Se em até 30 dias achar que não é pra você, devolvemos 100% do valor. É só pedir.</p></div>
+    <div class="card"><h2>Seus 28 dias já organizados</h2><p class="sub" style="margin-bottom:12px">Você abre, faz o treino do dia e marca como feito.</p><img src="img/plano.webp" width="452" height="500" loading="lazy" style="width:100%;height:auto;display:block" alt="Calendário dos 28 dias no app"></div>
     <div class="faq mt"><h2>Perguntas frequentes</h2>
       <details><summary>Preciso de algum equipamento?</summary><p>Não. Só uma parede livre e um tapete ou toalha.</p></details>
       <details><summary>Serve pra quem nunca fez pilates?</summary><p>Sim. Todo exercício tem uma versão mais fácil, e você começa no nível que escolheu.</p></details>
@@ -195,9 +199,10 @@ function renderOffer(){
     <a class="btn mt" href="${checkoutUrl()}">Quero começar meu desafio</a>
     <p class="disc">Resultados variam de pessoa para pessoa e dependem da constância, da alimentação e de cada corpo. Este programa não substitui acompanhamento médico ou nutricional.</p>
   </div>`;
-  setCTA(null);
-  if(!sent._offer){ sent._offer=1; track("Q2_oferta", {}); }
-  document.querySelectorAll('a[href*="lastlink"]').forEach(a=>a.onclick=()=>track("InitiateCheckout",{value:C.precos.por,currency:"BRL",content_name:"Leve28 28 dias"},true));
+  const ic=()=>track("InitiateCheckout",{value:C.precos.por,currency:"BRL",content_name:"Leve28 28 dias"},true);
+  document.querySelectorAll('a[href*="lastlink"]').forEach(a=>a.onclick=ic);
+  /* botao fixo com o preco; o clique passa pelo link principal, que ja leva UTM e e-mail */
+  setCTA("Quero meu plano · R$ "+C.precos.por+",00", true, ()=>$("buy").click());
 }
 render();
 })();
