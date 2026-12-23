@@ -12,7 +12,7 @@ const esc = s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;
 
 /* ---------- pixel ---------- */
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', C.pixelId); fbq('track','PageView');
+fbq('init', C.pixelId); if(C.pixelId2) fbq('init', C.pixelId2); fbq('track','PageView');
 const sent = {};
 function track(name, data, standard){
   data = Object.assign({cr: A._utm_content||"sem_utm", quiz:"q2"}, data||{});
@@ -151,7 +151,7 @@ function render(){
       if(n.length<2){ $("err").textContent="Digite seu nome."; return; }
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){ $("err").textContent="Confira o e-mail."; return; }
       A.nome=n.split(" ")[0]; A.email=e; save();
-      try{ fbq('init', C.pixelId, {em: e.toLowerCase(), fn: A.nome.toLowerCase()}); }catch(x){}
+      try{ fbq('init', C.pixelId, {em: e.toLowerCase(), fn: A.nome.toLowerCase()}); if(C.pixelId2) fbq('init', C.pixelId2, {em: e.toLowerCase(), fn: A.nome.toLowerCase()}); }catch(x){}
       track("Lead", {content_name:"quiz_q2"}, true);
       if(C.leadWebhook){ try{ fetch(C.leadWebhook,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({nome:A.nome,email:e,respostas:A,quiz:"q2"})}); }catch(x){} }
       next(); };
