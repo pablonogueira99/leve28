@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qual Pilates na Parede combina com a sua idade? · Leve28</title>
+<meta name="description" content="Toque na sua faixa de idade e veja o seu plano de 28 dias de Pilates na Parede: em casa, sem equipamento.">
+<meta name="theme-color" content="#F7F1EC">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Fraunces:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F1EC; --card:#FFFFFF; --ink:#2B2320; --muted:#5F544E; --line:#EADFD7;
+  --brand:#C8664A; --brand-d:#A9503A; --brand-l:#F6E3DB; --ok:#4E8B6B; --ok-l:#E3F1E9; --gold:#E9B44C;
+  --r:18px; --shadow:0 6px 24px rgba(60,35,25,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.45}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:0 18px calc(110px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px}
+.top{display:flex;align-items:center;gap:12px}
+.back{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;color:var(--ink);cursor:pointer;visibility:hidden}
+.logo{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font:italic 400 22px/1 Fraunces,Georgia,'Times New Roman',serif;letter-spacing:-.02em}
+.logo b{color:var(--brand);font-style:normal;font-weight:700}
+.logo svg{width:26px;height:26px;flex:none}
+.stepn{width:36px;font-size:12px;color:var(--muted);text-align:right}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--brand);border-radius:9px;transition:width .35s}
+main{flex:1;padding-top:10px}
+.screen{animation:in .28s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{font-size:13px;font-weight:600;color:var(--brand);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+h1{font-size:27px;margin-bottom:10px}
+h2{font-size:22px;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:18px}
+.media{border-radius:var(--r);overflow:hidden;margin:6px 0 16px;background:var(--brand-l);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-size:64px}
+.media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
+.opts{display:grid;gap:10px}
+.opts.grid2{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:15px 14px;font:500 16px Inter,sans-serif;color:var(--ink);cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,transform .1s}
+.opt:active{transform:scale(.985)}
+.opt .ic{font-size:24px;width:30px;text-align:center;flex:none}
+.opt .tx{flex:1}
+.opt .tx small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:2px}
+.opt.sel{border-color:var(--brand);background:#FFF8F5}
+.opt .ck{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+.opt.sel .ck{background:var(--brand);border-color:var(--brand)}
+.grid2 .opt{flex-direction:column;text-align:center;padding:16px 10px}
+.grid2 .opt .ic{font-size:38px;width:auto}
+.field{width:100%;border:2px solid var(--line);border-radius:14px;padding:16px;font:500 17px Inter,sans-serif;background:#fff;color:var(--ink);outline:none}
+.field:focus{border-color:var(--brand)}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.err{font-size:13px;color:#B3261E;margin-top:8px;min-height:18px}
+.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:linear-gradient(to top,var(--bg) 70%,rgba(247,241,236,0));padding:16px 18px calc(16px + env(safe-area-inset-bottom))}
+.cta-bar .in{max-width:480px;margin:0 auto}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--brand);color:#fff;font:600 17px Poppins,sans-serif;padding:17px;cursor:pointer;box-shadow:0 8px 20px rgba(200,102,74,.35);text-align:center;text-decoration:none}
+.btn:disabled{background:#D9C9C0;box-shadow:none;cursor:not-allowed}
+.btn.pulse{animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+.card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.echo{background:var(--ok-l);border-radius:var(--r);padding:20px;margin:8px 0 14px}
+.echo .big{font:700 22px Poppins;margin-bottom:8px}
+.list{list-style:none;display:grid;gap:10px;margin:12px 0}
+.list li{display:flex;gap:10px;align-items:flex-start}
+.list li:before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.loader{margin:24px 0}
+.lrow{margin:14px 0}
+.lrow .lt{display:flex;justify-content:space-between;font-size:14px;font-weight:500;margin-bottom:6px}
+.lrow .lb{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.lrow .lb i{display:block;height:100%;width:0;background:var(--brand);border-radius:8px}
+.gauge{display:flex;align-items:center;gap:16px}
+.ring{width:110px;height:110px;flex:none}
+.score{font:700 34px Poppins}
+.tag{display:inline-block;background:var(--brand-l);color:var(--brand-d);font-weight:600;font-size:13px;border-radius:99px;padding:5px 12px;margin-bottom:10px}
+.meter{margin:10px 0}
+.meter .lt{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.meter .lb{height:10px;border-radius:10px;background:linear-gradient(90deg,#4E8B6B,#E9B44C,#C8664A);position:relative}
+.meter .lb b{position:absolute;top:-5px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translateX(-50%)}
+.chart{width:100%;height:auto;display:block;margin:6px 0}
+.scratch{position:relative;width:100%;aspect-ratio:2/1;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);background:#fff;touch-action:none;user-select:none}
+.scratch .prize{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFF4E0,#FBE3D9)}
+.scratch .prize b{font:700 46px Poppins;color:var(--brand)}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.plan{position:relative;display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;cursor:pointer;font-family:Inter}
+.plan.sel{border-color:var(--brand);background:#FFF8F5}
+.plan .badge{position:absolute;top:-11px;right:14px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px}
+.plan .row{display:flex;align-items:center;gap:12px}
+.plan .rd{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}
+.plan.sel .rd{border:7px solid var(--brand)}
+.plan .nm{font:600 17px Poppins;flex:1}
+.plan .nm small{display:block;font:400 13px Inter;color:var(--muted)}
+.plan .pr{text-align:right}
+.plan .pr s{color:var(--muted);font-size:13px}
+.plan .pr b{display:block;font:700 22px Poppins}
+.plan .pr small{font-size:12px;color:var(--muted)}
+.timer{background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:14px}
+.timer b{font:700 18px Poppins;color:var(--gold)}
+.faq details{background:#fff;border-radius:12px;padding:14px;margin-bottom:8px;box-shadow:var(--shadow)}
+.faq summary{font-weight:600;cursor:pointer}
+.faq p{margin-top:8px;color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}
+.disc{font-size:12px;color:var(--muted);margin-top:22px;line-height:1.5}
+.first .back,.first .stepn{display:none}
+.first header{padding:10px 0 8px}
+.first .logo{justify-content:flex-start}
+.first .bar{margin-top:10px}
+.first h1.eco{font-size:24px}
+.plano{display:none;flex-wrap:wrap;gap:5px;align-items:center;margin-top:9px;font-size:12px;line-height:1.2}
+.plano.on{display:flex}
+.plano b{font:600 11px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.plano span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--ink);white-space:nowrap}
+.plano span.novo{border-color:var(--brand);color:var(--brand-d);animation:in .4s ease}
+.retomou{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted);margin-bottom:14px}
+.retomou a{color:var(--brand-d);font-weight:600;white-space:nowrap}
+.first .kicker{margin-bottom:6px;color:var(--brand-d)}
+.first h1{font:600 27px/1.1 Fraunces,Georgia,'Times New Roman',serif;letter-spacing:-.02em;margin-bottom:8px}
+.first h1 i{font-weight:400;color:var(--brand)}
+.first .sub{font-size:15px;margin-bottom:12px}
+.first .grid2 .opt{padding:13px 8px;gap:6px;font:600 17px Inter,sans-serif}
+.first .grid2 .opt .ic{font-size:34px;line-height:1}
+.tap{margin-top:12px;text-align:center;font:600 15px/1.45 Inter,sans-serif}
+.foot{margin-top:6px;text-align:center;font-size:13px;color:var(--muted)}
+.first .disc{margin-top:14px;text-align:center}
+.opts.many .opt{padding:11px 12px}
+.opts.many .opt .ic{font-size:20px;width:26px}
+.opts.many .opt .tx{font-size:15px}
+.ibtn{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;font:500 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.badge-row span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:13px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ba div{background:#fff;border-radius:14px;padding:12px;box-shadow:var(--shadow);font-size:14px}
+.ba div b{display:block;font-family:Poppins;margin-bottom:6px}
+.ba .now b{color:var(--brand)} .ba .then b{color:var(--ok)}
+.ba ul{list-style:none;display:grid;gap:4px}
+.mt{margin-top:14px}
+.center{text-align:center}
+
+.seu{border:2px solid var(--brand-l);padding:15px}
+.seu .k{font:600 12px Inter,sans-serif;color:var(--brand-d);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.chips2{display:flex;flex-wrap:wrap;gap:7px}
+.chips2 span{background:var(--bg);border-radius:99px;padding:6px 11px;font-size:13.5px;font-weight:500}
+.rota{display:flex;align-items:center;gap:10px;margin:13px 0 12px;padding:11px 12px;background:var(--ok-l);border-radius:14px}
+.rota div{flex:1}.rota small{display:block;font-size:12px;color:var(--muted)}.rota b{font:600 15px Poppins,sans-serif}
+.rota i{font-style:normal;color:var(--ok);font-size:20px;flex:none}
+.d1{display:flex;gap:12px;align-items:center}
+.d1 .f{width:96px;height:76px;flex:none;background:var(--bg);border-radius:12px;overflow:hidden}
+.d1 small{display:block;font-size:12px;color:var(--muted)}.d1 b{display:block;font:600 16px Poppins,sans-serif;line-height:1.2}.d1 span{font-size:13px;color:var(--muted)}
+.um{font-size:12px;color:var(--muted);margin-top:10px}
+.resumo{font:600 18px/1.3 Poppins,sans-serif;letter-spacing:-.01em}
+.btn.ghost{background:#fff;color:var(--brand-d);border:2px solid var(--brand);box-shadow:none;padding:13px;font-size:16px;margin:4px 0 14px}
+.feito{background:var(--ok-l);border-radius:14px;padding:13px 14px;margin-bottom:12px;font-size:15px}
+.feito b{display:block;font-family:Poppins,sans-serif}
+.pnum{list-style:none;display:grid;gap:8px;counter-reset:p;margin-top:10px}
+.pnum li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.pnum li:before{counter-increment:p;content:counter(p);flex:none;width:22px;height:22px;border-radius:50%;background:var(--brand-l);color:var(--brand-d);font:700 13px Poppins,sans-serif;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.pnum li span{flex:1}
+.exfig{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);height:210px;margin-bottom:12px;padding:8px}
+.relogio{margin:4px 0 12px}.relogio .lt{display:flex;justify-content:space-between;align-items:baseline;font:600 15px Poppins,sans-serif;margin-bottom:6px}.relogio .lt b{font:700 28px Poppins,sans-serif}
+.relogio .lb{height:10px;background:var(--line);border-radius:10px;overflow:hidden}.relogio .lb i{display:block;height:100%;width:0;background:var(--brand);border-radius:10px}
+.porT{display:block;font-size:12px;color:var(--ok);font-weight:600}
+.gar{border-left:5px solid var(--ok)}.gar p{font-size:14px;color:var(--muted);margin-top:4px}
+
+.pular{display:block;margin:14px auto 0;padding:10px 14px;background:none;border:0;font:500 15px Inter,sans-serif;color:var(--muted);text-decoration:underline;cursor:pointer}
+.fones{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 16px}
+.fones figure{text-align:center}.fones img{width:100%;height:auto;display:block;border:5px solid var(--ink);border-radius:24px;background:var(--bg)}
+.fones figcaption{margin-top:7px;font-size:13px;font-weight:500;color:var(--muted)}
+
+.eco{background:var(--ok-l);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.4;margin-bottom:16px}
+.txt{font-size:17px;line-height:1.5;color:var(--muted);margin-bottom:14px}
+.fig{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);height:190px;margin-bottom:16px;padding:8px}
+.fig svg{width:100%;height:100%;display:block}
+.dest{background:#fff;border-left:5px solid var(--ok);border-radius:14px;padding:14px 16px;font-weight:500;margin-bottom:14px}
+.par{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:10px}.par small{display:block;font-size:13px;color:var(--muted)}.par b{display:block;font:600 16px/1.3 Poppins,sans-serif;margin:1px 0 4px}.par p{font-size:15px;color:var(--ok);font-weight:500}
+.lin{list-style:none;display:grid;gap:12px;margin:14px 0}.lin li{display:flex;gap:10px;opacity:.25;transition:opacity .3s;font-weight:500}.lin li.on{opacity:1}.lin li:before{content:"✓";color:var(--ok);font-weight:700}
+.res{list-style:none}.res li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}.res li:last-child{border:0}.res span:first-child{flex:none;width:24px;text-align:center}.res b{display:block;font-size:16px}.res small{color:var(--muted);font-size:13px}
+.preco{font:700 32px/1.1 Poppins,sans-serif;margin:3px 0 8px}.preco small{font:600 16px Poppins,sans-serif}
+.first h1{font-size:29px}
+.duv p b{color:var(--ink)}.passos{counter-reset:p;list-style:none;display:grid;gap:11px;margin-top:12px}.passos li{counter-increment:p;display:flex;gap:10px;font-size:15px}.passos li:before{content:counter(p);flex:none;width:23px;height:23px;border-radius:50%;background:var(--brand-l);color:var(--brand-d);font:700 13px/23px Poppins,sans-serif;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap"><header><div class="top"><button class="back" id="back" aria-label="Voltar">‹</button><div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#C8664A"/><path d="M26 82V46a24 24 0 0 1 48 0v36" fill="none" stroke="#F7F1EC" stroke-width="5.5" stroke-linecap="round"/><text x="50" y="72" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="30" fill="#F7F1EC">28</text></svg><span>leve<b>28</b></span></div><span class="stepn"></span></div><div class="bar"><i id="bar"></i></div></header><main id="app"></main></div>
+<div class="cta-bar" id="ctabar" style="display:none"><div class="in"><button class="btn" id="cta"></button></div></div>
+<script src="figs.js"></script>
+<script>
+(function(){
+/* Leve28 · quiz N (/n/) · independente dos quizzes / e /q/ */
+const PIX=["1732708541802512","1188125167008174"], CHECKOUT="https://lastlink.com/p/CAED93238/checkout-payment/", PRECO=27;
+const STORE="leve28_n1", qs=new URLSearchParams(location.search), $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let A={}; try{ A=JSON.parse(localStorage.getItem(STORE)||"{}"); }catch(e){}
+const save=()=>{ try{ localStorage.setItem(STORE,JSON.stringify(A)); }catch(e){} };
+/* origem: clique novo troca a UTM; volta do checkout mantem a original */
+const UT=["utm_source","utm_medium","utm_campaign","utm_content","utm_term"], CH=UT.concat("fbclid");
+const volta=/back_?redirect/i.test(qs.get("utm_source")||""), mesma=CH.every(k=>(qs.get(k)||"")===(A["_"+k]||""));
+if(!volta && !mesma && CH.some(k=>qs.get(k))){ CH.forEach(k=>{ delete A["_"+k]; if(qs.get(k)) A["_"+k]=qs.get(k); }); delete A._oferta; save(); }
+
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+PIX.forEach(p=>fbq('init',p)); fbq('track','PageView');
+const ev=(n,d,std)=>fbq(std?'track':'trackCustom',n,Object.assign({cr:A._utm_content||"sem_utm",quiz:"n1"},d||{}));
+
+const OBJ={barriga:"barriga mais firme",postura:"postura e costas",gluteos:"glúteos e pernas firmes",leveza:"mais leveza e disposição",peso:"movimento todo dia"};
+const HORA={cafe:"antes do café",meio:"no meio do dia",fim:"no fim do dia",varia:""};
+const maduro=()=>/55|65/.test(A.idade||"");
+const min=()=>A.tempo||"15";
+/* nivel = o que ela escolheu, um degrau mais leve a partir dos 55. seg = tempo por exercicio na semana 1 do app */
+const nivel=()=>{ let n={leve:0,meio:1,puxar:2}[A.intensidade]; if(n==null) n=1; return Math.max(0,n-(maduro()?1:0)); };
+const seg=()=>[25,30,35][nivel()], nivelTx=()=>["bem leve","leve","moderado"][nivel()];
+const lista=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" e "+a[a.length-1];
+const partes=()=>(A.cuidados||[]).filter(x=>x!=="nenhuma").map(x=>({joelho:"o joelho",lombar:"a lombar",ombro:"ombro e pescoço"}[x]));
+const zonas=()=>(A.areas||[]).map(x=>({barriga:"barriga",gluteos:"glúteos",coxas:"coxas",bracos:"braços",costas:"costas"}[x]));
+const R2={
+ tempo:["Então o treino tem que caber no seu dia","Você escolhe 10, 15 ou 20 minutos. Sem deslocamento e sem se arrumar pra sair. Terminou, acabou.","Faltava tempo","Treino curto, no horário que der"],
+ animo:["Então você não pode depender de estar animada","O treino do dia já vem escolhido. Você abre, segue o cronômetro e o dia fica marcado como feito.","Desanimava no caminho","O treino do dia já vem escolhido"],
+ certo:["Então você precisa ver o passo a passo","Cada exercício mostra o movimento, o erro mais comum e uma versão mais fácil. A parede ainda te dá apoio.","Não sabia se fazia certo","Movimento e passo a passo na tela"],
+ dificil:["Então a primeira semana tem que ser possível","Os exercícios começam curtos e o tempo sobe aos poucos, semana a semana. Cansou? Faz a versão mais fácil.","Era difícil demais","Começa curto e sobe aos poucos"],
+ academia:["Então fica entre você e a parede","Ninguém olhando e ninguém pra comparar. Pode ser de pijama.","Não se sentia bem na academia","Só você e a parede da sua casa"]};
+
+const S=[
+ {id:"idade",t:"um",first:1,k:"Seu corpo mudou. Seu treino também.",h:"Qual Pilates na Parede <i>combina com a sua idade?</i>",sub:"Toque na sua faixa e veja o seu plano de 28 dias.",grid:1,o:[["35 a 44","35 a 44","🌷"],["45 a 54","45 a 54","🌸"],["55 a 64","55 a 64","🌺"],["65 ou mais","65 ou mais","🌼"]],pe:'<p class="tap">👆 Toque na sua idade pra começar</p><p class="foot">em casa · sem equipamento · 15 min por dia</p><p class="disc">Conteúdo de bem-estar. Não substitui orientação médica.</p>'},
+ {id:"ja_fez",t:"um",k:()=>esc(A.idade)+" anos · anotado ✓",h:"Você já fez Pilates na Parede?",o:[["nunca","Nunca fiz","🙋‍♀️"],["parei","Já fiz, mas parei","🕰️"],["faco","Faço de vez em quando","👍"]]},
+ {id:"foco",t:"um",eco:()=>({nunca:"Tranquilo. A parede te apoia e todo exercício tem uma versão mais fácil.",parei:"Então você já conhece o caminho. A semana 1 é curta, pra retomar sem susto.",faco:"Ótimo. O que falta é sequência, e é isso que os 28 dias organizam."}[A.ja_fez]),h:"O que você mais quer agora?",sub:"Escolha uma. É por ela que o seu plano começa.",o:[["barriga","Barriga mais firme","🎯"],["postura","Cuidar da postura e das costas","🧍‍♀️"],["gluteos","Glúteos e pernas firmes","🍑"],["leveza","Mais leveza e disposição","🌿"],["peso","Perder peso","⚖️"]]},
+ {id:"areas",t:"varios",eco:()=>A.foco==="peso"?"Anotado. O treino cuida do movimento e da firmeza. O peso depende também da comida e de cada corpo, por isso a gente não promete número.":"Anotado: "+OBJ[A.foco]+". Agora vamos escolher onde caprichar.",h:"Onde você quer sentir diferença primeiro?",sub:"Pode marcar mais de uma.",o:[["barriga","Barriga","🎯"],["gluteos","Glúteos","🍑"],["coxas","Coxas","🦵"],["bracos","Braços","💪"],["costas","Costas e postura","🧍‍♀️"]]},
+ {id:"dia",t:"um",h:"Como é um dia normal pra você?",o:[["sentada","Passo boa parte do dia sentada","🪑"],["mexo","Me movimento de vez em quando","🚶‍♀️"],["pe","Passo o dia em pé","🧍‍♀️"]]},
+ {id:"flex",t:"um",h:"Faz o teste agora: em pé, você encosta as mãos nos pés?",o:[["longe","Fico longe","😅"],["quase","Quase","🤏"],["facil","Encosto fácil","🙌"]]},
+ {id:"r1",t:"info",cta:"Combinado",fig:"rotacao",k:"Seu ponto de partida",h:()=>({longe:"Bom saber. É daqui que você começa.",quase:"Falta pouco. Vale acompanhar esse.",facil:"Boa! A flexibilidade já está do seu lado."}[A.flex]),p:()=>({sentada:"Quem passa o dia sentada costuma sentir o corpo mais preso. Por isso todo treino começa soltando o corpo e termina alongando.",mexo:"Você já se mexe. Agora esse movimento ganha uma ordem: soltar, firmar e alongar.",pe:"Ficar em pé cansa, mas não é treino. Aqui você usa a parede pra firmar e depois alonga."}[A.dia]),d:"Guarda esse teste. No dia 28 você faz de novo e compara."},
+ {id:"afirmacao",t:"um",h:"Você se identifica com essa frase?",sub:"“Eu começo animada, mas paro na segunda semana.”",o:[["sim","Sim, sou eu","🙋‍♀️"],["as_vezes","Às vezes","🤷‍♀️"],["nao","Não","🙅‍♀️"]]},
+ {id:"parou",t:"um",h:"O que mais te atrapalhou a manter um treino até hoje?",o:[["tempo","Faltava tempo","⏰"],["animo","Começava animada e desanimava","📉"],["certo","Não sabia se estava fazendo certo","❓"],["dificil","Era difícil demais","🥵"],["academia","Não me sentia bem na academia","🙈"]]},
+ {id:"r2",t:"info",cta:"Faz sentido",fig:"ponte",k:()=>A.afirmacao==="nao"?"Anotado":"Você não precisa de mais força de vontade",h:()=>R2[A.parou][0],p:()=>R2[A.parou][1]},
+ {id:"cuidados",t:"varios",none:"nenhuma",h:"Tem alguma parte que pede cuidado?",sub:"No app, os exercícios que forçam essa parte ficam de fora.",o:[["joelho","Joelho","🦵"],["lombar","Lombar","🩹"],["ombro","Ombro ou pescoço","🤷‍♀️"],["nenhuma","Nenhuma","✅"]],pe:'<p class="disc">Está grávida, no pós-parto, fez cirurgia ou tem alguma condição de saúde? Fale com seu médico antes de começar.</p>'},
+ {id:"r3",t:"info",fig:"respiracao",k:()=>esc(A.idade)+" anos",h:()=>partes().length?"Anotado: cuidado com "+lista(partes()):"Ótimo, então o plano vai completo",p:()=>(partes().length?"No app, os exercícios que forçam essa parte ficam fora do seu plano. ":"Sem salto e sem peso. ")+(maduro()?"E na sua faixa de idade a gente sugere começar um degrau mais leve do que você escolher. É mais fácil subir depois do que parar no meio.":"Na sua faixa de idade, dá pra começar no nível que você escolher e subir um pouco a cada semana."),d:"Sentiu dor? Pare. Esforço do músculo é uma coisa, dor é outra."},
+ {id:"tempo",t:"um",h:"Quanto tempo cabe no seu dia, de verdade?",o:[["10","10 minutos","⏱️"],["15","15 minutos","⏱️"],["20","20 minutos","⏱️"]]},
+ {id:"intensidade",t:"um",h:"Como você quer começar?",o:[["leve","Bem leve","🌿"],["meio","No meio-termo","🙂"],["puxar","Pode puxar um pouco","🔥"]]},
+ {id:"horario",t:"um",h:"Que hora esse treino cabe melhor?",o:[["cafe","Antes do café","☕"],["meio","No meio do dia","🌤️"],["fim","No fim do dia","🌙"],["varia","Cada dia é um dia","🤷‍♀️"]]},
+ {id:"energia",t:"um",h:"Como está a sua disposição no dia a dia?",o:[["cansada","Cansada quase o dia todo","🥱"],["varia","Tem dia bom e dia ruim","🎢"],["boa","Boa quase sempre","⚡"]]},
+ {id:"motivo",t:"um",h:"No dia 28, o que você mais quer poder dizer?",o:[["Eu fui até o fim","“Eu fui até o fim”","💖"],["Estou mais disposta","“Estou mais disposta”","🌿"],["Estou me mexendo todo dia","“Estou me mexendo todo dia”","🧍‍♀️"],["Me sinto bem nas minhas roupas","“Me sinto bem nas minhas roupas”","👗"]]},
+ {id:"r4",t:"espelho",cta:"Quero ver como fica"},
+ {id:"motivacao",t:"um",h:()=>"Dá pra separar "+min()+" minutos amanhã"+(HORA[A.horario]?", "+HORA[A.horario]:"")+"?",o:[["da","Dá, sim","🙌"],["jeito","Vou dar um jeito","💪"],["receio","Quero, mas tenho receio de parar","🙏"]]},
+ {id:"l3",t:"carga"},
+ {id:"programa",t:"resumo",cta:"É isso mesmo"},
+ {id:"nome",t:"nome"},
+ {id:"oferta",t:"oferta"}
+];
+const v=x=>typeof x==="function"?x():(x||"");
+let i=0,h=[],sent={};
+function cta(t,on,fn){ const b=$("ctabar"),c=$("cta"); if(!t){ b.style.display="none"; return; } b.style.display="block"; c.textContent=t; c.disabled=!on; c.onclick=fn; }
+function next(){ h.push(i); i++; render(); scrollTo(0,0); }
+$("back").onclick=()=>{ let p=h.pop(); while(p!=null && S[p].t==="carga") p=h.pop(); if(p!=null){ i=p; render(); scrollTo(0,0); } };
+const fig=id=>{ try{ const s=window.FIG&&FIG(id,{}); return s?'<div class="fig" aria-hidden="true">'+s+'</div>':""; }catch(e){ return ""; } };
+
+/* Clarity: so na 1a tela e na oferta */
+const CID="zw906mr6mh",COK={idade:1,oferta:1}; let cOn=false,cLo=false;
+function clar(id){ try{ const ok=!!COK[id];
+ if(ok&&!cLo){ cLo=cOn=true; (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CID); }
+ else if(ok&&!cOn){ clarity("start"); cOn=true; } else if(!ok&&cOn){ clarity("stop"); cOn=false; }
+ if(ok){ clarity("set","quiz","n1"); clarity("set","tela",id); clarity("event","n_"+id); } }catch(e){} }
+
+/* o app le leve28_quiz; so grava se ela ainda nao tem respostas nem acesso neste celular */
+function pontes(){ try{ if(localStorage.getItem("leve28_acc")) return; const q=JSON.parse(localStorage.getItem("leve28_quiz")||"{}"); if(q.objetivo && q._de!=="n1") return;
+ localStorage.setItem("leve28_quiz",JSON.stringify(Object.assign(q,{_de:"n1",nome:A.nome||"",idade:(A.idade||"").replace(" a ","–"),objetivo:A.foco==="peso"?"leveza":A.foco,zonas:A.areas,tempo:min(),limites:A.cuidados,prancha:["<15","15-30",">60"][nivel()]}))); }catch(e){} }
+
+function render(){
+ const s=S[i],app=$("app"); clar(s.id);
+ document.body.classList.toggle("first",i===0); $("back").style.visibility=i&&h.length?"visible":"hidden"; $("bar").style.width=Math.round((i+1)/S.length*100)+"%";
+ if(!sent[i]){ sent[i]=1; ev("N"+String(i+1).padStart(2,"0"),{passo:i+1}); if(!i) ev("ViewContent",{content_name:"quiz_n1"},true); }
+ const cab=(s.eco?'<div class="eco">'+v(s.eco)+'</div>':"")+(s.k?'<div class="kicker">'+v(s.k)+'</div>':"")+'<h1>'+v(s.h)+'</h1>'+(s.sub?'<p class="sub">'+v(s.sub)+'</p>':"");
+ const bot=(o,on,m)=>'<button class="opt '+(on?"sel":"")+'" data-v="'+esc(o[0])+'"><span class="ic">'+o[2]+'</span><span class="tx">'+esc(o[1])+'</span>'+(m?'<span class="ck">✓</span>':"")+'</button>';
+ if(s.t==="um"){
+  app.innerHTML='<div class="screen">'+cab+'<div class="opts '+(s.grid?"grid2":"")+'">'+s.o.map(o=>bot(o,A[s.id]===o[0])).join("")+'</div>'+(s.pe||"")+'</div>'; cta();
+  let ja=0; app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ if(ja) return; ja=1; A[s.id]=b.dataset.v; save(); b.classList.add("sel"); setTimeout(next,170); });
+ } else if(s.t==="varios"){
+  const c=new Set(A[s.id]||[]), up=()=>{ app.querySelectorAll(".opt").forEach(b=>b.classList.toggle("sel",c.has(b.dataset.v))); cta("Continuar",c.size>0,()=>{ A[s.id]=[...c]; save(); next(); }); };
+  app.innerHTML='<div class="screen">'+cab+'<div class="opts">'+s.o.map(o=>bot(o,c.has(o[0]),1)).join("")+'</div>'+(s.pe||"")+'</div>';
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ const x=b.dataset.v; if(c.has(x)) c.delete(x); else { if(s.none){ if(x===s.none) c.clear(); else c.delete(s.none); } c.add(x); } up(); }); up();
+ } else if(s.t==="info"){
+  app.innerHTML='<div class="screen">'+cab+(s.fig?fig(s.fig):"")+'<p class="txt">'+v(s.p)+'</p>'+(s.d?'<div class="dest">'+v(s.d)+'</div>':"")+'</div>'; cta(s.cta||"Continuar",true,next);
+ } else if(s.t==="espelho"){
+  const c=[]; if(A.dia==="sentada") c.push(["Passa boa parte do dia sentada","Começa soltando o corpo antes de firmar"]);
+  if(A.energia!=="boa") c.push(["Nem todo dia tem disposição","Treino de "+min()+" minutos, com versão mais fácil"]);
+  if(A.afirmacao!=="nao"&&A.parou!=="animo") c.push(["Começa animada e para","Um treino por dia, com calendário pra marcar"]);
+  c.push([R2[A.parou][2],R2[A.parou][3]]);
+  app.innerHTML='<div class="screen"><div class="kicker">O que você contou pra gente</div><h1>O problema nunca foi você. Foi o plano que não cabia.</h1>'+c.slice(-3).map(x=>'<div class="par"><small>Você contou</small><b>'+x[0]+'</b><p>→ '+x[1]+'</p></div>').join("")+'<p class="txt" style="margin-top:14px">Pra você chegar no dia 28 e dizer: <b style="color:var(--ink)">“'+esc(A.motivo)+'.”</b></p></div>'; cta(s.cta,true,next);
+ } else if(s.t==="carga"){
+  const L=["Começa por "+OBJ[A.foco],"Treinos de "+min()+" minutos",partes().length?"Cuidado com "+lista(partes()):"Plano completo, sem restrição","24 treinos + 4 dias de soltar o corpo"];
+  app.innerHTML='<div class="screen"><h1>Organizando os seus 28 dias…</h1><ul class="lin">'+L.map(x=>'<li>'+x+'</li>').join("")+'</ul></div>'; cta();
+  const eu=i; [...app.querySelectorAll("li")].forEach((l,n)=>setTimeout(()=>l.classList.add("on"),350+n*750)); setTimeout(()=>{ if(i===eu) next(); },3700);
+ } else if(s.t==="resumo"){
+  app.innerHTML='<div class="screen"><div class="kicker">Seu plano</div><h1>Ficou assim</h1><div class="card">'+resumo()+'</div></div>'; cta(s.cta,true,next);
+ } else if(s.t==="nome"){
+  app.innerHTML='<div class="screen"><div class="kicker">Última coisa</div><h1>Que nome a gente coloca no seu plano?</h1><input class="field" id="nm" type="text" autocomplete="given-name" autocapitalize="words" maxlength="30" placeholder="Seu primeiro nome" value="'+esc(A.nome||"")+'"><button type="button" class="btn mt" id="ver">Ver meu plano</button><button type="button" class="pular" id="pl">Continuar sem nome</button></div>'; cta();
+  const go=()=>{ A.nome=($("nm").value.trim().split(/\s+/)[0]||""); save(); next(); };
+  $("ver").onclick=go; $("nm").onkeydown=e=>{ if(e.key==="Enter") go(); }; $("pl").onclick=()=>{ A.nome=""; save(); next(); };
+ } else oferta();
+}
+const nomeT=()=>{ const n=A.nome||""; return n?n.charAt(0).toUpperCase()+n.slice(1):""; };
+function resumo(){ const p=partes(),z=zonas(),l=[["🎯","Começa por",OBJ[A.foco]],["✨","Atenção extra em",lista(z)],["🌷","Nível sugerido pra "+esc(A.idade)+" anos",nivelTx()+", "+seg()+" segundos por exercício na semana 1"],["⏱️","Duração",min()+" minutos por dia"+(HORA[A.horario]?", "+HORA[A.horario]:"")],["📅","Ritmo","1 treino por dia, com um dia de soltar o corpo por semana"]];
+ if(p.length) l.push(["🛡️","Cuidado com",lista(p)]); return '<ul class="res">'+l.map(x=>'<li><span>'+x[0]+'</span><span><small>'+x[1]+'</small><b>'+x[2]+'</b></span></li>').join("")+'</ul>'; }
+function link(){ const u=new URL(CHECKOUT); UT.forEach(k=>{ if(A["_"+k]) u.searchParams.set(k,A["_"+k]); }); u.searchParams.set("src","quiz_n"); u.searchParams.set("paymentMethod","pix"); return u.toString(); }
+function oferta(){
+ A._oferta=Date.now(); save(); pontes();
+ const d=n=>{ const x=new Date(); x.setDate(x.getDate()+n); return String(x.getDate()).padStart(2,"0")+"/"+String(x.getMonth()+1).padStart(2,"0"); };
+ const D={animo:['“Eu começo e paro na segunda semana.”','Por isso o treino do dia já vem escolhido e dura '+min()+' minutos. Perdeu um dia? Continua de onde parou.'],
+  dificil:['“E se for difícil, ou eu fizer errado?”','A parede te apoia. Cada exercício mostra o movimento, o erro mais comum e uma versão mais fácil. O tempo começa curto e sobe aos poucos.'],
+  internet:['“Tem vídeo grátis na internet.”','Tem mesmo. O que falta é a ordem: o que fazer hoje, amanhã e no dia 15. É isso que você leva, 28 dias organizados.']};
+ const ordem=/certo|dificil/.test(A.parou||"")?["dificil","animo","internet"]:["animo","dificil","internet"];
+ $("app").innerHTML='<div class="screen"><div class="kicker">Tudo pronto</div><h1>'+(nomeT()?esc(nomeT())+", seus":"Seus")+' próximos 28 treinos já estão prontos</h1><p class="sub">Você abre o celular, encosta na parede e segue o cronômetro. '+min()+' minutos por dia, com atenção extra em '+lista(zonas())+'.</p>'+
+ '<div class="fones"><figure><img src="img/play.webp" width="480" height="922" alt="Tela do treino guiado, com o movimento e o cronômetro"><figcaption>Mostra o movimento e conta o tempo</figcaption></figure><figure><img src="img/hoje.webp" width="480" height="922" alt="Tela com o treino do dia já escolhido"><figcaption>Já vem escolhido, é só começar</figcaption></figure></div>'+
+ '<div class="card"><s class="small" style="font-size:14px">de R$ 38,90</s> <span class="tag" style="margin:0 0 0 6px">30% OFF</span><div class="preco">R$ 27,00 <small>uma vez só</small></div><p style="font-weight:600">Sem mensalidade. Não tem cobrança no mês que vem.</p><p class="small" style="font-size:14px;margin-top:4px">Pix, ou cartão em até 5x de R$ 6,06</p></div>'+
+ '<a class="btn pulse" id="buy">Quero começar meu dia 1</a>'+
+ '<div class="card gar mt"><b>30 dias pra decidir</b><p>Dá tempo de fazer os 28 dias inteiros. Se achar que não é pra você, peça em até 30 dias e devolvemos os R$ 27.</p></div>'+
+ '<div class="card"><h2>Seu plano, do seu jeito</h2>'+resumo()+'<div class="rota" style="margin-bottom:0"><div><small>Dia 1</small><b>'+d(1)+'</b></div><i>→</i><div><small>Dia 28</small><b>'+d(28)+'</b></div></div></div>'+
+ '<div class="card"><h2>Seus 28 dias já organizados</h2><p class="sub" style="margin-bottom:12px">Fez o treino, marcou o dia.</p><img src="img/plano.webp" width="452" height="500" loading="lazy" style="width:100%;height:auto;display:block" alt="Calendário dos 28 dias no app"></div>'+
+ '<div class="card"><h2>O que você recebe</h2><ul class="list"><li><span><b>28 dias de treino guiado</b>, de 10 a 20 minutos</span></li><li><span><b>App no celular</b>, sem baixar nada da loja</span></li><li><span><b>Versão mais fácil</b> de cada exercício</span></li><li><span><b>Calendário</b> pra marcar os dias feitos</span></li><li><span><b>PDF para imprimir</b></span></li></ul></div>'+
+ '<div class="card"><h2>Como funciona</h2><ol class="passos"><li><span>Toque no botão. O <b>Pix</b> já vem selecionado: copie o código e pague no app do seu banco.</span></li><li><span>O link de acesso chega no seu e-mail depois da confirmação. Não achou? Olhe no spam.</span></li><li><span>Abra no celular. Se o app fizer 4 perguntas rápidas, marque <b>“'+["Menos de 15 s","15 a 30 s","Mais de 1 min"][nivel()]+'”</b> na da prancha. É o que ajusta o seu nível pra <b>'+nivelTx()+'</b>.</span></li><li><span>O dia 1 aparece. Encoste na parede e aperte começar.</span></li></ol></div>'+
+ '<div class="faq mt"><h2>O que pode estar passando na sua cabeça</h2><details open><summary>“Vão ficar me cobrando todo mês?”</summary><p>Não. São R$ 27 uma vez só. Não é assinatura e não renova. No pagamento aparecem extras opcionais: se não quiser, é só deixar desmarcado.</p></details><details><summary>“E se eu não gostar?”</summary><p>Você tem 30 dias pra pedir o dinheiro de volta. A gente devolve os R$ 27.</p></details>'+ordem.map(k=>'<details><summary>'+D[k][0]+'</summary><p>'+D[k][1]+'</p></details>').join("")+'<details><summary>“Tenho dor ou alguma limitação.”</summary><p>O app deixa de fora exercícios que forçam joelho, lombar ou ombro, conforme a sua resposta. Mesmo assim, converse com seu médico antes de começar.</p></details></div>'+
+ '<a class="btn mt" id="buy2">Quero começar meu dia 1</a><p class="disc">Resultados variam de pessoa para pessoa e dependem da constância, da alimentação e de cada corpo. Este programa não substitui acompanhamento médico ou nutricional.</p></div>';
+ const ic=()=>ev("InitiateCheckout",{value:PRECO,currency:"BRL",content_name:"Leve28 28 dias"},true);
+ ["buy","buy2"].forEach(x=>{ $(x).href=link(); $(x).onclick=ic; });
+ cta("Começar meu dia 1 · R$ 27",true,()=>$("buy").click());
+}
+/* voltou do checkout ou recarregou nas ultimas 24h: vai direto pra oferta */
+if(A._oferta && Date.now()-A._oferta<864e5 && A.areas && A.parou && A.motivo){ i=S.length-1; h=[0]; }
+render();
+})();
+</script>
+</body></html>
