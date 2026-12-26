@@ -214,7 +214,13 @@ save();
 /* 1a tela repete a promessa do anuncio de onde a pessoa veio (utm_content) */
 const SUB_C="Escolha sua idade e monte seu plano de 28 dias", SUB_M="15 minutos por dia, em casa. Escolha sua idade e monte seu plano", SUB_Q="Diga onde quer ver diferença primeiro e receba seu plano de 28 dias. Pra começar, qual a sua idade?";
 const ID40=[["35–44","🌷","40 a 44"],["45–54","🌸","45 a 49"],["45–54","🌺","50 a 54"],["55–64","🌼","55 ou mais"]], ID50=[["45–54","🌷","50 a 54"],["55–64","🌸","55 a 59"],["55–64","🌺","60 a 64"],["65+","🌼","65 ou mais"]], FASE=[["1","🌷","Antes"],["2","🌸","Começando"],["3","🌺","Durante"],["4","🌼","Depois"]];
+const ZONA=[["barriga","🌷","Barriga"],["cintura","🌸","Cintura"],["bumbum","🌺","Bumbum"],["tudo","🌼","Corpo todo"]], NIVEL=[["nunca","🌷","Nunca treinei"],["parei","🌸","Já parei mil vezes"],["parada","🌺","Ando parada"],["mexo","🌼","Já me mexo"]];
 const ECOS = {
+ v24_01:["Teste de 1 minuto","Pilates na Parede<br>depois dos 50:<br><i>por onde começar?</i>",SUB_C,ID50],
+ v24_02:["Teste de 1 minuto","Depois dos 50, qual<br>Pilates na Parede<br><i>combina com você?</i>",SUB_C,ID50],
+ v24_03:["Pilates na Parede · 50+","Depois dos 50,<br><i>por onde você<br>quer começar?</i>","Toque na sua escolha e monte seu plano de 28 dias",ID50,ZONA,"👆 Toque na sua escolha pra começar"],
+ v24_04:["Teste de 1 minuto","Perder peso sem academia:<br><i>qual treino combina com você?</i>","Toque na sua situação e monte seu plano de 28 dias. O resultado varia de pessoa pra pessoa.",null,NIVEL,"👆 Toque na sua situação pra começar"],
+ v24_05:["Pilates na Parede","O treino do dia<br>já vem pronto.<br><i>É só dar o play.</i>",SUB_M],
  v23_01:["Teste de 1 minuto","Fez 40? Qual<br>Pilates na Parede<br><i>combina com você?</i>",SUB_C,ID40],
  v23_02:["Teste de 1 minuto","Depois dos 50, qual<br>Pilates na Parede<br><i>combina com você?</i>",SUB_C,ID50],
  v23_03:["Seu corpo mudou. Seu treino também.","Pilates na Parede<br><i>pra quem passou dos 40</i>","Toque na sua faixa e veja o seu plano de 28 dias",ID40],
@@ -358,7 +364,7 @@ function perfil(){
 
 /* ---------- Telas ---------- */
 const S = [
- ...(ECO && ECO[4] ? [{id:"fase", type:"single", grid:true, eco:true, kicker:ECO[0], title:ECO[1], sub:ECO[2], opts:ECO[4], key:"_fase", auto:true, dica:"👆 Toque na fase pra começar"}] : []),
+ ...(ECO && ECO[4] ? [{id:"fase", type:"single", grid:true, eco:true, kicker:ECO[0], title:ECO[1], sub:ECO[2], opts:ECO[4], key:"_fase", auto:true, dica: ECO[5] || "👆 Toque na fase pra começar"}] : []),
  {id:"idade", type:"single", grid:true, eco: !!ECO && !ECO[4], kicker: ECO && ECO[4] ? "" : ECO ? ECO[0] : V1==="B" ? "Teste grátis de 1 minuto" : "Teste de 1 minuto",
   title: ECO && ECO[4] ? "Qual a sua idade?" : ECO ? ECO[1] : V1==="B" ? "Descubra o que está<br>travando seu corpo<br><i>em 1 minuto</i>" : "Qual plano de<br>Pilates na Parede<br><i>combina com você?</i>",
   sub: ECO && ECO[4] ? "" : ECO ? ECO[2] : V1==="B" ? "Você recebe seu diagnóstico e um plano de Pilates na Parede de 28 dias. Pra começar, qual a sua idade?" : "Escolha sua idade e monte seu plano de 28 dias",
